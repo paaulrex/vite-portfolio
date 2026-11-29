@@ -5,6 +5,8 @@ import { REPO, RESULTS, TEST_SET, TRAIN_REVIEWS } from '~/steam/results';
 import { ScoreTable } from '~/steam/score-table';
 import type { Route } from './+types/steam';
 import { SentimentDemo } from '~/steam/demo';
+import { ReviewCards } from '~/steam/review-card';
+import { ALL_RIGHT, ALL_WRONG } from '~/steam/example';
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -80,6 +82,26 @@ export default function Steam() {
             models, a rough ceiling on judging a review from its text alone.
           </li>
         </ul>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Easy calls and hard ones</h2>
+        <p className={styles.text}>
+          Real Steam reviews from the test set, shown with the reviewer&rsquo;s
+          own thumb and each model&rsquo;s verdict and score. Usernames are left
+          out.
+        </p>
+        <h3 className={styles.subhead}>All four models got these right</h3>
+        <ReviewCards examples={ALL_RIGHT} />
+        <h3 className={styles.subhead}>All four models got these wrong</h3>
+        <p className={styles.text}>
+          The first warns the players away, then calls it &ldquo;probably the
+          best shooter ever made,&rdquo; and the models believed the praise. The
+          second is sarcasm, upbeat words wrapped around a complaint. The third
+          is a compliment that leans on knowing Call of Duty's campaigns, and
+          the models read it as a complaint.
+        </p>
+        <ReviewCards examples={ALL_WRONG} />
       </section>
     </main>
   );

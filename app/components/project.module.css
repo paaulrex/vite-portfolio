@@ -146,3 +146,7 @@
 .repo:hover {
   color: var(--text-muted);
 }
+
+.subhead {
+  margin-top: 2rem;
+}

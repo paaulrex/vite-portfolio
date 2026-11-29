@@ -2,13 +2,9 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import {
-  buildModels,
-  judge,
-  type Manifest,
-  type ModelId,
-} from '../app/steam/models';
+import { judge, type ModelId } from '../app/steam/models';
 import { encode, tokenSpans, tokenize } from '../app/steam/tokenize';
+import { manifest, models } from './steam-models';
 
 /** One review from test/fixtures/steam-parity.json (written by export_web.py). */
 type Case = {
@@ -23,20 +19,6 @@ type Case = {
   bilstmInt8: number;
   attention: number[];
 };
-
-const MODELS = new URL('../public/models/steam/', import.meta.url);
-const text = (file: string) => readFileSync(new URL(file, MODELS), 'utf8');
-const bytes = (file: string) =>
-  new Uint8Array(readFileSync(new URL(file, MODELS))).buffer;
-
-const manifest: Manifest = JSON.parse(text('manifest.json'));
-const models = buildModels(manifest, {
-  vocab: text(manifest.vocab),
-  nbVocab: text(manifest.models.nb.vocab),
-  nb: bytes(manifest.models.nb.file),
-  textcnn: bytes(manifest.models.textcnn.file),
-  bilstm: bytes(manifest.models.bilstm.file),
-});
 
 const fixture: { thresholds: Record<ModelId, number>; cases: Case[] } =
   JSON.parse(
