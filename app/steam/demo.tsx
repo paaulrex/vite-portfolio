@@ -34,6 +34,7 @@ const pct = (p: number) => `${Math.round(p * 100)}%`;
 export function SentimentDemo() {
   const [models, setModels] = useState<Models | null>(null);
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
+  const [progress, setProgress] = useState(0);
   const [text, setText] = useState(SAMPLES[0]);
   const [judgement, setJudgement] = useState<Judgement | null>(null);
 
@@ -48,8 +49,9 @@ export function SentimentDemo() {
 
   async function load() {
     setStatus('loading');
+    setProgress(0);
     try {
-      setModels(await loadModels());
+      setModels(await loadModels(setProgress));
     } catch {
       setStatus('error');
     }
@@ -83,16 +85,25 @@ export function SentimentDemo() {
         judgement && <Votes models={models} judgement={judgement} />
       ) : (
         <>
-          <button
-            type='button'
-            className={styles.load}
-            onClick={load}
-            disabled={status === 'loading'}
-          >
-            {status === 'loading'
-              ? 'Loading the models…'
-              : 'Load the models (19MB)'}
-          </button>
+          {status === 'loading' ? (
+            <div className={styles.loading}>
+              <progress
+                aria-label='Downloading the models'
+                className={styles.progress}
+                value={progress}
+                max={1}
+              />
+              <span className={styles.loadingText}>
+                {progress < 1
+                  ? `Downloading the models… ${pct(progress)}`
+                  : 'Setting up…'}
+              </span>
+            </div>
+          ) : (
+            <button type='button' className={styles.load} onClick={load}>
+              Load the models (19 MB)
+            </button>
+          )}
           <p className={styles.note}>
             They download once, then run entirely in your browser. Nothing you
             type leaves this page.

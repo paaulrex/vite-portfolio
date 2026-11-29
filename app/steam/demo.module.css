@@ -162,6 +162,26 @@
   text-underline-offset: 0.2em;
 }
 
+.loading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1rem;
+}
+
+.progress {
+  flex: 1 1 10rem;
+  height: 0.5rem;
+  accent-color: var(--accent);
+}
+
+.loadingText {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 @media (min-width: 40rem) {
   .demo {
     padding: 1.5rem;
