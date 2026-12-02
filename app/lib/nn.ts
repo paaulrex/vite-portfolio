@@ -1,4 +1,4 @@
-/** Tensor views and the small bits of math the three models share. Kernels
+/** Tensor views and the small bits of math all in-browser models share. Kernels
  * are row-major [in, out], the Keras layout, so y = x · W + b. */
 export type TensorSpec = {
   name: string;

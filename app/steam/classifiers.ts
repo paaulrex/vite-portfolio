@@ -9,7 +9,7 @@ import {
   softmax,
   type Layer,
   type Tensors,
-} from './nn';
+} from '../lib/nn';
 import { nbTerms } from './tokenize';
 
 /** TF-IDF features into multinomial Naive BNayes (2 classes, so a sigmoid) */

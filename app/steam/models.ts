@@ -1,6 +1,7 @@
 import { BiLSTM, NaiveBayes, TextCNN } from './classifiers';
-import { readTensors, type TensorSpec } from './nn';
+import { readTensors, type TensorSpec } from '../lib/nn';
 import { encode, tokenize } from './tokenize';
+import { readBytes } from '~/lib/download';
 
 export type ModelId = 'nb' | 'textcnn' | 'bilstm';
 
@@ -54,30 +55,6 @@ export function buildModels(m: Manifest, files: ModelFiles) {
 }
 
 export type Models = ReturnType<typeof buildModels>;
-
-async function readBytes(
-  res: Response,
-  onChunk: (bytes: number) => void,
-): Promise<ArrayBuffer> {
-  if (!res.body) return res.arrayBuffer();
-  const reader = res.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value);
-    size += value.length;
-    onChunk(value.length);
-  }
-  const out = new Uint8Array(size);
-  let offset = 0;
-  for (const chunk of chunks) {
-    out.set(chunk, offset);
-    offset += chunk.length;
-  }
-  return out.buffer;
-}
 
 /** Downloads everything the manifest lists and builds the models. */
 export async function loadModels(
