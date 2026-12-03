@@ -42,7 +42,7 @@ export async function loadModel(
   return new TumorCNN(m, readTensors(buffer, m.tensors))
 }
 
-export async function loadImages(): Promise<EvalImage> {
+export async function loadImages(): Promise<EvalImage[]> {
   return (await get('images.json')).json();
 }
 
