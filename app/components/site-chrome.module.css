@@ -1,5 +1,43 @@
-.header {
-  border-bottom: 1px solid var(--border);
+.inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding-top: 1rem;
+}
+
+.name,
+.nav a {
+  padding-block: 0.75rem;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.nav a:hover {
+  color: var(--accent-text);
+}
+
+.nav .active {
+  color: var(--text);
 }
 
 .footer {
@@ -7,38 +45,8 @@
   border-top: 1px solid var(--border);
 }
 
-.inner {
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: 1rem;
-}
-
-.header .inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .footer .inner {
-  padding-block: 1.5rem;
+  padding-block: 1.75rem;
   font-size: 0.875rem;
   color: var(--text-subtle);
-}
-
-.name {
-  font-weight: 600;
-}
-
-.nav {
-  display: flex;
-  gap: 1.25rem;
-  font-size: 0.875rem;
-}
-
-.nav a {
-  color: var(--text-muted);
-}
-
-.nav a:hover {
-  color: var(--text);
 }

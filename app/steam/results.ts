@@ -1,4 +1,4 @@
-export type ModelKey = 'nb' | 'textcnn' | 'bilstm' | 'bert';
+export type ModelKey = "nb" | "textcnn" | "bilstm" | "bert";
 
 export type ModelResult = {
   label: string;
@@ -12,7 +12,7 @@ export type ModelResult = {
 
 export const RESULTS: Record<ModelKey, ModelResult> = {
   nb: {
-    label: 'Naive Bayes + TF-IDF',
+    label: "Naive Bayes + TF-IDF",
     live: true,
     threshold: 0.29,
     macroF1: 0.8494,
@@ -21,7 +21,7 @@ export const RESULTS: Record<ModelKey, ModelResult> = {
     f1Negative: 0.7963,
   },
   textcnn: {
-    label: 'TextCNN',
+    label: "TextCNN",
     live: true,
     threshold: 0.3,
     macroF1: 0.8719,
@@ -30,7 +30,7 @@ export const RESULTS: Record<ModelKey, ModelResult> = {
     f1Negative: 0.8239,
   },
   bilstm: {
-    label: 'BiLISTM + Attention',
+    label: "BiLSTM + Attention",
     live: true,
     threshold: 0.37,
     macroF1: 0.8741,
@@ -39,7 +39,7 @@ export const RESULTS: Record<ModelKey, ModelResult> = {
     f1Negative: 0.8278,
   },
   bert: {
-    label: 'Fine-tuned BERT',
+    label: "Fine-tuned BERT",
     live: false,
     threshold: 0.17,
     macroF1: 0.9136,
@@ -60,4 +60,4 @@ export const TEST_SET = {
   allWrong: 25_900,
 };
 
-export const REPO = 'https://github.com/paaulrex/AI574-Sentiment-Analysis';
+export const REPO = "https://github.com/paaulrex/AI574-Sentiment-Analysis";

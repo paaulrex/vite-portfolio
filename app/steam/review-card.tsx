@@ -1,16 +1,17 @@
-import type { Example } from './example';
-import { RESULTS, type ModelKey } from './results';
-import styles from './review-card.module.css';
+import { FaThumbsDown, FaThumbsUp } from "react-icons/fa";
+import type { Example } from "./example";
+import { RESULTS, type ModelKey } from "./results";
+import styles from "./review-card.module.css";
 
 const SHORT: Record<ModelKey, string> = {
-  nb: 'Naive Bayes',
-  textcnn: 'TextCNN',
-  bilstm: 'BiLSTM',
-  bert: 'BERT',
+  nb: "Naive Bayes",
+  textcnn: "TextCNN",
+  bilstm: "BiLSTM",
+  bert: "BERT",
 };
 const KEYS = Object.keys(SHORT) as ModelKey[];
 
-const fmt = (n: number) => n.toLocaleString('en-US');
+const fmt = (n: number) => n.toLocaleString("en-US");
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 
 export function ReviewCards({ examples }: { examples: Example[] }) {
@@ -30,7 +31,7 @@ function ReviewCard({ example: e }: { example: Example }) {
         <Thumb up={e.recommended} className={styles.thumb} />
         <div>
           <p className={styles.title}>
-            {e.recommended ? 'Recommended' : 'Not Recommended'}
+            {e.recommended ? "Recommended" : "Not Recommended"}
           </p>
           <p className={styles.hours}>{fmt(e.hours)} hrs on record</p>
         </div>
@@ -57,7 +58,7 @@ function ReviewCard({ example: e }: { example: Example }) {
                 <span className={styles.verdict}>
                   <Thumb up={yes} className={styles.mini} />
                   <span className={styles.srOnly}>
-                    {yes ? 'Recommended' : 'Not recommended'}
+                    {yes ? "Recommended" : "Not recommended"}
                   </span>
                   {pct(e.scores[k])}
                 </span>
@@ -71,16 +72,6 @@ function ReviewCard({ example: e }: { example: Example }) {
 }
 
 function Thumb({ up, className }: { up: boolean; className: string }) {
-  return (
-    <svg
-      aria-hidden
-      viewBox='0 0 24 24'
-      className={`${className} ${up ? '' : styles.down}`}
-    >
-      <path
-        fill='currentColor'
-        d='M7 10v11H3V10h4Zm2 11h8.4a2 2 0 0 0 2-1.6l1.4-7a2 2 0 0 0-2-2.4H14V5.5A2.5 2.5 0 0 0 11.5 3L9 10v11Z'
-      />
-    </svg>
-  );
+  const Icon = up ? FaThumbsUp : FaThumbsDown;
+  return <Icon aria-hidden className={className} />;
 }
