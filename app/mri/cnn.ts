@@ -1,4 +1,4 @@
-import { 
+import {
   dense,
   f32,
   i8,
@@ -7,8 +7,8 @@ import {
   softmax,
   type Layer,
   type Tensors,
-} from "~/lib/nn";
-import type { Activation, Manifest } from './model'
+} from '~/lib/nn';
+import type { Activation, Manifest } from './model';
 
 export const ACTIVATIONS: Record<Activation, (x: number) => number> = {
   relu: (x) => (x > 0 ? x : 0),
@@ -25,7 +25,7 @@ export function conv3x3(
   act: (x: number) => number,
 ): Float32Array {
   const outChannels = bias.length;
-  const out = new Float32Array(size * size * outChannels)
+  const out = new Float32Array(size * size * outChannels);
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const o = (y * size + x) * outChannels;
@@ -33,13 +33,13 @@ export function conv3x3(
       for (let ky = 0; ky < 3; ky++) {
         const iy = y + ky - 1;
         if (iy < 0 || iy >= size) continue;
-        for (let kx = 0; kx <3; kx++) {
+        for (let kx = 0; kx < 3; kx++) {
           const ix = x + kx - 1;
           if (ix < 0 || ix >= size) continue;
           const i = (iy * size + ix) * inChannels;
           const k = (ky * 3 + kx) * inChannels * outChannels;
           for (let c = 0; c < inChannels; c++) {
-            const v = input[i + c]
+            const v = input[i + c];
             if (v === 0) continue;
             const kc = k + c * outChannels;
             for (let f = 0; f < outChannels; f++) {
@@ -51,7 +51,7 @@ export function conv3x3(
       for (let f = 0; f < outChannels; f++) out[o + f] = act(out[o + f]);
     }
   }
-  return out
+  return out;
 }
 
 export function maxPool2(
@@ -68,7 +68,7 @@ export function maxPool2(
       for (let c = 0; c < channels; c++) {
         if (input[i + c] > out[o + c]) out[o + c] = input[i + c];
       }
-    } 
+    }
   }
   return out;
 }
@@ -118,7 +118,11 @@ export class TumorCNN {
     let channels = 1;
     for (const { kernel, bias } of this.convs) {
       const act = ACTIVATIONS[conv];
-      x = maxPool2(conv3x3(x, size, channels, kernel, bias, act), size, bias.length);
+      x = maxPool2(
+        conv3x3(x, size, channels, kernel, bias, act),
+        size,
+        bias.length,
+      );
       size /= 2;
       channels = bias.length;
     }

@@ -1,8 +1,8 @@
-import { readBytes } from "~/lib/download";
-import { readTensors, type TensorSpec } from "~/lib/nn";
-import { TumorCNN } from "./cnn";
+import { readBytes } from '~/lib/download';
+import { readTensors, type TensorSpec } from '~/lib/nn';
+import { TumorCNN } from './cnn';
 
-export type Activation = 'relu' | 'tanh' | 'elu'
+export type Activation = 'relu' | 'tanh' | 'elu';
 
 export type Manifest = {
   version: number;
@@ -10,7 +10,7 @@ export type Manifest = {
   activations: {
     conv: Activation;
     dense: Activation;
-    output: 'sigmoid' | 'softmax'
+    output: 'sigmoid' | 'softmax';
   };
   decision: { output: 'sigmoid'; threshold: number } | { output: 'softmax' };
   inputSize: number;
@@ -39,7 +39,7 @@ export async function loadModel(
     received += n;
     onProgress(Math.min(1, received / m.sizeBytes));
   });
-  return new TumorCNN(m, readTensors(buffer, m.tensors))
+  return new TumorCNN(m, readTensors(buffer, m.tensors));
 }
 
 export async function loadImages(): Promise<EvalImage[]> {
@@ -47,7 +47,7 @@ export async function loadImages(): Promise<EvalImage[]> {
 }
 
 export async function readPixels(file: string): Promise<Float32Array> {
-  const blob = await (await get(file)).blob()
+  const blob = await (await get(file)).blob();
   const bitmap = await createImageBitmap(blob, {
     colorSpaceConversion: 'none',
   });
