@@ -1,15 +1,15 @@
 /** Builds the Steam models from public/models/steam, the way loadModels does
  * in the browser, for the tests that need them. */
-import { readFileSync } from 'node:fs';
+import { readFileSync } from "node:fs";
 
-import { buildModels, type Manifest } from '../app/steam/models';
+import { buildModels, type Manifest } from "../app/steam/models";
 
-const MODELS = new URL('../public/models/steam/', import.meta.url);
-const text = (file: string) => readFileSync(new URL(file, MODELS), 'utf8');
+const MODELS = new URL("../public/models/steam/", import.meta.url);
+const text = (file: string) => readFileSync(new URL(file, MODELS), "utf8");
 const bytes = (file: string) =>
   new Uint8Array(readFileSync(new URL(file, MODELS))).buffer;
 
-export const manifest: Manifest = JSON.parse(text('manifest.json'));
+export const manifest: Manifest = JSON.parse(text("manifest.json"));
 
 export const models = buildModels(manifest, {
   vocab: text(manifest.vocab),

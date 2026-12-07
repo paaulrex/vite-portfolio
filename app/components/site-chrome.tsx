@@ -1,26 +1,30 @@
-import { Link } from 'react-router';
-import styles from './site-chrome.module.css';
+import { Link, NavLink } from "react-router";
+import { ExternalLink } from "./external-link";
+import styles from "./site-chrome.module.css";
 
 const LINKS = [
-  { label: 'GitHub', href: 'https://github.com/paaulrex' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pauldesilos' },
+  { label: "GitHub", href: "https://github.com/paaulrex" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/pauldesilos" },
 ];
-
-const linkClass =
-  'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100';
 
 export function SiteHeader() {
   return (
-    <header className={styles.header}>
-      <div className={styles.inner}>
-        <Link to='/' className={styles.name}>
+    <header>
+      <div className={`${styles.inner} ${styles.bar}`}>
+        <Link to="/" className={styles.name}>
           PDS
         </Link>
-        <nav className={styles.nav}>
+        <nav aria-label="Main" className={styles.nav}>
+          <NavLink
+            to="/projects"
+            className={({ isActive }) => (isActive ? styles.active : undefined)}
+          >
+            Projects
+          </NavLink>
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className={linkClass}>
+            <ExternalLink key={l.href} href={l.href}>
               {l.label}
-            </a>
+            </ExternalLink>
           ))}
         </nav>
       </div>

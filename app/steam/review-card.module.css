@@ -7,9 +7,9 @@
 .card {
   display: grid;
   grid-template-areas:
-    'head'
-    'body'
-    'models';
+    "head"
+    "body"
+    "models";
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 0.75rem;
@@ -35,10 +35,6 @@
   border-radius: 0.375rem;
   background: var(--text);
   color: var(--bg);
-}
-
-.down {
-  transform: rotate(180deg);
 }
 
 .title {
@@ -128,8 +124,8 @@
     grid-template-columns: 1fr 13rem;
     grid-template-rows: auto 1fr;
     grid-template-areas:
-      'head models'
-      'body models';
+      "head models"
+      "body models";
   }
 
   .models {

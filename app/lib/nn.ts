@@ -1,8 +1,8 @@
-/** Tensor views and the small bits of math the three models share. Kernels
+/** Tensor views and the small bits of math all in-browser models share. Kernels
  * are row-major [in, out], the Keras layout, so y = x · W + b. */
 export type TensorSpec = {
   name: string;
-  dtype: 'float32' | 'int8';
+  dtype: "float32" | "int8";
   shape: number[];
   offset: number;
   length: number;
@@ -15,7 +15,7 @@ export function readTensors(buffer: ArrayBuffer, specs: TensorSpec[]): Tensors {
   const out: Tensors = {};
   for (const { name, dtype, offset, length } of specs) {
     out[name] =
-      dtype === 'int8'
+      dtype === "int8"
         ? new Int8Array(buffer, offset, length)
         : new Float32Array(buffer, offset, length / 4);
   }
@@ -77,8 +77,8 @@ export class Embedding {
   private readonly scale: Float32Array;
 
   constructor(t: Tensors) {
-    this.q = i8(t, 'embedding');
-    this.scale = f32(t, 'embedding.scale');
+    this.q = i8(t, "embedding");
+    this.scale = f32(t, "embedding.scale");
     this.dim = this.q.length / this.scale.length;
   }
 

@@ -1,34 +1,34 @@
-import data from './results.json';
-import { LEVELS, Q_CONFIGS } from './sokoban';
+import data from "./results.json";
+import { LEVELS, Q_CONFIGS } from "./sokoban";
 
-export type Agent = 'qlearning' | 'dqn';
-export type Schedule = 'equal' | 'random' | 'progressive';
+export type Agent = "qlearning" | "dqn";
+export type Schedule = "equal" | "random" | "progressive";
 
-export const AGENTS: Agent[] = ['qlearning', 'dqn'];
+export const AGENTS: Agent[] = ["qlearning", "dqn"];
 
 export const AGENT_LABEL: Record<Agent, string> = {
-  qlearning: 'Q-learning',
-  dqn: 'Deep Q-Network',
+  qlearning: "Q-learning",
+  dqn: "Deep Q-Network",
 };
 
 export const AGENT_SHORT: Record<Agent, string> = {
-  qlearning: 'QL',
-  dqn: 'DQN',
+  qlearning: "QL",
+  dqn: "DQN",
 };
 
 const CONFIG_LABEL: Record<string, string> = {
   ...Object.fromEntries(
     Object.entries(Q_CONFIGS).map(([id, cfg]) => [id, cfg.label]),
   ),
-  dqn_baseline: 'Baseline',
-  dqn_fast_sync: 'Fast sync',
-  dqn_large_buffer: 'Large buffer',
-  dqn_single_network: 'Single network',
+  dqn_baseline: "Baseline",
+  dqn_fast_sync: "Fast sync",
+  dqn_large_buffer: "Large buffer",
+  dqn_single_network: "Single network",
 };
 
 const RANDOM_LEVEL_LABEL: Record<string, string> = {
-  random: 'Random',
-  'random-hard': 'Random (hard)',
+  random: "Random",
+  "random-hard": "Random (hard)",
 };
 
 export type Run = {
@@ -54,12 +54,12 @@ export type LevelSummary = {
 };
 
 function asAgent(val: string): Agent {
-  if (val === 'qlearning' || val === 'dqn') return val;
+  if (val === "qlearning" || val === "dqn") return val;
   throw new Error(`Unknown agent in results.json: ${val}`);
 }
 
 function asSchedule(val: string): Schedule {
-  if (val === 'equal' || val === 'random' || val === 'progressive') {
+  if (val === "equal" || val === "random" || val === "progressive") {
     return val;
   }
   throw new Error(`Unknown schedule in results.json ${val}`);

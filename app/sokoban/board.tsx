@@ -1,5 +1,5 @@
-import styles from './board.module.css';
-import type { LevelSpec } from './sokoban';
+import styles from "./board.module.css";
+import type { LevelSpec } from "./sokoban";
 
 const WALL = 1;
 const TARGET = 4;
@@ -26,7 +26,7 @@ export function Board({
 
   return (
     <div
-      role='img'
+      role="img"
       aria-label={`${level.label} board, ${onTarget} of ${boxes.length} boxes on targets`}
       className={styles.board}
       style={{

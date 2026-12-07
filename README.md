@@ -1,20 +1,34 @@
 # Paul De Silos · Portfolio
 
-Projects from my Master’s in Software Engineering at Penn State. Each project page shows the results and, where it can, a demo that runs entirely in your browser. The site is fully static: there is no backend.
+Projects from my Master’s in Software Engineering at Penn State. Each project page shows the results and a demo that runs entirely in your browser, models included. The site is fully static: there is no backend.
 
 ## Projects
 
 | Project | Course | Status |
 | --- | --- | --- |
-| Sokoban RL | Reinforcement Learning (AI 801) | Results page done. In-browser training demo next. |
-| Steam review sentiment | Natural Language Processing | Planned |
-| Brain MRI tumor CNN | Deep Learning | Planned |
+| Sokoban RL | Reinforcement Learning (AI 801) | Live. Train a Q-learning agent in your browser, and compare the team’s 21 training runs. |
+| Steam review sentiment | Natural Language Processing (AI 574) | Live. Write a review and three models vote on it. The fourth, a fine-tuned BERT, is too big for a browser, so the page links to it instead. |
+| Brain MRI tumor CNN | Deep Learning (AI 570) | In progress. The in-browser model is written and tested; the page is waiting on the model export. |
+| Adventurer’s Forge | Software Engineering Capstone | Still in work |
+
+## How the demos run in your browser
+
+The models were trained in Python, each in its project’s own repository. For each one:
+
+1. An export script in that repository writes the trained weights to `public/models/<project>/`: a `manifest.json` that lists every tensor, and one binary file. The largest weight matrices are stored as 8-bit integers with a scale for each row or column, which makes them about a quarter of the size.
+2. A hand-written TypeScript forward pass in `app/<project>/` reads those weights. `app/lib/` holds the pieces the models share.
+3. Tests compare the TypeScript outputs with reference outputs that the export script saved from Python, in `test/fixtures/`.
+
+The weights download only when a visitor presses Load, and a progress bar shows the download. Nothing a visitor types leaves the page.
+
+Sokoban works differently. Its environment and Q-learning agent are small enough to port whole, so the demo trains a fresh agent live.
 
 ## Stack
 
 - [React Router 8](https://reactrouter.com/) in framework mode, prerendered to static HTML
 - React 19, TypeScript, Vite 8
 - CSS Modules, with design tokens in `app/app.css`
+- [react-icons](https://react-icons.github.io/react-icons/) (Lucide and Font Awesome)
 - Vitest and Prettier
 
 ## Getting started
@@ -34,34 +48,55 @@ The dev server runs at http://localhost:5173.
 | `npm run build` | Prerenders every route into `build/client` |
 | `npm test` | Runs the unit tests |
 | `npm run typecheck` | Generates route types, then runs `tsc` |
-| `npm run format` | Formats `app`, `test` and the config files with Prettier |
+| `npm run format` | Formats `app`, `test` and the root config files with Prettier |
 
 ## Project layout
 
 ```
 app/
-  root.tsx           Page shell: header, footer, error page
-  routes.ts          Route table
-  app.css            Design tokens, reset and base element styles
-  components/        Site header and footer
-  routes/            One file per page, each with its own .module.css
+  root.tsx            Page shell: header, footer, fonts, error page
+  routes.ts           Route table
+  app.css             Design tokens, reset and base styles
+  projects.ts         The project list on the Projects page
+  components/         Header and footer, external links, project icons, shared project-page styles
+  lib/                Code the in-browser models share: tensor views, layers, download progress
+  routes/             One file per page, each with its own .module.css
   sokoban/
-    sokoban.ts       TypeScript port of the Sokoban environment and Q-learning agent
-    results.json     Results from the team’s 21 training runs
-    results.ts       Turns results.json into the numbers the page shows
-    charts.tsx       Ranked-runs and per-level bar charts
-test/                Vitest unit tests
-amplify.yml          AWS Amplify build settings
+    sokoban.ts        TypeScript port of the Sokoban environment and Q-learning agent
+    trainer.ts        The training loop behind the in-browser demo
+    results.json      Results from the team’s 21 training runs
+    results.ts        Turns results.json into the numbers the page shows
+    charts.tsx        Ranked-runs, per-level and learning-curve charts
+  steam/
+    tokenize.ts       The Python tokenizers, ported
+    classifiers.ts    Naive Bayes, TextCNN and BiLSTM forward passes
+    models.ts         Loads the exported weights and scores a review
+    results.ts        Test-set scores for all four models
+  mri/
+    cnn.ts            The tumor CNN’s forward pass
+    model.ts          Loads the exported model and evaluation images
+public/models/        Exported model weights, downloaded only when a visitor loads a demo
+test/                 Vitest tests, plus parity fixtures from the Python projects
+amplify.yml           AWS Amplify build settings
 ```
 
-## Styling
+## Design
 
-Each component imports its own `.module.css`, so class names are scoped to that file. All colors are CSS variables in `app/app.css`. Dark mode follows the system setting and is a single block that redefines them.
+Headings use Space Grotesk and body text uses Inter, both from Google Fonts. The palette is warm gray and ink with a peach accent. `--accent` colors shapes and bars, and `--accent-text` colors words so they keep enough contrast against the background.
+
+Each component imports its own `.module.css`, so class names are scoped to that file. All colors are CSS variables in `app/app.css`, and dark mode follows the system setting with a single block that redefines them.
+
+Icons come from react-icons and are hidden from screen readers when they’re only decoration. Links to other sites open in a new tab and say so.
 
 ## Tests
 
-- `test/sokoban.test.ts` covers the environment and the agent: level layouts, rewards, deadlock checks, the Q-learning update, and seeded training runs that must solve the easier levels.
-- `test/results.test.ts` pins the numbers and claims on the Sokoban page. If `results.json` changes, these tests fail until the page copy is checked against the new data.
+- `sokoban.test.ts` covers the environment and agent: level layouts, rewards, deadlock checks, the Q-learning update, and seeded training runs that must solve the easier levels.
+- `trainer.test.ts` covers the training loop behind the Sokoban demo.
+- `results.test.ts` pins the numbers and claims on the Sokoban page. If `results.json` changes, these tests fail until the page copy is checked against the new data.
+- `steam.test.ts` checks that the tokenizers and all three models match the Python originals on the exported fixtures, down to each verdict.
+- `steam-results.test.ts` and `steam-examples.test.ts` check the Steam page’s numbers and sample reviews, rescored with the models the site ships.
+- `steam-load.test.ts` covers the model download and its progress reporting.
+- `mri.test.ts` covers the CNN’s building blocks. Its parity tests against Python are skipped until the MRI export is committed.
 
 ## Deployment
 
@@ -75,4 +110,6 @@ Amplify needs one rewrite rule (Hosting → Rewrites and redirects) so unknown U
 
 ## Credits
 
-Sokoban RL was a team project for AI 801 at Penn State with Jerum H. and Larry M. `results.json` comes from the team’s training runs, and `app/sokoban/sokoban.ts` is a TypeScript port of the team’s Python environment and Q-learning agent.
+- Sokoban RL was a team project for AI 801 at Penn State with Jerum H. and Larry M. `results.json` comes from the team’s training runs, and `app/sokoban/sokoban.ts` is a TypeScript port of the team’s Python environment and Q-learning agent.
+- The brain MRI tumor CNN was a team project with Justin L. and Padma P. `app/mri/` rebuilds the team’s Keras model for the browser.
+- Steam review sentiment was a solo project.

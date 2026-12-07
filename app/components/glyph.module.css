@@ -1,0 +1,8 @@
+.glyph {
+  flex: none;
+  color: var(--accent-text);
+}
+
+.muted {
+  color: var(--text-subtle);
+}

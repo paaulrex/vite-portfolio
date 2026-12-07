@@ -10,9 +10,9 @@ import {
   type LevelSpec,
   type QConfig,
   type Snapshot,
-} from './sokoban';
+} from "./sokoban";
 
-export const DEMO_LEVELS = LEVELS.filter((l) => l.id !== 'challenge2');
+export const DEMO_LEVELS = LEVELS.filter((l) => l.id !== "challenge2");
 
 const CHART_POINTS = 50;
 

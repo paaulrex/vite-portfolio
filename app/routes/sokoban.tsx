@@ -1,7 +1,7 @@
-import { Link } from 'react-router';
+import { Link } from "react-router";
 
-import { LevelsChart, RunsChart, SERIES_COLOR } from '~/sokoban/charts';
-import { SokobanDemo } from '~/sokoban/demo';
+import { LevelsChart, RunsChart, SERIES_COLOR } from "~/sokoban/charts";
+import { SokobanDemo } from "~/sokoban/demo";
 import {
   AGENT_LABEL,
   bestRun,
@@ -9,32 +9,32 @@ import {
   runs,
   totals,
   type Agent,
-} from '~/sokoban/results';
-import type { Route } from './+types/sokoban';
-import styles from '~/components/project.module.css';
+} from "~/sokoban/results";
+import type { Route } from "./+types/sokoban";
+import styles from "~/components/project.module.css";
 
 /** TODO: Need more descriptions */
 const CREDIT =
-  'This work is a project for a graduate-level course with team members Jerum H. and Larry M. I built the multi-level training harness behind every number on this page: the hyperparameter configs, the three level schedules, the results export, and the batch script that ran all 21 runs (about 17 hours).';
+  "This work is a project for a graduate-level course with team members Jerum H. and Larry M. I built the multi-level training harness behind every number on this page: the hyperparameter configs, the three level schedules, the results export, and the batch script that ran all 21 runs (about 17 hours).";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: 'Sokoban RL | Paul De Silos' },
+    { title: "Sokoban RL | Paul De Silos" },
     {
-      name: 'description',
+      name: "description",
       content:
-        'Tabular Q-learning vs a deep Q-network on 12 Sokoban levels, with results from 21 training runs.',
+        "Tabular Q-learning vs a deep Q-network on 12 Sokoban levels, with results from 21 training runs.",
     },
   ];
 }
 
 const REWARDS = [
-  ['Solve the level (bonus)', '+500'],
-  ['Push a box onto a target', '+10'],
-  ['Push a box onto plain floor', '+0.5'],
-  ['Take a step', '-0.5'],
-  ['Make a blocked move, or a push that would trap a box', '-1'],
-  ['Push a box off a target', '-10'],
+  ["Solve the level (bonus)", "+500"],
+  ["Push a box onto a target", "+10"],
+  ["Push a box onto plain floor", "+0.5"],
+  ["Take a step", "-0.5"],
+  ["Make a blocked move, or a push that would trap a box", "-1"],
+  ["Push a box off a target", "-10"],
 ] as const;
 
 function StatTile({
@@ -67,14 +67,14 @@ function StatTile({
 }
 
 export default function Sokoban() {
-  const ql = bestRun('qlearning');
-  const dqn = bestRun('dqn');
+  const ql = bestRun("qlearning");
+  const dqn = bestRun("dqn");
   const pct = (n: number) => `${Math.round(n)}%`;
 
   return (
     <main>
-      <Link to='/' className={styles.back}>
-        ← All projects
+      <Link to="/projects" className={styles.back}>
+        &larr; All projects
       </Link>
 
       <header className={styles.intro}>
@@ -106,24 +106,24 @@ export default function Sokoban() {
       <section className={styles.section}>
         <h2>Results</h2>
         <p className={styles.text}>
-          Each of the {totals.runs} runs trained one agent for{' '}
-          {totals.episodesPerRun.toLocaleString('en-US')} episodes over all{' '}
+          Each of the {totals.runs} runs trained one agent for{" "}
+          {totals.episodesPerRun.toLocaleString("en-US")} episodes over all{" "}
           {totals.levels} levels then played each level twice with exploration
           turned off ({totals.attemptsPerRun} test attempts). Runs differ in
-          hyperparameters and in how episodes were split across levels:{' '}
+          hyperparameters and in how episodes were split across levels:{" "}
           <em>equal</em> (an even share), <em>random</em> (a random level each
           episode) or <em>progressive</em> (more episodes on harder levels).
         </p>
 
         <div className={styles.tiles}>
           <StatTile
-            agent='qlearning'
+            agent="qlearning"
             label={`Best ${AGENT_LABEL.qlearning} run`}
             value={pct(ql.run.solveRate)}
             detail={`${ql.run.solved} of ${ql.run.attempts} solved · ${ql.run.configLabel}, ${ql.run.schedule}`}
           />
           <StatTile
-            agent='dqn'
+            agent="dqn"
             label={`Best ${AGENT_LABEL.dqn} run`}
             value={pct(dqn.run.solveRate)}
             detail={`${dqn.run.solved} of ${dqn.run.attempts} solved · ${
@@ -133,16 +133,16 @@ export default function Sokoban() {
             }`}
           />
           <StatTile
-            label='Training per run'
-            value={totals.episodesPerRun.toLocaleString('en-US')}
+            label="Training per run"
+            value={totals.episodesPerRun.toLocaleString("en-US")}
             detail={`episodes across ${totals.levels} levels`}
           />
         </div>
 
         <ul className={styles.findings}>
           <li>
-            Tabular Q-learning beat DQN. It&rsquo;s best run solved{' '}
-            {pct(ql.run.solveRate)} of test attempts, against{' '}
+            Tabular Q-learning beat DQN. It&rsquo;s best run solved{" "}
+            {pct(ql.run.solveRate)} of test attempts, against{" "}
             {pct(dqn.run.solveRate)} for DQN&rsquo;s best.
           </li>
           <li>

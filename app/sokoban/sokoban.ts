@@ -11,16 +11,16 @@
  */
 
 export type LevelId =
-  | 'easy'
-  | 'medium'
-  | 'hard'
-  | 'hard2'
-  | 'hard3'
-  | 'hard4'
-  | 'hard5'
-  | 'challenge'
-  | 'challenge1'
-  | 'challenge2';
+  | "easy"
+  | "medium"
+  | "hard"
+  | "hard2"
+  | "hard3"
+  | "hard4"
+  | "hard5"
+  | "challenge"
+  | "challenge1"
+  | "challenge2";
 
 export type LevelSpec = {
   id: LevelId;
@@ -35,12 +35,12 @@ export type LevelSpec = {
 
 export const LEVELS: LevelSpec[] = [
   {
-    id: 'easy',
-    label: 'Easy',
+    id: "easy",
+    label: "Easy",
     boxes: 1,
     maxSteps: 30,
     suggestedEpisodes: 500,
-    blurb: 'One push away from solved.',
+    blurb: "One push away from solved.",
     grid: [
       [1, 1, 1, 1, 1, 1],
       [1, 0, 0, 0, 0, 1],
@@ -50,12 +50,12 @@ export const LEVELS: LevelSpec[] = [
     ],
   },
   {
-    id: 'medium',
-    label: 'Medium',
+    id: "medium",
+    label: "Medium",
     boxes: 1,
     maxSteps: 60,
     suggestedEpisodes: 3000,
-    blurb: 'Push right, then walk around and push down.',
+    blurb: "Push right, then walk around and push down.",
     grid: [
       [1, 1, 1, 1, 1, 1, 1, 1],
       [1, 0, 0, 0, 0, 0, 0, 1],
@@ -66,12 +66,12 @@ export const LEVELS: LevelSpec[] = [
     ],
   },
   {
-    id: 'hard',
-    label: 'Hard',
+    id: "hard",
+    label: "Hard",
     boxes: 1,
     maxSteps: 80,
     suggestedEpisodes: 8000,
-    blurb: 'A wall under the box forces a sideways detour.',
+    blurb: "A wall under the box forces a sideways detour.",
     grid: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
       [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -84,12 +84,12 @@ export const LEVELS: LevelSpec[] = [
     ],
   },
   {
-    id: 'hard2',
-    label: 'Hard 2',
+    id: "hard2",
+    label: "Hard 2",
     boxes: 1,
     maxSteps: 100,
     suggestedEpisodes: 8000,
-    blurb: 'Two chambers joined by a single gap.',
+    blurb: "Two chambers joined by a single gap.",
     grid: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
       [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1],
@@ -99,12 +99,12 @@ export const LEVELS: LevelSpec[] = [
     ],
   },
   {
-    id: 'hard3',
-    label: 'Hard 3',
+    id: "hard3",
+    label: "Hard 3",
     boxes: 2,
     maxSteps: 120,
     suggestedEpisodes: 10000,
-    blurb: 'Two boxes routed past a pair of wall clusters.',
+    blurb: "Two boxes routed past a pair of wall clusters.",
     grid: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
       [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -116,12 +116,12 @@ export const LEVELS: LevelSpec[] = [
     ],
   },
   {
-    id: 'hard4',
-    label: 'Hard 4',
+    id: "hard4",
+    label: "Hard 4",
     boxes: 2,
     maxSteps: 150,
     suggestedEpisodes: 12000,
-    blurb: 'A maze wall with three narrow gaps.',
+    blurb: "A maze wall with three narrow gaps.",
     grid: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
       [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1],
@@ -135,12 +135,12 @@ export const LEVELS: LevelSpec[] = [
     ],
   },
   {
-    id: 'hard5',
-    label: 'Hard 5',
+    id: "hard5",
+    label: "Hard 5",
     boxes: 2,
     maxSteps: 100,
     suggestedEpisodes: 10000,
-    blurb: 'Targets tucked in an alcove, so push order matters.',
+    blurb: "Targets tucked in an alcove, so push order matters.",
     grid: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
       [1, 4, 4, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1],
@@ -150,12 +150,12 @@ export const LEVELS: LevelSpec[] = [
     ],
   },
   {
-    id: 'challenge',
-    label: 'Challenge',
+    id: "challenge",
+    label: "Challenge",
     boxes: 3,
     maxSteps: 200,
     suggestedEpisodes: 20000,
-    blurb: 'Three boxes, long detours around two wall clusters.',
+    blurb: "Three boxes, long detours around two wall clusters.",
     grid: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
       [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -169,12 +169,12 @@ export const LEVELS: LevelSpec[] = [
     ],
   },
   {
-    id: 'challenge1',
-    label: 'Challenge 1',
+    id: "challenge1",
+    label: "Challenge 1",
     boxes: 4,
     maxSteps: 300,
     suggestedEpisodes: 30000,
-    blurb: 'Four boxes, choke points near every target.',
+    blurb: "Four boxes, choke points near every target.",
     grid: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
       [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -192,12 +192,12 @@ export const LEVELS: LevelSpec[] = [
     ],
   },
   {
-    id: 'challenge2',
-    label: 'Challenge 2',
+    id: "challenge2",
+    label: "Challenge 2",
     boxes: 6,
     maxSteps: 500,
     suggestedEpisodes: 50000,
-    blurb: 'Six boxes. The hardest preset.',
+    blurb: "Six boxes. The hardest preset.",
     grid: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
       [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -226,7 +226,7 @@ export function getLevel(id: LevelId): LevelSpec {
 }
 
 /** Action order matches the Python Action enum: UP, DOWN, LEFT, RIGHT. */
-export const ACTION_NAMES = ['Up', 'Down', 'Left', 'Right'] as const;
+export const ACTION_NAMES = ["Up", "Down", "Left", "Right"] as const;
 const DR = [-1, 1, 0, 0];
 const DC = [0, 0, -1, 1];
 
@@ -298,7 +298,7 @@ export class SokobanEnv {
   }
 
   key(): string {
-    return this.player + '|' + this.boxes.join(',');
+    return this.player + "|" + this.boxes.join(",");
   }
 
   snapshot(): Snapshot {
@@ -428,7 +428,7 @@ export type QConfig = {
   epsilonMin: number;
 };
 
-export type QConfigId = 'baseline' | 'ql_fast_explore' | 'ql_high_gamma';
+export type QConfigId = "baseline" | "ql_fast_explore" | "ql_high_gamma";
 
 /** The three Q-learning configs from parameters.example.json. */
 export const Q_CONFIGS: Record<
@@ -436,24 +436,24 @@ export const Q_CONFIGS: Record<
   QConfig & { label: string; note: string }
 > = {
   baseline: {
-    label: 'Baseline',
-    note: 'α 0.15 · γ 0.97 · ε decay 0.9995 · ε floor 0.08',
+    label: "Baseline",
+    note: "α 0.15 · γ 0.97 · ε decay 0.9995 · ε floor 0.08",
     learningRate: 0.15,
     discountFactor: 0.97,
     epsilonDecay: 0.9995,
     epsilonMin: 0.08,
   },
   ql_fast_explore: {
-    label: 'Fast explore',
-    note: 'α 0.15 · γ 0.97 · ε decay 0.997 · ε floor 0.05',
+    label: "Fast explore",
+    note: "α 0.15 · γ 0.97 · ε decay 0.997 · ε floor 0.05",
     learningRate: 0.15,
     discountFactor: 0.97,
     epsilonDecay: 0.997,
     epsilonMin: 0.05,
   },
   ql_high_gamma: {
-    label: 'High gamma',
-    note: 'α 0.15 · γ 0.99 · ε decay 0.999 · ε floor 0.05',
+    label: "High gamma",
+    note: "α 0.15 · γ 0.99 · ε decay 0.999 · ε floor 0.05",
     learningRate: 0.15,
     discountFactor: 0.99,
     epsilonDecay: 0.999,

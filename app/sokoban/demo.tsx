@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from "react";
 
-import { Board } from './board';
-import styles from './demo.module.css';
+import { Board } from "./board";
+import styles from "./demo.module.css";
 import {
   ACTION_NAMES,
   Q_CONFIGS,
@@ -10,15 +10,15 @@ import {
   type Frame,
   type LevelId,
   type QConfigId,
-} from './sokoban';
+} from "./sokoban";
 import {
   DEMO_LEVELS,
   Trainer,
   dueEpisodes,
   trackBoxes,
   type Point,
-} from './trainer';
-import { TrainingChart } from './charts';
+} from "./trainer";
+import { TrainingChart } from "./charts";
 
 const STEP_MS = 200;
 const TRAIN_MS = 5000;
@@ -48,12 +48,12 @@ const progressOf = (t: Trainer): Progress => ({
   points: t.history.slice(),
 });
 
-const boxCount = (n: number) => `${n} ${n === 1 ? 'box' : 'boxes'}`;
-const fmt = (n: number) => n.toLocaleString('en-US');
+const boxCount = (n: number) => `${n} ${n === 1 ? "box" : "boxes"}`;
+const fmt = (n: number) => n.toLocaleString("en-US");
 
 export function SokobanDemo() {
   const [levelId, setLevelId] = useState<LevelId>(DEMO_LEVELS[0].id);
-  const [configId, setConfigId] = useState<QConfigId>('baseline');
+  const [configId, setConfigId] = useState<QConfigId>("baseline");
   const [replay, setReplay] = useState<Replay | null>(null);
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -178,12 +178,12 @@ export function SokobanDemo() {
           </select>
         </label>
         <button
-          type='button'
+          type="button"
           className={`${styles.button} ${styles.primary}`}
           onClick={trainer ? () => setSkipping(true) : train}
           disabled={skipping}
         >
-          {trainer ? 'Skip to end' : replay ? 'Train again' : 'Train'}
+          {trainer ? "Skip to end" : replay ? "Train again" : "Train"}
         </button>
       </div>
       <p className={styles.hint}>
@@ -201,7 +201,7 @@ export function SokobanDemo() {
       {trainer && progress && (
         <div className={styles.progress}>
           <progress
-            aria-label='Training progress'
+            aria-label="Training progress"
             value={progress.episode}
             max={trainer.total}
           />
@@ -215,7 +215,7 @@ export function SokobanDemo() {
         <>
           <div className={styles.playback}>
             <button
-              type='button'
+              type="button"
               className={styles.button}
               onClick={() => stepBy(-1)}
               disabled={frame === 0}
@@ -223,14 +223,14 @@ export function SokobanDemo() {
               Back
             </button>
             <button
-              type='button'
+              type="button"
               className={styles.button}
               onClick={togglePlay}
             >
-              {playing ? 'Pause' : atEnd ? 'Replay' : 'Play'}
+              {playing ? "Pause" : atEnd ? "Replay" : "Play"}
             </button>
             <button
-              type='button'
+              type="button"
               className={styles.button}
               onClick={() => stepBy(1)}
               disabled={atEnd}
@@ -240,13 +240,13 @@ export function SokobanDemo() {
             <span className={styles.stepInfo}>
               Move {current.step} of {moves}
               {current.action !== null &&
-                ` · ${ACTION_NAMES[current.action]}${current.invalid ? ' (blocked)' : ''}`}
+                ` · ${ACTION_NAMES[current.action]}${current.invalid ? " (blocked)" : ""}`}
               {` · reward ${current.total.toFixed(1)}`}
             </span>
           </div>
-          <p aria-live='polite' className={styles.summary}>
-            Trained for {fmt(replay.episodes)} episodes and saw{' '}
-            {fmt(replay.states)} distinct positions. With exploration off, it{' '}
+          <p aria-live="polite" className={styles.summary}>
+            Trained for {fmt(replay.episodes)} episodes and saw{" "}
+            {fmt(replay.states)} distinct positions. With exploration off, it{" "}
             {replay.solved
               ? `solved the level in ${moves} moves.`
               : `didn’t solve the level within ${level.maxSteps} moves.`}

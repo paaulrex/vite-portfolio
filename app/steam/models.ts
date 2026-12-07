@@ -1,8 +1,9 @@
-import { BiLSTM, NaiveBayes, TextCNN } from './classifiers';
-import { readTensors, type TensorSpec } from './nn';
-import { encode, tokenize } from './tokenize';
+import { BiLSTM, NaiveBayes, TextCNN } from "./classifiers";
+import { readTensors, type TensorSpec } from "../lib/nn";
+import { encode, tokenize } from "./tokenize";
+import { readBytes } from "~/lib/download";
 
-export type ModelId = 'nb' | 'textcnn' | 'bilstm';
+export type ModelId = "nb" | "textcnn" | "bilstm";
 
 type ModelSpec = {
   label: string;
@@ -19,7 +20,7 @@ export type Manifest = {
   padId: number;
   unkId: number;
   vocab: string;
-  models: Record<'textcnn' | 'bilstm', ModelSpec> & {
+  models: Record<"textcnn" | "bilstm", ModelSpec> & {
     nb: ModelSpec & { vocab: string; logPriorDelta: number };
   };
 };
@@ -55,34 +56,10 @@ export function buildModels(m: Manifest, files: ModelFiles) {
 
 export type Models = ReturnType<typeof buildModels>;
 
-async function readBytes(
-  res: Response,
-  onChunk: (bytes: number) => void,
-): Promise<ArrayBuffer> {
-  if (!res.body) return res.arrayBuffer();
-  const reader = res.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value);
-    size += value.length;
-    onChunk(value.length);
-  }
-  const out = new Uint8Array(size);
-  let offset = 0;
-  for (const chunk of chunks) {
-    out.set(chunk, offset);
-    offset += chunk.length;
-  }
-  return out.buffer;
-}
-
 /** Downloads everything the manifest lists and builds the models. */
 export async function loadModels(
   onProgress: (fraction: number) => void = () => {},
-  base = '/models/steam/',
+  base = "/models/steam/",
 ): Promise<Models> {
   const get = async (file: string) => {
     const res = await fetch(base + file);
@@ -90,7 +67,7 @@ export async function loadModels(
     return res;
   };
 
-  const m: Manifest = await (await get('manifest.json')).json();
+  const m: Manifest = await (await get("manifest.json")).json();
   const weights = [m.models.nb, m.models.textcnn, m.models.bilstm];
   const total = weights.reduce((sum, w) => sum + w.sizeBytes, 0);
   let received = 0;

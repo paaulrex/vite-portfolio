@@ -26,8 +26,8 @@ export function tokenSpans(text: string): [number, number][] {
 export function nbTerms(text: string): string[] {
   const plain = text
     .toLowerCase()
-    .normalize('NFKD')
-    .replace(/\p{Mn}/gu, '');
+    .normalize("NFKD")
+    .replace(/\p{Mn}/gu, "");
   const words = plain.match(TERM) ?? [];
   return [...words, ...words.slice(1).map((w, i) => `${words[i]} ${w}`)];
 }

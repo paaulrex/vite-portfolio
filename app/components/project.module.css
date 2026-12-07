@@ -13,9 +13,6 @@
 
 .eyebrow {
   margin-top: 1.5rem;
-}
-
-.eyebrow {
   font-size: 0.75rem;
   letter-spacing: 0.025em;
   text-transform: uppercase;
@@ -29,12 +26,14 @@
 .lede {
   margin-top: 0.75rem;
   color: var(--text-muted);
+  max-width: var(--text-width);
 }
 
 .credit {
   margin-top: 0.75rem;
   font-size: 0.875rem;
   color: var(--text-subtle);
+  max-width: var(--text-width);
 }
 
 .section {
@@ -44,6 +43,7 @@
 .text {
   margin-top: 0.5rem;
   color: var(--text-muted);
+  max-width: var(--text-width);
 }
 
 .tiles {
