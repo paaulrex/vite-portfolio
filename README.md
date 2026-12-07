@@ -9,7 +9,7 @@ Projects from my Master’s in Software Engineering at Penn State. Each project 
 | Sokoban RL | Reinforcement Learning (AI 801) | Live. Train a Q-learning agent in your browser, and compare the team’s 21 training runs. |
 | Steam review sentiment | Natural Language Processing (AI 574) | Live. Write a review and three models vote on it. The fourth, a fine-tuned BERT, is too big for a browser, so the page links to it instead. |
 | Brain MRI tumor CNN | Deep Learning (AI 570) | In progress. The in-browser model is written and tested; the page is waiting on the model export. |
-| Adventurer’s Forge | Software Engineering Capstone | On hold |
+| Adventurer’s Forge | Software Engineering Capstone | Still in work |
 
 ## How the demos run in your browser
 
@@ -99,3 +99,17 @@ Icons come from react-icons and are hidden from screen readers when they’re on
 - `mri.test.ts` covers the CNN’s building blocks. Its parity tests against Python are skipped until the MRI export is committed.
 
 ## Deployment
+
+`react-router.config.ts` sets `ssr: false` and `prerender: true`, so `npm run build` produces plain static files in `build/client`. AWS Amplify Hosting builds the site with `amplify.yml` and serves that folder.
+
+Amplify needs one rewrite rule (Hosting → Rewrites and redirects) so unknown URLs get the site’s 404 page:
+
+| Source | Target | Type |
+| --- | --- | --- |
+| `/<*>` | `/__spa-fallback.html` | Not found (404) |
+
+## Credits
+
+- Sokoban RL was a team project for AI 801 at Penn State with Jerum H. and Larry M. `results.json` comes from the team’s training runs, and `app/sokoban/sokoban.ts` is a TypeScript port of the team’s Python environment and Q-learning agent.
+- The brain MRI tumor CNN was a team project with Justin L. and Padma P. `app/mri/` rebuilds the team’s Keras model for the browser.
+- Steam review sentiment was a solo project.
