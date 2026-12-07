@@ -10,7 +10,8 @@ import {
   denseInt8,
   maxPool2,
 } from "../app/mri/cnn";
-import type { Manifest } from "../app/mri/model";
+import type { Activation, Manifest } from "../app/mri/model";
+import { SIZE, tinyModel, tinyScan } from "./mri-tiny";
 import { decodeGrayPng } from "./png";
 
 const identity = (x: number) => x;
@@ -67,6 +68,133 @@ describe("CNN building blocks", () => {
     expect(ACTIVATIONS.elu(-1)).toBeCloseTo(Math.exp(-1) - 1, 12);
     expect(ACTIVATIONS.elu(3)).toBe(3);
     expect(ACTIVATIONS.tanh(0.5)).toBeCloseTo(Math.tanh(0.5), 12);
+  });
+});
+
+// A plain reference implementation, written separately from cnn.ts: images
+// are [row][column][channel] arrays and nothing is skipped or reused.
+type Grid = number[][][];
+
+function refConv(
+  img: Grid,
+  kernel: ArrayLike<number>,
+  bias: ArrayLike<number>,
+  act: (x: number) => number,
+): Grid {
+  const size = img.length;
+  const inC = img[0][0].length;
+  const outC = bias.length;
+  return img.map((row, y) =>
+    row.map((_, x) =>
+      Array.from({ length: outC }, (_, f) => {
+        let sum = bias[f];
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const [yy, xx] = [y + dy, x + dx];
+            if (yy < 0 || xx < 0 || yy >= size || xx >= size) continue;
+            for (let c = 0; c < inC; c++) {
+              const k = (((dy + 1) * 3 + (dx + 1)) * inC + c) * outC + f;
+              sum += img[yy][xx][c] * kernel[k];
+            }
+          }
+        }
+        return act(sum);
+      }),
+    ),
+  );
+}
+
+function refPool(img: Grid): Grid {
+  return Array.from({ length: img.length / 2 }, (_, y) =>
+    Array.from({ length: img.length / 2 }, (_, x) =>
+      img[2 * y][2 * x].map((_, c) =>
+        Math.max(
+          img[2 * y][2 * x][c],
+          img[2 * y][2 * x + 1][c],
+          img[2 * y + 1][2 * x][c],
+          img[2 * y + 1][2 * x + 1][c],
+        ),
+      ),
+    ),
+  );
+}
+
+function refPredict(
+  m: Manifest,
+  t: ReturnType<typeof tinyModel>["tensors"],
+  pixels: Float32Array,
+): number {
+  const { conv, dense, output } = m.activations;
+  let img: Grid = Array.from({ length: SIZE }, (_, y) =>
+    Array.from({ length: SIZE }, (_, x) => [pixels[y * SIZE + x]]),
+  );
+  for (const n of [1, 2, 3]) {
+    img = refPool(
+      refConv(img, t[`conv${n}.kernel`], t[`conv${n}.bias`], ACTIVATIONS[conv]),
+    );
+  }
+  const x = img.flat(2); // channels last, as Keras flattens
+  const [q, scale, bias] = [
+    t["dense.kernel"],
+    t["dense.scale"],
+    t["dense.bias"],
+  ];
+  const hidden = Array.from(bias, (b, j) => {
+    let sum = b;
+    for (let i = 0; i < x.length; i++)
+      sum += x[i] * q[i * bias.length + j] * scale[j];
+    return ACTIVATIONS[dense](sum);
+  });
+  const [w, ob] = [t["out.kernel"], t["out.bias"]];
+  const z = Array.from(ob, (b, j) =>
+    hidden.reduce((s, h, i) => s + h * w[i * ob.length + j], b),
+  );
+  if (output === "sigmoid") return 1 / (1 + Math.exp(-z[0]));
+  return Math.exp(z[1]) / (Math.exp(z[0]) + Math.exp(z[1]));
+}
+
+describe("TumorCNN", () => {
+  const configs: [Activation, Activation, "sigmoid" | "softmax"][] = [
+    ["relu", "relu", "sigmoid"],
+    ["elu", "tanh", "softmax"],
+    ["tanh", "elu", "sigmoid"],
+  ];
+
+  it.each(configs)(
+    "%s conv, %s dense, %s output matches the reference",
+    (conv, dense, output) => {
+      const { manifest, tensors } = tinyModel(conv, dense, output);
+      const model = new TumorCNN(manifest, tensors);
+      for (const seed of [2, 3, 4]) {
+        const scan = tinyScan(seed);
+        const p = model.predict(scan);
+        expect(p).toBeGreaterThan(0);
+        expect(p).toBeLessThan(1);
+        expect(p).toBeCloseTo(refPredict(manifest, tensors, scan), 5);
+      }
+    },
+  );
+
+  it("calls a tumor above 0.35 for sigmoid models, as eval_model.py does", () => {
+    const { manifest, tensors } = tinyModel("relu", "relu", "sigmoid");
+    const model = new TumorCNN(manifest, tensors);
+    expect(model.hasTumor(0.35)).toBe(false);
+    expect(model.hasTumor(0.3501)).toBe(true);
+  });
+
+  it("calls a tumor when it is the likelier class for softmax models", () => {
+    const { manifest, tensors } = tinyModel("relu", "relu", "softmax");
+    const model = new TumorCNN(manifest, tensors);
+    expect(model.hasTumor(0.5)).toBe(false);
+    expect(model.hasTumor(0.5001)).toBe(true);
+  });
+
+  it("fails clearly when a tensor is missing", () => {
+    const { manifest, tensors } = tinyModel("relu", "relu", "sigmoid");
+    delete tensors["dense.scale"];
+    expect(() => new TumorCNN(manifest, tensors)).toThrow(
+      "Missing tensor dense.scale",
+    );
   });
 });
 
