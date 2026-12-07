@@ -3,7 +3,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
-} from 'react';
+} from "react";
 
 import {
   AGENTS,
@@ -12,13 +12,13 @@ import {
   type Agent,
   type LevelSummary,
   type Run,
-} from './results';
-import styles from './charts.module.css';
-import type { Point } from './trainer';
+} from "./results";
+import styles from "./charts.module.css";
+import type { Point } from "./trainer";
 
 export const SERIES_COLOR: Record<Agent, string> = {
-  qlearning: 'var(--ql)',
-  dqn: 'var(--dqn)',
+  qlearning: "var(--ql)",
+  dqn: "var(--dqn)",
 };
 
 type LegendItem = { label: string; color: string };
@@ -38,7 +38,7 @@ const ARROW_STEP: Record<string, number> = {
 const TICKS = [0, 25, 50, 75, 100];
 
 const pct = (n: number) => `${Math.round(n)}%`;
-const fmt = (n: number) => n.toLocaleString('en-US');
+const fmt = (n: number) => n.toLocaleString("en-US");
 
 function useActiveMark(count: number) {
   const [active, setActive] = useState<number | null>(null);
@@ -127,7 +127,7 @@ function Axis({ labelClass }: { labelClass: string }) {
         {TICKS.map((t) => (
           <span
             key={t}
-            className={`${styles.tick} ${t % 50 ? styles.minorTick : ''}`}
+            className={`${styles.tick} ${t % 50 ? styles.minorTick : ""}`}
             style={{ left: `${t}%` }}
           >
             {t}%
@@ -153,7 +153,7 @@ function Bar({
 }) {
   return (
     <div
-      className={`${styles.bar} ${className} ${active ? styles.active : ''}`}
+      className={`${styles.bar} ${className} ${active ? styles.active : ""}`}
     >
       <div
         className={styles.fill}
@@ -209,8 +209,8 @@ export function RunsChart({ runs }: { runs: Run[] }) {
 
   return (
     <ChartCard
-      title='Every training run, ranked'
-      subtitle={`Share of the ${runs[0].attempts} test attempts each run solved after ${runs[0].episodes.toLocaleString('en-US')} training episodes.`}
+      title="Every training run, ranked"
+      subtitle={`Share of the ${runs[0].attempts} test attempts each run solved after ${runs[0].episodes.toLocaleString("en-US")} training episodes.`}
       table={
         <table className={styles.dataTable}>
           <thead>
@@ -242,8 +242,8 @@ export function RunsChart({ runs }: { runs: Run[] }) {
     >
       <div
         {...chartProps}
-        role='group'
-        aria-label='Every training run, ranked by solve rate. Use the arrow keys to step through runs.'
+        role="group"
+        aria-label="Every training run, ranked by solve rate. Use the arrow keys to step through runs."
         className={`${styles.chart} ${styles.runs}`}
       >
         {runs.map((r, i) => (
@@ -283,8 +283,8 @@ export function RunsChart({ runs }: { runs: Run[] }) {
         ))}
         <Axis labelClass={styles.runLabel} />
       </div>
-      <p aria-live='polite' className={styles.srOnly}>
-        {active === null ? '' : describe(runs[active])}
+      <p aria-live="polite" className={styles.srOnly}>
+        {active === null ? "" : describe(runs[active])}
       </p>
     </ChartCard>
   );
@@ -302,8 +302,8 @@ export function LevelsChart({ levels }: { levels: LevelSummary[] }) {
 
   return (
     <ChartCard
-      title='What each agent learned, level by level'
-      subtitle='Test attempts solved on each level, pooled across all runs of that agent.'
+      title="What each agent learned, level by level"
+      subtitle="Test attempts solved on each level, pooled across all runs of that agent."
       table={
         <table className={styles.dataTable}>
           <thead>
@@ -322,7 +322,7 @@ export function LevelsChart({ levels }: { levels: LevelSummary[] }) {
                 <td>{l.boxes}</td>
                 {AGENTS.map((a) => (
                   <td key={a}>
-                    {pct(l.results[a].rate)} ({l.results[a].solved} /{' '}
+                    {pct(l.results[a].rate)} ({l.results[a].solved} /{" "}
                     {l.results[a].attempts})
                   </td>
                 ))}
@@ -334,8 +334,8 @@ export function LevelsChart({ levels }: { levels: LevelSummary[] }) {
     >
       <div
         {...chartProps}
-        role='group'
-        aria-label='Solve rate per level for each agent. Use the arrow keys to step through bars.'
+        role="group"
+        aria-label="Solve rate per level for each agent. Use the arrow keys to step through bars."
         className={`${styles.chart} ${styles.levels}`}
       >
         {levels.map((l, li) => (
@@ -343,8 +343,8 @@ export function LevelsChart({ levels }: { levels: LevelSummary[] }) {
             <div className={styles.levelLabel}>
               <div className={styles.levelName}>{l.label}</div>
               <div className={styles.levelMeta}>
-                {l.boxes} {l.boxes === 1 ? 'box' : 'boxes'}
-                {l.generated && ' · generated'}
+                {l.boxes} {l.boxes === 1 ? "box" : "boxes"}
+                {l.generated && " · generated"}
               </div>
             </div>
             <div className={styles.levelTrack}>
@@ -378,8 +378,8 @@ export function LevelsChart({ levels }: { levels: LevelSummary[] }) {
         ))}
         <Axis labelClass={styles.levelLabel} />
       </div>
-      <p aria-live='polite' className={styles.srOnly}>
-        {active === null ? '' : describe(marks[active])}
+      <p aria-live="polite" className={styles.srOnly}>
+        {active === null ? "" : describe(marks[active])}
       </p>
     </ChartCard>
   );
@@ -387,20 +387,20 @@ export function LevelsChart({ levels }: { levels: LevelSummary[] }) {
 
 const LINES = [
   {
-    key: 'solveRate',
-    label: 'Solve rate while exploring',
-    short: 'Solved',
-    color: 'var(--ql)',
+    key: "solveRate",
+    label: "Solve rate while exploring",
+    short: "Solved",
+    color: "var(--ql)",
   },
   {
-    key: 'epsilon',
-    label: 'Exploration rate (ε)',
-    short: 'ε',
-    color: 'var(--eps)',
+    key: "epsilon",
+    label: "Exploration rate (ε)",
+    short: "ε",
+    color: "var(--eps)",
   },
 ] as const;
 
-type LineKey = (typeof LINES)[number]['key'];
+type LineKey = (typeof LINES)[number]["key"];
 
 function spread(a: number, b: number, gap = 14): [number, number] {
   if (Math.abs(a - b) >= gap) return [a, b];
@@ -421,8 +421,8 @@ export function TrainingChart({
   const range = (p: Point) => `${fmt(p.start)}–${fmt(p.end)}`;
   const path = (key: LineKey) =>
     points
-      .map((p, i) => `${i ? 'L' : 'M'}${px(p)} ${100 - p[key] * 100}`)
-      .join(' ');
+      .map((p, i) => `${i ? "L" : "M"}${px(p)} ${100 - p[key] * 100}`)
+      .join(" ");
   const last = points.at(-1);
   const ends = last && spread(last.solveRate * 100, last.epsilon * 100);
   const hover = active === null ? undefined : points[active];
@@ -447,8 +447,8 @@ export function TrainingChart({
       <Legend items={LINES} />
       <div
         {...chartProps}
-        role='group'
-        aria-label='Learning curve: solve rate and exploration rate over training. Use the arrow keys to step through points.'
+        role="group"
+        aria-label="Learning curve: solve rate and exploration rate over training. Use the arrow keys to step through points."
         className={`${styles.chart} ${styles.plot}`}
         onPointerMove={onPointerMove}
       >
@@ -464,8 +464,8 @@ export function TrainingChart({
         ))}
         <svg
           aria-hidden
-          viewBox='0 0 100 100'
-          preserveAspectRatio='none'
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
           className={styles.lines}
         >
           {LINES.map((l) => (
@@ -549,10 +549,10 @@ export function TrainingChart({
           </table>
         </div>
       </details>
-      <p aria-live='polite' className={styles.srOnly}>
+      <p aria-live="polite" className={styles.srOnly}>
         {hover
           ? `Episodes ${range(hover)}: ${pct(hover.solveRate * 100)} solved, ε ${pct(hover.epsilon * 100)}`
-          : ''}
+          : ""}
       </p>
     </figure>
   );

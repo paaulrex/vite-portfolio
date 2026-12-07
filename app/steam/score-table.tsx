@@ -1,5 +1,5 @@
-import { MODELS } from './results';
-import styles from './score-table.module.css';
+import { MODELS } from "./results";
+import styles from "./score-table.module.css";
 
 const MIN = 0.8;
 const MAX = 0.95;
@@ -18,8 +18,8 @@ export function ScoreTable() {
         </caption>
         <thead>
           <tr>
-            <th scope='col'>Model</th>
-            <th scope='col' className={styles.plotHead}>
+            <th scope="col">Model</th>
+            <th scope="col" className={styles.plotHead}>
               Macro-F1
               <span aria-hidden className={styles.ticks}>
                 {TICKS.map((t) => (
@@ -29,18 +29,18 @@ export function ScoreTable() {
                 ))}
               </span>
             </th>
-            <th scope='col'>Accuracy</th>
-            <th scope='col'>AUC</th>
-            <th scope='col'>F1, not recommended</th>
+            <th scope="col">Accuracy</th>
+            <th scope="col">AUC</th>
+            <th scope="col">F1, not recommended</th>
           </tr>
         </thead>
         <tbody>
           {MODELS.map((m) => (
             <tr key={m.label}>
-              <th scope='row'>
+              <th scope="row">
                 {m.label}
                 <span className={styles.meta}>
-                  {m.live ? 'Runs in your browser' : 'Too big to run here'}
+                  {m.live ? "Runs in your browser" : "Too big to run here"}
                 </span>
               </th>
               <td>

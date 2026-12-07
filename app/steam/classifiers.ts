@@ -9,8 +9,8 @@ import {
   softmax,
   type Layer,
   type Tensors,
-} from '../lib/nn';
-import { nbTerms } from './tokenize';
+} from "../lib/nn";
+import { nbTerms } from "./tokenize";
 
 /** TF-IDF features into multinomial Naive BNayes (2 classes, so a sigmoid) */
 export class NaiveBayes {
@@ -21,8 +21,8 @@ export class NaiveBayes {
 
   constructor(terms: string[], t: Tensors, logPriorDelta: number) {
     terms.forEach((term, col) => this.columns.set(term, col));
-    this.idf = f32(t, 'idf');
-    this.delta = f32(t, 'delta');
+    this.idf = f32(t, "idf");
+    this.delta = f32(t, "delta");
     this.logPriorDelta = logPriorDelta;
   }
 
@@ -67,8 +67,8 @@ export class TextCNN {
   constructor(t: Tensors, maxLen: number, padId: number) {
     this.embedding = new Embedding(t);
     this.convs = WIDTHS.map((k) => ({ k, ...layer(t, `conv_${k}`) }));
-    this.hidden = layer(t, 'dense');
-    this.out = layer(t, 'out');
+    this.hidden = layer(t, "dense");
+    this.out = layer(t, "out");
     this.maxLen = maxLen;
     this.padId = padId;
   }
@@ -116,12 +116,12 @@ export class BiLSTM {
       b: f32(t, `${name}.bias`),
     });
     this.embedding = new Embedding(t);
-    this.fwd = cell('fwd');
-    this.bwd = cell('bwd');
-    this.attn = layer(t, 'attn');
-    this.context = f32(t, 'attn.context');
-    this.hidden = layer(t, 'dense');
-    this.out = layer(t, 'out');
+    this.fwd = cell("fwd");
+    this.bwd = cell("bwd");
+    this.attn = layer(t, "attn");
+    this.context = f32(t, "attn.context");
+    this.hidden = layer(t, "dense");
+    this.out = layer(t, "out");
   }
 
   /** The probability, plus each token's share of the attn (sums to 1) */

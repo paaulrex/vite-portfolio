@@ -7,8 +7,8 @@ import {
   softmax,
   type Layer,
   type Tensors,
-} from '~/lib/nn';
-import type { Activation, Manifest } from './model';
+} from "~/lib/nn";
+import type { Activation, Manifest } from "./model";
 
 export const ACTIVATIONS: Record<Activation, (x: number) => number> = {
   relu: (x) => (x > 0 ? x : 0),
@@ -105,10 +105,10 @@ export class TumorCNN {
       kernel: f32(t, `conv${n}.kernel`),
       bias: f32(t, `conv${n}.bias`),
     }));
-    this.q = i8(t, 'dense.kernel');
-    this.scale = f32(t, 'dense.scale');
-    this.bias = f32(t, 'dense.bias');
-    this.out = layer(t, 'out');
+    this.q = i8(t, "dense.kernel");
+    this.scale = f32(t, "dense.scale");
+    this.bias = f32(t, "dense.bias");
+    this.out = layer(t, "out");
   }
 
   predict(pixels: Float32Array): number {
@@ -130,11 +130,11 @@ export class TumorCNN {
       ACTIVATIONS[denseAct],
     );
     const z = dense(hidden, this.out);
-    return output === 'sigmoid' ? sigmoid(z[0]) : softmax([z[0], z[1]])[1];
+    return output === "sigmoid" ? sigmoid(z[0]) : softmax([z[0], z[1]])[1];
   }
 
   hasTumor(p: number): boolean {
     const { decision } = this.manifest;
-    return p > (decision.output === 'sigmoid' ? decision.threshold : 0.5);
+    return p > (decision.output === "sigmoid" ? decision.threshold : 0.5);
   }
 }

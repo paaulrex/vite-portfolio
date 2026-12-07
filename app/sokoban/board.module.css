@@ -31,7 +31,7 @@
 }
 
 .piece::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 14%;
   border-radius: 4px;

@@ -1,6 +1,6 @@
 /** Decodes the 8-bit grayscale, non-interlaced PNGs export_web.py writes, so
  * tests can read the same pixels the browser gets from a canvas. */
-import { inflateSync } from 'node:zlib';
+import { inflateSync } from "node:zlib";
 
 export function decodeGrayPng(png: Buffer): {
   width: number;
@@ -12,18 +12,18 @@ export function decodeGrayPng(png: Buffer): {
   const idat: Buffer[] = [];
   for (let pos = 8; pos < png.length; ) {
     const length = png.readUInt32BE(pos);
-    const type = png.toString('latin1', pos + 4, pos + 8);
+    const type = png.toString("latin1", pos + 4, pos + 8);
     const data = png.subarray(pos + 8, pos + 8 + length);
-    if (type === 'IHDR') {
+    if (type === "IHDR") {
       width = data.readUInt32BE(0);
       height = data.readUInt32BE(4);
       const [depth, color, , , interlace] = data.subarray(8);
       if (depth !== 8 || color !== 0 || interlace !== 0) {
-        throw new Error('Expected an 8-bit grayscale, non-interlaced PNG');
+        throw new Error("Expected an 8-bit grayscale, non-interlaced PNG");
       }
-    } else if (type === 'IDAT') {
+    } else if (type === "IDAT") {
       idat.push(data);
-    } else if (type === 'IEND') {
+    } else if (type === "IEND") {
       break;
     }
     pos += 12 + length;
