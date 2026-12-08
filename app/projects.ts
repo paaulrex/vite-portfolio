@@ -20,7 +20,7 @@ export const PROJECTS: Project[] = [
     team: true,
     blurb: "A Q-Learning agent that trains live in your browser.",
     summary:
-      "Tabular Q-Learning agaisnt deep Q-network on 12 Sokoban levels, with results from 21 training runs. Pick a level and train a fresh agent while you watch.",
+      "Tabular Q-Learning against deep Q-network on 12 Sokoban levels, with results from 21 training runs. Pick a level and train a fresh agent while you watch.",
     tags: ["Q-learning", "Deep Q-network", "QL", "DQN"],
     glyph: "squares",
     to: "/projects/sokoban",
@@ -41,11 +41,12 @@ export const PROJECTS: Project[] = [
     name: "Brain MRI tumor CNN",
     course: "Deep Learning",
     team: true,
-    blurb: "Classifiy a scan from the evaluation set.",
+    blurb: "Classify a scan from the evaluation set.",
     summary:
-      "A convolutional neural network that flags brain tumor in MRI scans, trained in 18 configurations of activation functions. The most accurate one will classify scans in your browser.",
+      "One CNN trained with 18 combinations of activation functions to flag brain tumors in MRI scans. See how each one learned and where it failed, then run the top model in your browser.",
     tags: ["CNN", "TensorFlow"],
     glyph: "rings",
+    to: "/projects/brain-mri",
     repo: "https://github.com/paaulrex/image-rec",
   },
   {

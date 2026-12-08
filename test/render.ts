@@ -32,9 +32,10 @@ export function anchors(html: string): Anchor[] {
   );
 }
 
-/** The text in `html`, tags removed and entities decoded. */
+/** The text in `html`, tags removed and entities decoded. React's `<!-- -->`
+ * markers between text pieces are dropped, not spaced, as a browser shows. */
 export function text(html: string): string {
-  return decode(html.replace(/<[^>]*>/g, " "))
+  return decode(html.replace(/<!--.*?-->/g, "").replace(/<[^>]*>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
 }
