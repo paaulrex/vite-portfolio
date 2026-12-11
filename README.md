@@ -8,7 +8,7 @@ Projects from my Master’s in Software Engineering at Penn State. Each project 
 | --- | --- | --- |
 | Sokoban RL | Reinforcement Learning (AI 801) | Live. Train a Q-learning agent in your browser, and compare the team’s 21 training runs. |
 | Steam review sentiment | Natural Language Processing (AI 574) | Live. Write a review and three models vote on it. The fourth, a fine-tuned BERT, is too big for a browser, so the page links to it instead. |
-| Brain MRI tumor CNN | Deep Learning (AI 570) | In progress. The in-browser model is written and tested; the page is waiting on the model export. |
+|| Brain MRI tumor CNN | Deep Learning (AI 570) | Live. Compare how 18 activation-function configurations learned and where they failed, and run the top one on evaluation scans in your browser. |
 | Adventurer’s Forge | Software Engineering Capstone | Still in work |
 
 ## How the demos run in your browser
@@ -73,8 +73,12 @@ app/
     models.ts         Loads the exported weights and scores a review
     results.ts        Test-set scores for all four models
   mri/
-    cnn.ts            The tumor CNN’s forward pass
-    model.ts          Loads the exported model and evaluation images
+    cnn.ts              The tumor CNN’s forward pass
+    model.ts            Loads the exported model and evaluation images
+    results.json        Results for all 18 models, written by image-rec’s export script
+    results.ts          Ranks the models and picks the top and bottom three
+    accuracy-chart.tsx  Training, validation and evaluation accuracy for all 18 models
+    model-card.tsx      A model’s scores, training curve and most confident mistakes
 public/models/        Exported model weights, downloaded only when a visitor loads a demo
 test/                 Vitest tests, plus parity fixtures from the Python projects
 amplify.yml           AWS Amplify build settings
@@ -96,7 +100,10 @@ Icons come from react-icons and are hidden from screen readers when they’re on
 - `steam.test.ts` checks that the tokenizers and all three models match the Python originals on the exported fixtures, down to each verdict.
 - `steam-results.test.ts` and `steam-examples.test.ts` check the Steam page’s numbers and sample reviews, rescored with the models the site ships.
 - `steam-load.test.ts` covers the model download and its progress reporting.
-- `mri.test.ts` covers the CNN’s building blocks. Its parity tests against Python are skipped until the MRI export is committed.
+- `mri.test.ts` checks the CNN’s building blocks, runs the whole network against a separately written reference, and matches the Python export on real scans.
+- `mri-load.test.ts` covers the model download and its progress reporting.
+- `mri-results.test.ts` checks the exported results: consistency, the ranking, the top and bottom three, and every claim the page makes in words.
+- `site.test.ts`, `projects.test.ts` and `mri-page.test.ts` render the pages and check their links, titles, credits and content.
 
 ## Deployment
 
@@ -107,6 +114,8 @@ Amplify needs one rewrite rule (Hosting → Rewrites and redirects) so unknown U
 | Source | Target | Type |
 | --- | --- | --- |
 | `/<*>` | `/__spa-fallback.html` | Not found (404) |
+
+Every pull request runs `.github/workflows/ci.yml`: the formatting check, the typecheck, the tests and the build. `main` only takes changes through a pull request that passes it.
 
 ## Credits
 
