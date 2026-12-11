@@ -1,4 +1,7 @@
 .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   font-size: 0.875rem;
   color: var(--text-muted);
 }
@@ -44,6 +47,16 @@
   margin-top: 0.5rem;
   color: var(--text-muted);
   max-width: var(--text-width);
+}
+
+.text a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.text a:hover {
+  color: var(--accent-text);
 }
 
 .tiles {
@@ -135,7 +148,9 @@
 }
 
 .repo {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   margin-top: 1rem;
   font-size: 0.875rem;
   font-weight: 500;

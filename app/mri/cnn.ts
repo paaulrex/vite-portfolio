@@ -133,8 +133,12 @@ export class TumorCNN {
     return output === "sigmoid" ? sigmoid(z[0]) : softmax([z[0], z[1]])[1];
   }
 
-  hasTumor(p: number): boolean {
+  get threshold(): number {
     const { decision } = this.manifest;
-    return p > (decision.output === "sigmoid" ? decision.threshold : 0.5);
+    return decision.output === "sigmoid" ? decision.threshold : 0.5;
+  }
+
+  hasTumor(p: number): boolean {
+    return p > this.threshold;
   }
 }

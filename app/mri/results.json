@@ -1,0 +1,6495 @@
+{
+  "trainImages": 3257,
+  "valImages": 814,
+  "evalImages": 253,
+  "classes": ["no", "yes"],
+  "featured": "relu_relu_softmax",
+  "models": [
+    {
+      "id": "relu_relu_sigmoid",
+      "conv": "relu",
+      "dense": "relu",
+      "output": "sigmoid",
+      "accuracy": 0.9011857707509882,
+      "auc": 0.967412771560237,
+      "precision": {
+        "no": 0.8348623853211009,
+        "yes": 0.9513888888888888
+      },
+      "recall": {
+        "no": 0.9285714285714286,
+        "yes": 0.8838709677419355
+      },
+      "f1": {
+        "no": 0.8792270531400966,
+        "yes": 0.9163879598662207
+      },
+      "confusion": [
+        [91, 7],
+        [18, 137]
+      ],
+      "kerasLoss": 0.2971118986606598,
+      "kerasAccuracy": 0.8853754940711462,
+      "misclassified": [
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.7140881419181824
+        },
+        {
+          "file": "images/no-039.png",
+          "source": "eval_dataset/no/45 no.jpg",
+          "label": "no",
+          "pYes": 0.7076722383499146
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.8403365015983582
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.767927348613739
+        },
+        {
+          "file": "images/no-060.png",
+          "source": "eval_dataset/no/N26.JPG",
+          "label": "no",
+          "pYes": 0.5828514695167542
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.8606075644493103
+        },
+        {
+          "file": "images/no-086.png",
+          "source": "eval_dataset/no/no 89.jpg",
+          "label": "no",
+          "pYes": 0.47854846715927124
+        },
+        {
+          "file": "images/yes-005.png",
+          "source": "eval_dataset/yes/Y102.jpg",
+          "label": "yes",
+          "pYes": 0.12308212369680405
+        },
+        {
+          "file": "images/yes-016.png",
+          "source": "eval_dataset/yes/Y113.JPG",
+          "label": "yes",
+          "pYes": 0.16039776802062988
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.11575473845005035
+        },
+        {
+          "file": "images/yes-026.png",
+          "source": "eval_dataset/yes/Y147.JPG",
+          "label": "yes",
+          "pYes": 0.05849604308605194
+        },
+        {
+          "file": "images/yes-054.png",
+          "source": "eval_dataset/yes/Y184.JPG",
+          "label": "yes",
+          "pYes": 0.10544706881046295
+        },
+        {
+          "file": "images/yes-055.png",
+          "source": "eval_dataset/yes/Y185.jpg",
+          "label": "yes",
+          "pYes": 0.3443275988101959
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.0006374700460582972
+        },
+        {
+          "file": "images/yes-062.png",
+          "source": "eval_dataset/yes/Y194.jpg",
+          "label": "yes",
+          "pYes": 0.3290349841117859
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.033387117087841034
+        },
+        {
+          "file": "images/yes-075.png",
+          "source": "eval_dataset/yes/Y247.JPG",
+          "label": "yes",
+          "pYes": 0.06480596959590912
+        },
+        {
+          "file": "images/yes-076.png",
+          "source": "eval_dataset/yes/Y248.JPG",
+          "label": "yes",
+          "pYes": 0.2576371431350708
+        },
+        {
+          "file": "images/yes-077.png",
+          "source": "eval_dataset/yes/Y249.JPG",
+          "label": "yes",
+          "pYes": 0.07478747516870499
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.1720997542142868
+        },
+        {
+          "file": "images/yes-109.png",
+          "source": "eval_dataset/yes/Y45.JPG",
+          "label": "yes",
+          "pYes": 0.0881732925772667
+        },
+        {
+          "file": "images/yes-110.png",
+          "source": "eval_dataset/yes/Y46.jpg",
+          "label": "yes",
+          "pYes": 0.10002188384532928
+        },
+        {
+          "file": "images/yes-111.png",
+          "source": "eval_dataset/yes/Y47.JPG",
+          "label": "yes",
+          "pYes": 0.17518027126789093
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.12080786377191544
+        },
+        {
+          "file": "images/yes-141.png",
+          "source": "eval_dataset/yes/Y81.jpg",
+          "label": "yes",
+          "pYes": 0.157671719789505
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.9254,
+        "valAccuracy": 0.941,
+        "trainLoss": 0.1971,
+        "valLoss": 0.194,
+        "history": {
+          "accuracy": [
+            0.6423, 0.7897, 0.8189, 0.8339, 0.8523, 0.8591, 0.864, 0.8876,
+            0.8928, 0.8968, 0.9128, 0.9165, 0.9199, 0.9205, 0.9254
+          ],
+          "valAccuracy": [
+            0.7887, 0.7764, 0.8354, 0.887, 0.8636, 0.8735, 0.9054, 0.871,
+            0.9042, 0.9287, 0.9042, 0.8845, 0.9128, 0.8833, 0.941
+          ],
+          "loss": [
+            0.6369, 0.461, 0.4167, 0.3653, 0.3382, 0.3239, 0.3125, 0.2803,
+            0.255, 0.2471, 0.2229, 0.225, 0.2082, 0.1947, 0.1971
+          ],
+          "valLoss": [
+            0.4598, 0.4383, 0.3843, 0.2959, 0.339, 0.3131, 0.269, 0.3586,
+            0.2855, 0.2098, 0.2542, 0.3481, 0.2705, 0.3493, 0.194
+          ]
+        }
+      }
+    },
+    {
+      "id": "relu_relu_softmax",
+      "conv": "relu",
+      "dense": "relu",
+      "output": "softmax",
+      "accuracy": 0.9051383399209486,
+      "auc": 0.9709677419354839,
+      "precision": {
+        "no": 0.8363636363636363,
+        "yes": 0.958041958041958
+      },
+      "recall": {
+        "no": 0.9387755102040817,
+        "yes": 0.8838709677419355
+      },
+      "f1": {
+        "no": 0.8846153846153846,
+        "yes": 0.9194630872483222
+      },
+      "confusion": [
+        [92, 6],
+        [18, 137]
+      ],
+      "kerasLoss": 0.24768733978271484,
+      "kerasAccuracy": 0.9051383399209486,
+      "misclassified": [
+        {
+          "file": "images/no-006.png",
+          "source": "eval_dataset/no/14 no.jpg",
+          "label": "no",
+          "pYes": 0.5956205129623413
+        },
+        {
+          "file": "images/no-012.png",
+          "source": "eval_dataset/no/20 no.jpg",
+          "label": "no",
+          "pYes": 0.8195737600326538
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.9902185797691345
+        },
+        {
+          "file": "images/no-039.png",
+          "source": "eval_dataset/no/45 no.jpg",
+          "label": "no",
+          "pYes": 0.8355202078819275
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.9143924713134766
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.9351323246955872
+        },
+        {
+          "file": "images/yes-005.png",
+          "source": "eval_dataset/yes/Y102.jpg",
+          "label": "yes",
+          "pYes": 0.39475351572036743
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.027691222727298737
+        },
+        {
+          "file": "images/yes-018.png",
+          "source": "eval_dataset/yes/Y115.JPG",
+          "label": "yes",
+          "pYes": 0.28232812881469727
+        },
+        {
+          "file": "images/yes-043.png",
+          "source": "eval_dataset/yes/Y166.JPG",
+          "label": "yes",
+          "pYes": 0.4756695032119751
+        },
+        {
+          "file": "images/yes-054.png",
+          "source": "eval_dataset/yes/Y184.JPG",
+          "label": "yes",
+          "pYes": 0.47807854413986206
+        },
+        {
+          "file": "images/yes-055.png",
+          "source": "eval_dataset/yes/Y185.jpg",
+          "label": "yes",
+          "pYes": 0.22204475104808807
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.00012925302144140005
+        },
+        {
+          "file": "images/yes-062.png",
+          "source": "eval_dataset/yes/Y194.jpg",
+          "label": "yes",
+          "pYes": 0.3902333974838257
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.1875598430633545
+        },
+        {
+          "file": "images/yes-070.png",
+          "source": "eval_dataset/yes/Y242.JPG",
+          "label": "yes",
+          "pYes": 0.40298861265182495
+        },
+        {
+          "file": "images/yes-075.png",
+          "source": "eval_dataset/yes/Y247.JPG",
+          "label": "yes",
+          "pYes": 0.1701430231332779
+        },
+        {
+          "file": "images/yes-077.png",
+          "source": "eval_dataset/yes/Y249.JPG",
+          "label": "yes",
+          "pYes": 0.27923911809921265
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.028110414743423462
+        },
+        {
+          "file": "images/yes-109.png",
+          "source": "eval_dataset/yes/Y45.JPG",
+          "label": "yes",
+          "pYes": 0.037394747138023376
+        },
+        {
+          "file": "images/yes-110.png",
+          "source": "eval_dataset/yes/Y46.jpg",
+          "label": "yes",
+          "pYes": 0.07880222797393799
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.472708523273468
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.29025998711586
+        },
+        {
+          "file": "images/yes-141.png",
+          "source": "eval_dataset/yes/Y81.jpg",
+          "label": "yes",
+          "pYes": 0.45999935269355774
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.9337,
+        "valAccuracy": 0.9275,
+        "trainLoss": 0.1711,
+        "valLoss": 0.2221,
+        "history": {
+          "accuracy": [
+            0.622, 0.7768, 0.8155, 0.8449, 0.8646, 0.8634, 0.879, 0.8904,
+            0.9039, 0.9082, 0.9153, 0.9226, 0.9214, 0.9282, 0.9337
+          ],
+          "valAccuracy": [
+            0.6966, 0.8342, 0.8084, 0.887, 0.8587, 0.8833, 0.9128, 0.8538,
+            0.914, 0.9201, 0.9165, 0.8649, 0.9263, 0.9115, 0.9275
+          ],
+          "loss": [
+            0.654, 0.4887, 0.4119, 0.3567, 0.3247, 0.3167, 0.2967, 0.2576,
+            0.2362, 0.2299, 0.2226, 0.2045, 0.2015, 0.1865, 0.1711
+          ],
+          "valLoss": [
+            0.5743, 0.3889, 0.4327, 0.2903, 0.3507, 0.3056, 0.2437, 0.4335,
+            0.2316, 0.2064, 0.2438, 0.3468, 0.223, 0.258, 0.2221
+          ]
+        }
+      }
+    },
+    {
+      "id": "relu_tanh_sigmoid",
+      "conv": "relu",
+      "dense": "tanh",
+      "output": "sigmoid",
+      "accuracy": 0.9011857707509882,
+      "auc": 0.9656352863726135,
+      "precision": {
+        "no": 0.8762886597938144,
+        "yes": 0.9166666666666666
+      },
+      "recall": {
+        "no": 0.8673469387755102,
+        "yes": 0.9225806451612903
+      },
+      "f1": {
+        "no": 0.8717948717948718,
+        "yes": 0.9196141479099679
+      },
+      "confusion": [
+        [85, 13],
+        [12, 143]
+      ],
+      "kerasLoss": 0.23915795981884003,
+      "kerasAccuracy": 0.9090909090909091,
+      "misclassified": [
+        {
+          "file": "images/no-010.png",
+          "source": "eval_dataset/no/19 no.jpg",
+          "label": "no",
+          "pYes": 0.3961454927921295
+        },
+        {
+          "file": "images/no-011.png",
+          "source": "eval_dataset/no/2 no.jpeg",
+          "label": "no",
+          "pYes": 0.3598138988018036
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.8282723426818848
+        },
+        {
+          "file": "images/no-039.png",
+          "source": "eval_dataset/no/45 no.jpg",
+          "label": "no",
+          "pYes": 0.724176287651062
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.9666474461555481
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.7769801020622253
+        },
+        {
+          "file": "images/no-053.png",
+          "source": "eval_dataset/no/N16.jpg",
+          "label": "no",
+          "pYes": 0.5306233167648315
+        },
+        {
+          "file": "images/no-054.png",
+          "source": "eval_dataset/no/N17.jpg",
+          "label": "no",
+          "pYes": 0.39766183495521545
+        },
+        {
+          "file": "images/no-058.png",
+          "source": "eval_dataset/no/N21.jpg",
+          "label": "no",
+          "pYes": 0.621898889541626
+        },
+        {
+          "file": "images/no-060.png",
+          "source": "eval_dataset/no/N26.JPG",
+          "label": "no",
+          "pYes": 0.41556447744369507
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.6833745241165161
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.39514270424842834
+        },
+        {
+          "file": "images/no-083.png",
+          "source": "eval_dataset/no/no 6.jpg",
+          "label": "no",
+          "pYes": 0.3748380243778229
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.1661548763513565
+        },
+        {
+          "file": "images/yes-018.png",
+          "source": "eval_dataset/yes/Y115.JPG",
+          "label": "yes",
+          "pYes": 0.2550480365753174
+        },
+        {
+          "file": "images/yes-054.png",
+          "source": "eval_dataset/yes/Y184.JPG",
+          "label": "yes",
+          "pYes": 0.15689751505851746
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.007022596895694733
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.19905449450016022
+        },
+        {
+          "file": "images/yes-075.png",
+          "source": "eval_dataset/yes/Y247.JPG",
+          "label": "yes",
+          "pYes": 0.2956252992153168
+        },
+        {
+          "file": "images/yes-076.png",
+          "source": "eval_dataset/yes/Y248.JPG",
+          "label": "yes",
+          "pYes": 0.05919759348034859
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.18111172318458557
+        },
+        {
+          "file": "images/yes-109.png",
+          "source": "eval_dataset/yes/Y45.JPG",
+          "label": "yes",
+          "pYes": 0.08974269032478333
+        },
+        {
+          "file": "images/yes-110.png",
+          "source": "eval_dataset/yes/Y46.jpg",
+          "label": "yes",
+          "pYes": 0.13092738389968872
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.3379474878311157
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.12194230407476425
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.9125,
+        "valAccuracy": 0.9054,
+        "trainLoss": 0.2117,
+        "valLoss": 0.2389,
+        "history": {
+          "accuracy": [
+            0.6558, 0.7719, 0.8001, 0.8388, 0.8523, 0.8585, 0.8603, 0.8701,
+            0.887, 0.895, 0.8953, 0.9036, 0.9033, 0.9186, 0.9125
+          ],
+          "valAccuracy": [
+            0.7703, 0.8391, 0.8686, 0.8747, 0.8587, 0.8784, 0.8956, 0.8354,
+            0.8857, 0.914, 0.8698, 0.887, 0.9201, 0.8673, 0.9054
+          ],
+          "loss": [
+            0.6468, 0.4878, 0.4376, 0.3703, 0.3488, 0.329, 0.3208, 0.2961,
+            0.2786, 0.2586, 0.259, 0.2475, 0.2343, 0.2074, 0.2117
+          ],
+          "valLoss": [
+            0.5136, 0.3828, 0.3678, 0.3022, 0.3479, 0.2806, 0.2834, 0.3517,
+            0.2783, 0.2249, 0.3211, 0.2546, 0.2152, 0.3392, 0.2389
+          ]
+        }
+      }
+    },
+    {
+      "id": "relu_tanh_softmax",
+      "conv": "relu",
+      "dense": "tanh",
+      "output": "softmax",
+      "accuracy": 0.849802371541502,
+      "auc": 0.9557603686635945,
+      "precision": {
+        "no": 0.7380952380952381,
+        "yes": 0.9606299212598425
+      },
+      "recall": {
+        "no": 0.9489795918367347,
+        "yes": 0.7870967741935484
+      },
+      "f1": {
+        "no": 0.8303571428571429,
+        "yes": 0.8652482269503546
+      },
+      "confusion": [
+        [93, 5],
+        [33, 122]
+      ],
+      "kerasLoss": 0.34001293778419495,
+      "kerasAccuracy": 0.849802371541502,
+      "misclassified": [
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.6845698952674866
+        },
+        {
+          "file": "images/no-026.png",
+          "source": "eval_dataset/no/33 no.jpg",
+          "label": "no",
+          "pYes": 0.6393074989318848
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.7895395159721375
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.5445018410682678
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.5158690810203552
+        },
+        {
+          "file": "images/yes-003.png",
+          "source": "eval_dataset/yes/Y100.JPG",
+          "label": "yes",
+          "pYes": 0.49924206733703613
+        },
+        {
+          "file": "images/yes-004.png",
+          "source": "eval_dataset/yes/Y101.jpg",
+          "label": "yes",
+          "pYes": 0.3866227865219116
+        },
+        {
+          "file": "images/yes-005.png",
+          "source": "eval_dataset/yes/Y102.jpg",
+          "label": "yes",
+          "pYes": 0.2482219636440277
+        },
+        {
+          "file": "images/yes-016.png",
+          "source": "eval_dataset/yes/Y113.JPG",
+          "label": "yes",
+          "pYes": 0.08274364471435547
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.49449583888053894
+        },
+        {
+          "file": "images/yes-018.png",
+          "source": "eval_dataset/yes/Y115.JPG",
+          "label": "yes",
+          "pYes": 0.2926091253757477
+        },
+        {
+          "file": "images/yes-026.png",
+          "source": "eval_dataset/yes/Y147.JPG",
+          "label": "yes",
+          "pYes": 0.36183324456214905
+        },
+        {
+          "file": "images/yes-050.png",
+          "source": "eval_dataset/yes/Y180.jpg",
+          "label": "yes",
+          "pYes": 0.4164458215236664
+        },
+        {
+          "file": "images/yes-055.png",
+          "source": "eval_dataset/yes/Y185.jpg",
+          "label": "yes",
+          "pYes": 0.42144569754600525
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.04072144255042076
+        },
+        {
+          "file": "images/yes-058.png",
+          "source": "eval_dataset/yes/Y188.jpg",
+          "label": "yes",
+          "pYes": 0.17214477062225342
+        },
+        {
+          "file": "images/yes-062.png",
+          "source": "eval_dataset/yes/Y194.jpg",
+          "label": "yes",
+          "pYes": 0.08015909045934677
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.4156801998615265
+        },
+        {
+          "file": "images/yes-075.png",
+          "source": "eval_dataset/yes/Y247.JPG",
+          "label": "yes",
+          "pYes": 0.08612454682588577
+        },
+        {
+          "file": "images/yes-076.png",
+          "source": "eval_dataset/yes/Y248.JPG",
+          "label": "yes",
+          "pYes": 0.0739484652876854
+        },
+        {
+          "file": "images/yes-077.png",
+          "source": "eval_dataset/yes/Y249.JPG",
+          "label": "yes",
+          "pYes": 0.31951284408569336
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.19891083240509033
+        },
+        {
+          "file": "images/yes-085.png",
+          "source": "eval_dataset/yes/Y256.JPG",
+          "label": "yes",
+          "pYes": 0.4852922260761261
+        },
+        {
+          "file": "images/yes-099.png",
+          "source": "eval_dataset/yes/Y35.jpg",
+          "label": "yes",
+          "pYes": 0.354012668132782
+        },
+        {
+          "file": "images/yes-107.png",
+          "source": "eval_dataset/yes/Y42.jpg",
+          "label": "yes",
+          "pYes": 0.07951083034276962
+        },
+        {
+          "file": "images/yes-109.png",
+          "source": "eval_dataset/yes/Y45.JPG",
+          "label": "yes",
+          "pYes": 0.029696110635995865
+        },
+        {
+          "file": "images/yes-110.png",
+          "source": "eval_dataset/yes/Y46.jpg",
+          "label": "yes",
+          "pYes": 0.09006094932556152
+        },
+        {
+          "file": "images/yes-111.png",
+          "source": "eval_dataset/yes/Y47.JPG",
+          "label": "yes",
+          "pYes": 0.2480030208826065
+        },
+        {
+          "file": "images/yes-120.png",
+          "source": "eval_dataset/yes/Y58.JPG",
+          "label": "yes",
+          "pYes": 0.28443780541419983
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.06193089485168457
+        },
+        {
+          "file": "images/yes-127.png",
+          "source": "eval_dataset/yes/Y66.JPG",
+          "label": "yes",
+          "pYes": 0.47022607922554016
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.08758026361465454
+        },
+        {
+          "file": "images/yes-140.png",
+          "source": "eval_dataset/yes/Y8.jpg",
+          "label": "yes",
+          "pYes": 0.35415345430374146
+        },
+        {
+          "file": "images/yes-141.png",
+          "source": "eval_dataset/yes/Y81.jpg",
+          "label": "yes",
+          "pYes": 0.349168062210083
+        },
+        {
+          "file": "images/yes-142.png",
+          "source": "eval_dataset/yes/Y82.jpg",
+          "label": "yes",
+          "pYes": 0.4990037977695465
+        },
+        {
+          "file": "images/yes-143.png",
+          "source": "eval_dataset/yes/Y85.JPG",
+          "label": "yes",
+          "pYes": 0.11811211705207825
+        },
+        {
+          "file": "images/yes-147.png",
+          "source": "eval_dataset/yes/Y90.jpg",
+          "label": "yes",
+          "pYes": 0.3834325671195984
+        },
+        {
+          "file": "images/yes-154.png",
+          "source": "eval_dataset/yes/Y98.JPG",
+          "label": "yes",
+          "pYes": 0.31411033868789673
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.887,
+        "valAccuracy": 0.9042,
+        "trainLoss": 0.2649,
+        "valLoss": 0.2637,
+        "history": {
+          "accuracy": [
+            0.6196, 0.759, 0.7912, 0.8078, 0.8232, 0.8348, 0.8314, 0.8591,
+            0.8591, 0.8707, 0.88, 0.8879, 0.8858, 0.9005, 0.887
+          ],
+          "valAccuracy": [
+            0.7346, 0.7948, 0.8219, 0.8305, 0.8391, 0.8342, 0.8882, 0.8096,
+            0.8722, 0.8686, 0.8649, 0.8919, 0.9029, 0.8759, 0.9042
+          ],
+          "loss": [
+            0.6777, 0.5136, 0.4667, 0.4195, 0.4024, 0.3855, 0.3777, 0.339,
+            0.3314, 0.3067, 0.2847, 0.2811, 0.2783, 0.2454, 0.2649
+          ],
+          "valLoss": [
+            0.5526, 0.4483, 0.4182, 0.3773, 0.3791, 0.3912, 0.3285, 0.4325,
+            0.3133, 0.3296, 0.3407, 0.2811, 0.2542, 0.3216, 0.2637
+          ]
+        }
+      }
+    },
+    {
+      "id": "relu_elu_sigmoid",
+      "conv": "relu",
+      "dense": "elu",
+      "output": "sigmoid",
+      "accuracy": 0.8853754940711462,
+      "auc": 0.9489137590520079,
+      "precision": {
+        "no": 0.822429906542056,
+        "yes": 0.9315068493150684
+      },
+      "recall": {
+        "no": 0.8979591836734694,
+        "yes": 0.8774193548387097
+      },
+      "f1": {
+        "no": 0.8585365853658536,
+        "yes": 0.9036544850498339
+      },
+      "confusion": [
+        [88, 10],
+        [19, 136]
+      ],
+      "kerasLoss": 0.3283643424510956,
+      "kerasAccuracy": 0.8616600790513834,
+      "misclassified": [
+        {
+          "file": "images/no-012.png",
+          "source": "eval_dataset/no/20 no.jpg",
+          "label": "no",
+          "pYes": 0.7961632013320923
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.9013298153877258
+        },
+        {
+          "file": "images/no-026.png",
+          "source": "eval_dataset/no/33 no.jpg",
+          "label": "no",
+          "pYes": 0.7734414339065552
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.5768862366676331
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.9638343453407288
+        },
+        {
+          "file": "images/no-059.png",
+          "source": "eval_dataset/no/N22.JPG",
+          "label": "no",
+          "pYes": 0.6890942454338074
+        },
+        {
+          "file": "images/no-060.png",
+          "source": "eval_dataset/no/N26.JPG",
+          "label": "no",
+          "pYes": 0.8106419444084167
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.6061240434646606
+        },
+        {
+          "file": "images/no-067.png",
+          "source": "eval_dataset/no/No14.jpg",
+          "label": "no",
+          "pYes": 0.5100643038749695
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.942317008972168
+        },
+        {
+          "file": "images/yes-005.png",
+          "source": "eval_dataset/yes/Y102.jpg",
+          "label": "yes",
+          "pYes": 0.05866626650094986
+        },
+        {
+          "file": "images/yes-016.png",
+          "source": "eval_dataset/yes/Y113.JPG",
+          "label": "yes",
+          "pYes": 0.3308546543121338
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.11110607534646988
+        },
+        {
+          "file": "images/yes-018.png",
+          "source": "eval_dataset/yes/Y115.JPG",
+          "label": "yes",
+          "pYes": 0.2230612188577652
+        },
+        {
+          "file": "images/yes-055.png",
+          "source": "eval_dataset/yes/Y185.jpg",
+          "label": "yes",
+          "pYes": 0.250353068113327
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.0017692979890853167
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.20416119694709778
+        },
+        {
+          "file": "images/yes-075.png",
+          "source": "eval_dataset/yes/Y247.JPG",
+          "label": "yes",
+          "pYes": 0.15072442591190338
+        },
+        {
+          "file": "images/yes-076.png",
+          "source": "eval_dataset/yes/Y248.JPG",
+          "label": "yes",
+          "pYes": 0.3404141962528229
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.14011402428150177
+        },
+        {
+          "file": "images/yes-092.png",
+          "source": "eval_dataset/yes/Y29.jpg",
+          "label": "yes",
+          "pYes": 0.17761632800102234
+        },
+        {
+          "file": "images/yes-109.png",
+          "source": "eval_dataset/yes/Y45.JPG",
+          "label": "yes",
+          "pYes": 0.029557891190052032
+        },
+        {
+          "file": "images/yes-110.png",
+          "source": "eval_dataset/yes/Y46.jpg",
+          "label": "yes",
+          "pYes": 0.0076171825639903545
+        },
+        {
+          "file": "images/yes-111.png",
+          "source": "eval_dataset/yes/Y47.JPG",
+          "label": "yes",
+          "pYes": 0.0725397914648056
+        },
+        {
+          "file": "images/yes-120.png",
+          "source": "eval_dataset/yes/Y58.JPG",
+          "label": "yes",
+          "pYes": 0.34758448600769043
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.3179428279399872
+        },
+        {
+          "file": "images/yes-127.png",
+          "source": "eval_dataset/yes/Y66.JPG",
+          "label": "yes",
+          "pYes": 0.2488022893667221
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.34884998202323914
+        },
+        {
+          "file": "images/yes-141.png",
+          "source": "eval_dataset/yes/Y81.jpg",
+          "label": "yes",
+          "pYes": 0.33877667784690857
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.9085,
+        "valAccuracy": 0.9152,
+        "trainLoss": 0.2219,
+        "valLoss": 0.2534,
+        "history": {
+          "accuracy": [
+            0.6423, 0.7682, 0.7921, 0.8274, 0.8413, 0.8554, 0.8529, 0.8655,
+            0.872, 0.8864, 0.9005, 0.8999, 0.9088, 0.9137, 0.9085
+          ],
+          "valAccuracy": [
+            0.758, 0.8661, 0.8378, 0.8771, 0.8735, 0.8182, 0.8894, 0.8452,
+            0.8857, 0.8931, 0.8968, 0.8808, 0.8956, 0.898, 0.9152
+          ],
+          "loss": [
+            0.6711, 0.4947, 0.4559, 0.3826, 0.3695, 0.3408, 0.3323, 0.3066,
+            0.2946, 0.2675, 0.2567, 0.2408, 0.2275, 0.2212, 0.2219
+          ],
+          "valLoss": [
+            0.5125, 0.3824, 0.3922, 0.3251, 0.308, 0.4233, 0.291, 0.4086, 0.308,
+            0.294, 0.3327, 0.2935, 0.3134, 0.3294, 0.2534
+          ]
+        }
+      }
+    },
+    {
+      "id": "relu_elu_softmax",
+      "conv": "relu",
+      "dense": "elu",
+      "output": "softmax",
+      "accuracy": 0.8616600790513834,
+      "auc": 0.9483870967741935,
+      "precision": {
+        "no": 0.7692307692307693,
+        "yes": 0.9411764705882353
+      },
+      "recall": {
+        "no": 0.9183673469387755,
+        "yes": 0.8258064516129032
+      },
+      "f1": {
+        "no": 0.8372093023255814,
+        "yes": 0.8797250859106529
+      },
+      "confusion": [
+        [90, 8],
+        [27, 128]
+      ],
+      "kerasLoss": 0.34105315804481506,
+      "kerasAccuracy": 0.8616600790513834,
+      "misclassified": [
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.8006359338760376
+        },
+        {
+          "file": "images/no-039.png",
+          "source": "eval_dataset/no/45 no.jpg",
+          "label": "no",
+          "pYes": 0.8473567366600037
+        },
+        {
+          "file": "images/no-050.png",
+          "source": "eval_dataset/no/N1.JPG",
+          "label": "no",
+          "pYes": 0.6786196827888489
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.7074959874153137
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.8660879135131836
+        },
+        {
+          "file": "images/no-060.png",
+          "source": "eval_dataset/no/N26.JPG",
+          "label": "no",
+          "pYes": 0.5039857029914856
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.6656039357185364
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.8967183232307434
+        },
+        {
+          "file": "images/yes-005.png",
+          "source": "eval_dataset/yes/Y102.jpg",
+          "label": "yes",
+          "pYes": 0.1775505393743515
+        },
+        {
+          "file": "images/yes-016.png",
+          "source": "eval_dataset/yes/Y113.JPG",
+          "label": "yes",
+          "pYes": 0.28699544072151184
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.018817055970430374
+        },
+        {
+          "file": "images/yes-022.png",
+          "source": "eval_dataset/yes/Y120.JPG",
+          "label": "yes",
+          "pYes": 0.13085496425628662
+        },
+        {
+          "file": "images/yes-036.png",
+          "source": "eval_dataset/yes/Y16.JPG",
+          "label": "yes",
+          "pYes": 0.4064353406429291
+        },
+        {
+          "file": "images/yes-038.png",
+          "source": "eval_dataset/yes/Y161.JPG",
+          "label": "yes",
+          "pYes": 0.13955187797546387
+        },
+        {
+          "file": "images/yes-054.png",
+          "source": "eval_dataset/yes/Y184.JPG",
+          "label": "yes",
+          "pYes": 0.23383021354675293
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.00909657496958971
+        },
+        {
+          "file": "images/yes-063.png",
+          "source": "eval_dataset/yes/Y195.JPG",
+          "label": "yes",
+          "pYes": 0.4770928621292114
+        },
+        {
+          "file": "images/yes-064.png",
+          "source": "eval_dataset/yes/Y2.jpg",
+          "label": "yes",
+          "pYes": 0.2840937674045563
+        },
+        {
+          "file": "images/yes-073.png",
+          "source": "eval_dataset/yes/Y245.jpg",
+          "label": "yes",
+          "pYes": 0.13221128284931183
+        },
+        {
+          "file": "images/yes-075.png",
+          "source": "eval_dataset/yes/Y247.JPG",
+          "label": "yes",
+          "pYes": 0.15229587256908417
+        },
+        {
+          "file": "images/yes-076.png",
+          "source": "eval_dataset/yes/Y248.JPG",
+          "label": "yes",
+          "pYes": 0.12065822631120682
+        },
+        {
+          "file": "images/yes-077.png",
+          "source": "eval_dataset/yes/Y249.JPG",
+          "label": "yes",
+          "pYes": 0.20549480617046356
+        },
+        {
+          "file": "images/yes-079.png",
+          "source": "eval_dataset/yes/Y250.jpg",
+          "label": "yes",
+          "pYes": 0.2526226341724396
+        },
+        {
+          "file": "images/yes-083.png",
+          "source": "eval_dataset/yes/Y254.jpg",
+          "label": "yes",
+          "pYes": 0.42405131459236145
+        },
+        {
+          "file": "images/yes-092.png",
+          "source": "eval_dataset/yes/Y29.jpg",
+          "label": "yes",
+          "pYes": 0.34046944975852966
+        },
+        {
+          "file": "images/yes-105.png",
+          "source": "eval_dataset/yes/Y40.JPG",
+          "label": "yes",
+          "pYes": 0.3888685405254364
+        },
+        {
+          "file": "images/yes-107.png",
+          "source": "eval_dataset/yes/Y42.jpg",
+          "label": "yes",
+          "pYes": 0.13263311982154846
+        },
+        {
+          "file": "images/yes-109.png",
+          "source": "eval_dataset/yes/Y45.JPG",
+          "label": "yes",
+          "pYes": 0.019033145159482956
+        },
+        {
+          "file": "images/yes-110.png",
+          "source": "eval_dataset/yes/Y46.jpg",
+          "label": "yes",
+          "pYes": 0.01318702008575201
+        },
+        {
+          "file": "images/yes-111.png",
+          "source": "eval_dataset/yes/Y47.JPG",
+          "label": "yes",
+          "pYes": 0.11466050893068314
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.32022610306739807
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.23874841630458832
+        },
+        {
+          "file": "images/yes-135.png",
+          "source": "eval_dataset/yes/Y75.JPG",
+          "label": "yes",
+          "pYes": 0.3968160152435303
+        },
+        {
+          "file": "images/yes-141.png",
+          "source": "eval_dataset/yes/Y81.jpg",
+          "label": "yes",
+          "pYes": 0.18751925230026245
+        },
+        {
+          "file": "images/yes-143.png",
+          "source": "eval_dataset/yes/Y85.JPG",
+          "label": "yes",
+          "pYes": 0.42216283082962036
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.9045,
+        "valAccuracy": 0.9054,
+        "trainLoss": 0.237,
+        "valLoss": 0.3115,
+        "history": {
+          "accuracy": [
+            0.6574, 0.7642, 0.7961, 0.8204, 0.8339, 0.8483, 0.8578, 0.8606,
+            0.8781, 0.887, 0.8956, 0.8956, 0.8968, 0.9113, 0.9045
+          ],
+          "valAccuracy": [
+            0.7236, 0.8071, 0.8464, 0.8563, 0.8415, 0.9091, 0.8894, 0.8354,
+            0.8538, 0.9226, 0.7948, 0.86, 0.9275, 0.9152, 0.9054
+          ],
+          "loss": [
+            0.6696, 0.5024, 0.4541, 0.4077, 0.3725, 0.3616, 0.3383, 0.3132,
+            0.2976, 0.2819, 0.2592, 0.2585, 0.2503, 0.2222, 0.237
+          ],
+          "valLoss": [
+            0.5515, 0.4246, 0.397, 0.3311, 0.3464, 0.2488, 0.2848, 0.4166,
+            0.3782, 0.2451, 0.5341, 0.3851, 0.2318, 0.2846, 0.3115
+          ]
+        }
+      }
+    },
+    {
+      "id": "tanh_relu_sigmoid",
+      "conv": "tanh",
+      "dense": "relu",
+      "output": "sigmoid",
+      "accuracy": 0.8774703557312253,
+      "auc": 0.9424621461487822,
+      "precision": {
+        "no": 0.8526315789473684,
+        "yes": 0.8924050632911392
+      },
+      "recall": {
+        "no": 0.826530612244898,
+        "yes": 0.9096774193548387
+      },
+      "f1": {
+        "no": 0.8393782383419689,
+        "yes": 0.9009584664536742
+      },
+      "confusion": [
+        [81, 17],
+        [14, 141]
+      ],
+      "kerasLoss": 0.3152259290218353,
+      "kerasAccuracy": 0.8379446640316206,
+      "misclassified": [
+        {
+          "file": "images/no-007.png",
+          "source": "eval_dataset/no/15 no.jpg",
+          "label": "no",
+          "pYes": 0.5624398589134216
+        },
+        {
+          "file": "images/no-012.png",
+          "source": "eval_dataset/no/20 no.jpg",
+          "label": "no",
+          "pYes": 0.542255699634552
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.8758958578109741
+        },
+        {
+          "file": "images/no-024.png",
+          "source": "eval_dataset/no/31 no.jpg",
+          "label": "no",
+          "pYes": 0.5089626312255859
+        },
+        {
+          "file": "images/no-026.png",
+          "source": "eval_dataset/no/33 no.jpg",
+          "label": "no",
+          "pYes": 0.742104709148407
+        },
+        {
+          "file": "images/no-033.png",
+          "source": "eval_dataset/no/4 no.jpg",
+          "label": "no",
+          "pYes": 0.41515398025512695
+        },
+        {
+          "file": "images/no-039.png",
+          "source": "eval_dataset/no/45 no.jpg",
+          "label": "no",
+          "pYes": 0.5440200567245483
+        },
+        {
+          "file": "images/no-050.png",
+          "source": "eval_dataset/no/N1.JPG",
+          "label": "no",
+          "pYes": 0.9148851037025452
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.7473608255386353
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.38332271575927734
+        },
+        {
+          "file": "images/no-053.png",
+          "source": "eval_dataset/no/N16.jpg",
+          "label": "no",
+          "pYes": 0.63690584897995
+        },
+        {
+          "file": "images/no-054.png",
+          "source": "eval_dataset/no/N17.jpg",
+          "label": "no",
+          "pYes": 0.6788941025733948
+        },
+        {
+          "file": "images/no-059.png",
+          "source": "eval_dataset/no/N22.JPG",
+          "label": "no",
+          "pYes": 0.9087328314781189
+        },
+        {
+          "file": "images/no-062.png",
+          "source": "eval_dataset/no/N5.jpg",
+          "label": "no",
+          "pYes": 0.41515398025512695
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.578167200088501
+        },
+        {
+          "file": "images/no-066.png",
+          "source": "eval_dataset/no/No13.jpg",
+          "label": "no",
+          "pYes": 0.4893414378166199
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.9910549521446228
+        },
+        {
+          "file": "images/yes-011.png",
+          "source": "eval_dataset/yes/Y108.jpg",
+          "label": "yes",
+          "pYes": 0.3463400900363922
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.03814994543790817
+        },
+        {
+          "file": "images/yes-018.png",
+          "source": "eval_dataset/yes/Y115.JPG",
+          "label": "yes",
+          "pYes": 0.33315128087997437
+        },
+        {
+          "file": "images/yes-039.png",
+          "source": "eval_dataset/yes/Y162.jpg",
+          "label": "yes",
+          "pYes": 0.3463400900363922
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.153670072555542
+        },
+        {
+          "file": "images/yes-062.png",
+          "source": "eval_dataset/yes/Y194.jpg",
+          "label": "yes",
+          "pYes": 0.25515756011009216
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.21545305848121643
+        },
+        {
+          "file": "images/yes-091.png",
+          "source": "eval_dataset/yes/Y28.jpg",
+          "label": "yes",
+          "pYes": 0.23832935094833374
+        },
+        {
+          "file": "images/yes-113.png",
+          "source": "eval_dataset/yes/Y50.JPG",
+          "label": "yes",
+          "pYes": 0.3200237452983856
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.07004580646753311
+        },
+        {
+          "file": "images/yes-132.png",
+          "source": "eval_dataset/yes/Y71.JPG",
+          "label": "yes",
+          "pYes": 0.22771874070167542
+        },
+        {
+          "file": "images/yes-142.png",
+          "source": "eval_dataset/yes/Y82.jpg",
+          "label": "yes",
+          "pYes": 0.3084290623664856
+        },
+        {
+          "file": "images/yes-147.png",
+          "source": "eval_dataset/yes/Y90.jpg",
+          "label": "yes",
+          "pYes": 0.24329784512519836
+        },
+        {
+          "file": "images/yes-151.png",
+          "source": "eval_dataset/yes/Y95.jpg",
+          "label": "yes",
+          "pYes": 0.20665918290615082
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.8806,
+        "valAccuracy": 0.8943,
+        "trainLoss": 0.2847,
+        "valLoss": 0.2477,
+        "history": {
+          "accuracy": [
+            0.6303, 0.7639, 0.7875, 0.8213, 0.8262, 0.8225, 0.8413, 0.848,
+            0.8499, 0.848, 0.8496, 0.8649, 0.8612, 0.8864, 0.8806
+          ],
+          "valAccuracy": [
+            0.7654, 0.828, 0.8612, 0.8907, 0.8501, 0.9005, 0.8821, 0.8735,
+            0.9066, 0.8845, 0.8833, 0.9152, 0.8833, 0.9201, 0.8943
+          ],
+          "loss": [
+            0.6913, 0.4978, 0.4391, 0.411, 0.3927, 0.3954, 0.3712, 0.3465,
+            0.3406, 0.3323, 0.3437, 0.3357, 0.3276, 0.2721, 0.2847
+          ],
+          "valLoss": [
+            0.4827, 0.3975, 0.3251, 0.2795, 0.3305, 0.2641, 0.2778, 0.2727,
+            0.2616, 0.2726, 0.3, 0.2034, 0.2506, 0.2063, 0.2477
+          ]
+        }
+      }
+    },
+    {
+      "id": "tanh_relu_softmax",
+      "conv": "tanh",
+      "dense": "relu",
+      "output": "softmax",
+      "accuracy": 0.8853754940711462,
+      "auc": 0.9652402896642528,
+      "precision": {
+        "no": 0.8349514563106796,
+        "yes": 0.92
+      },
+      "recall": {
+        "no": 0.8775510204081632,
+        "yes": 0.8903225806451613
+      },
+      "f1": {
+        "no": 0.8557213930348259,
+        "yes": 0.9049180327868852
+      },
+      "confusion": [
+        [86, 12],
+        [17, 138]
+      ],
+      "kerasLoss": 0.22999684512615204,
+      "kerasAccuracy": 0.8853754940711462,
+      "misclassified": [
+        {
+          "file": "images/no-007.png",
+          "source": "eval_dataset/no/15 no.jpg",
+          "label": "no",
+          "pYes": 0.8083452582359314
+        },
+        {
+          "file": "images/no-012.png",
+          "source": "eval_dataset/no/20 no.jpg",
+          "label": "no",
+          "pYes": 0.5235025882720947
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.9397701025009155
+        },
+        {
+          "file": "images/no-024.png",
+          "source": "eval_dataset/no/31 no.jpg",
+          "label": "no",
+          "pYes": 0.6298180222511292
+        },
+        {
+          "file": "images/no-026.png",
+          "source": "eval_dataset/no/33 no.jpg",
+          "label": "no",
+          "pYes": 0.6973288655281067
+        },
+        {
+          "file": "images/no-039.png",
+          "source": "eval_dataset/no/45 no.jpg",
+          "label": "no",
+          "pYes": 0.5779978632926941
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.80255126953125
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.5278225541114807
+        },
+        {
+          "file": "images/no-055.png",
+          "source": "eval_dataset/no/N19.JPG",
+          "label": "no",
+          "pYes": 0.7322379946708679
+        },
+        {
+          "file": "images/no-059.png",
+          "source": "eval_dataset/no/N22.JPG",
+          "label": "no",
+          "pYes": 0.9079691171646118
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.946527898311615
+        },
+        {
+          "file": "images/no-094.png",
+          "source": "eval_dataset/no/no 96.jpg",
+          "label": "no",
+          "pYes": 0.5450653433799744
+        },
+        {
+          "file": "images/yes-010.png",
+          "source": "eval_dataset/yes/Y107.jpg",
+          "label": "yes",
+          "pYes": 0.4842385947704315
+        },
+        {
+          "file": "images/yes-011.png",
+          "source": "eval_dataset/yes/Y108.jpg",
+          "label": "yes",
+          "pYes": 0.4347367286682129
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.1744225025177002
+        },
+        {
+          "file": "images/yes-018.png",
+          "source": "eval_dataset/yes/Y115.JPG",
+          "label": "yes",
+          "pYes": 0.40517494082450867
+        },
+        {
+          "file": "images/yes-039.png",
+          "source": "eval_dataset/yes/Y162.jpg",
+          "label": "yes",
+          "pYes": 0.4347367286682129
+        },
+        {
+          "file": "images/yes-054.png",
+          "source": "eval_dataset/yes/Y184.JPG",
+          "label": "yes",
+          "pYes": 0.4119550585746765
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.12765489518642426
+        },
+        {
+          "file": "images/yes-062.png",
+          "source": "eval_dataset/yes/Y194.jpg",
+          "label": "yes",
+          "pYes": 0.29893505573272705
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.24190926551818848
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.12786008417606354
+        },
+        {
+          "file": "images/yes-097.png",
+          "source": "eval_dataset/yes/Y33.jpg",
+          "label": "yes",
+          "pYes": 0.4842385947704315
+        },
+        {
+          "file": "images/yes-116.png",
+          "source": "eval_dataset/yes/Y53.jpg",
+          "label": "yes",
+          "pYes": 0.47975802421569824
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.45475712418556213
+        },
+        {
+          "file": "images/yes-124.png",
+          "source": "eval_dataset/yes/Y61.jpg",
+          "label": "yes",
+          "pYes": 0.44787928462028503
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.09279406070709229
+        },
+        {
+          "file": "images/yes-132.png",
+          "source": "eval_dataset/yes/Y71.JPG",
+          "label": "yes",
+          "pYes": 0.44386231899261475
+        },
+        {
+          "file": "images/yes-147.png",
+          "source": "eval_dataset/yes/Y90.jpg",
+          "label": "yes",
+          "pYes": 0.3307185471057892
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.8695,
+        "valAccuracy": 0.8894,
+        "trainLoss": 0.299,
+        "valLoss": 0.3009,
+        "history": {
+          "accuracy": [
+            0.6481, 0.7535, 0.77, 0.7869, 0.8084, 0.8155, 0.8182, 0.8342,
+            0.8471, 0.8594, 0.8422, 0.8373, 0.8508, 0.8655, 0.8695
+          ],
+          "valAccuracy": [
+            0.7936, 0.8292, 0.8256, 0.8919, 0.8722, 0.8857, 0.8612, 0.8428,
+            0.8919, 0.8796, 0.8882, 0.9079, 0.9005, 0.9251, 0.8894
+          ],
+          "loss": [
+            0.685, 0.5046, 0.4761, 0.4383, 0.423, 0.3976, 0.4001, 0.3675,
+            0.3405, 0.3289, 0.3444, 0.3649, 0.3437, 0.3098, 0.299
+          ],
+          "valLoss": [
+            0.4599, 0.3914, 0.3535, 0.2881, 0.2833, 0.2696, 0.338, 0.369,
+            0.2348, 0.2871, 0.293, 0.2419, 0.2139, 0.2059, 0.3009
+          ]
+        }
+      }
+    },
+    {
+      "id": "tanh_tanh_sigmoid",
+      "conv": "tanh",
+      "dense": "tanh",
+      "output": "sigmoid",
+      "accuracy": 0.6126482213438735,
+      "auc": 0.5,
+      "precision": {
+        "no": 0.0,
+        "yes": 0.6126482213438735
+      },
+      "recall": {
+        "no": 0.0,
+        "yes": 1.0
+      },
+      "f1": {
+        "no": 0.0,
+        "yes": 0.7598039215686274
+      },
+      "confusion": [
+        [0, 98],
+        [0, 155]
+      ],
+      "kerasLoss": 0.6994208693504333,
+      "kerasAccuracy": 0.38735177865612647,
+      "misclassified": [
+        {
+          "file": "images/no-001.png",
+          "source": "eval_dataset/no/1 no.jpeg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-002.png",
+          "source": "eval_dataset/no/10 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-003.png",
+          "source": "eval_dataset/no/11 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-004.png",
+          "source": "eval_dataset/no/12 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-005.png",
+          "source": "eval_dataset/no/13 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-006.png",
+          "source": "eval_dataset/no/14 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-007.png",
+          "source": "eval_dataset/no/15 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-008.png",
+          "source": "eval_dataset/no/17 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-009.png",
+          "source": "eval_dataset/no/18 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-010.png",
+          "source": "eval_dataset/no/19 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-011.png",
+          "source": "eval_dataset/no/2 no.jpeg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-012.png",
+          "source": "eval_dataset/no/20 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-013.png",
+          "source": "eval_dataset/no/21 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-014.png",
+          "source": "eval_dataset/no/22 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-015.png",
+          "source": "eval_dataset/no/23 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-016.png",
+          "source": "eval_dataset/no/24 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-017.png",
+          "source": "eval_dataset/no/25 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-018.png",
+          "source": "eval_dataset/no/26 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-019.png",
+          "source": "eval_dataset/no/27 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-020.png",
+          "source": "eval_dataset/no/28 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-021.png",
+          "source": "eval_dataset/no/29 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-022.png",
+          "source": "eval_dataset/no/3 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-024.png",
+          "source": "eval_dataset/no/31 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-025.png",
+          "source": "eval_dataset/no/32 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-026.png",
+          "source": "eval_dataset/no/33 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-027.png",
+          "source": "eval_dataset/no/34 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-028.png",
+          "source": "eval_dataset/no/35 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-029.png",
+          "source": "eval_dataset/no/36 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-030.png",
+          "source": "eval_dataset/no/37 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-031.png",
+          "source": "eval_dataset/no/38 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-032.png",
+          "source": "eval_dataset/no/39 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-033.png",
+          "source": "eval_dataset/no/4 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-034.png",
+          "source": "eval_dataset/no/40 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-035.png",
+          "source": "eval_dataset/no/41 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-036.png",
+          "source": "eval_dataset/no/42 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-037.png",
+          "source": "eval_dataset/no/43 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-038.png",
+          "source": "eval_dataset/no/44no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-039.png",
+          "source": "eval_dataset/no/45 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-040.png",
+          "source": "eval_dataset/no/46 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-041.png",
+          "source": "eval_dataset/no/47 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-042.png",
+          "source": "eval_dataset/no/48 no.jpeg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-043.png",
+          "source": "eval_dataset/no/49 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-044.png",
+          "source": "eval_dataset/no/5 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-045.png",
+          "source": "eval_dataset/no/50 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-046.png",
+          "source": "eval_dataset/no/6 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-047.png",
+          "source": "eval_dataset/no/7 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-048.png",
+          "source": "eval_dataset/no/8 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-049.png",
+          "source": "eval_dataset/no/9 no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-050.png",
+          "source": "eval_dataset/no/N1.JPG",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-053.png",
+          "source": "eval_dataset/no/N16.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-054.png",
+          "source": "eval_dataset/no/N17.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-055.png",
+          "source": "eval_dataset/no/N19.JPG",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-056.png",
+          "source": "eval_dataset/no/N2.JPG",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-057.png",
+          "source": "eval_dataset/no/N20.JPG",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-058.png",
+          "source": "eval_dataset/no/N21.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-059.png",
+          "source": "eval_dataset/no/N22.JPG",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-060.png",
+          "source": "eval_dataset/no/N26.JPG",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-061.png",
+          "source": "eval_dataset/no/N3.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-062.png",
+          "source": "eval_dataset/no/N5.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-064.png",
+          "source": "eval_dataset/no/No11.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-065.png",
+          "source": "eval_dataset/no/No12.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-066.png",
+          "source": "eval_dataset/no/No13.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-067.png",
+          "source": "eval_dataset/no/No14.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-068.png",
+          "source": "eval_dataset/no/No15.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-070.png",
+          "source": "eval_dataset/no/No17.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-071.png",
+          "source": "eval_dataset/no/No18.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-072.png",
+          "source": "eval_dataset/no/No19.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-073.png",
+          "source": "eval_dataset/no/No20.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-074.png",
+          "source": "eval_dataset/no/No21.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-075.png",
+          "source": "eval_dataset/no/No22.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-076.png",
+          "source": "eval_dataset/no/no 1.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-077.png",
+          "source": "eval_dataset/no/no 10.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-078.png",
+          "source": "eval_dataset/no/no 100.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-079.png",
+          "source": "eval_dataset/no/no 2.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-080.png",
+          "source": "eval_dataset/no/no 3.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-081.png",
+          "source": "eval_dataset/no/no 4.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-082.png",
+          "source": "eval_dataset/no/no 5.jpeg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-083.png",
+          "source": "eval_dataset/no/no 6.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-084.png",
+          "source": "eval_dataset/no/no 7.jpeg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-085.png",
+          "source": "eval_dataset/no/no 8.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-086.png",
+          "source": "eval_dataset/no/no 89.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-087.png",
+          "source": "eval_dataset/no/no 9.png",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-088.png",
+          "source": "eval_dataset/no/no 90.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-089.png",
+          "source": "eval_dataset/no/no 91.jpeg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-090.png",
+          "source": "eval_dataset/no/no 92.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-091.png",
+          "source": "eval_dataset/no/no 923.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-092.png",
+          "source": "eval_dataset/no/no 94.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-093.png",
+          "source": "eval_dataset/no/no 95.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-094.png",
+          "source": "eval_dataset/no/no 96.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-095.png",
+          "source": "eval_dataset/no/no 97.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-096.png",
+          "source": "eval_dataset/no/no 98.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-097.png",
+          "source": "eval_dataset/no/no 99.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        },
+        {
+          "file": "images/no-098.png",
+          "source": "eval_dataset/no/no.jpg",
+          "label": "no",
+          "pYes": 0.4868479371070862
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.5029,
+        "valAccuracy": 0.4631,
+        "trainLoss": 0.6975,
+        "valLoss": 0.6954,
+        "history": {
+          "accuracy": [
+            0.5005, 0.4833, 0.4959, 0.5005, 0.5051, 0.5041, 0.5081, 0.5035,
+            0.4934, 0.4992, 0.5023, 0.4974, 0.4943, 0.5041, 0.5029
+          ],
+          "valAccuracy": [
+            0.4631, 0.5369, 0.5369, 0.5369, 0.5369, 0.5369, 0.4631, 0.5369,
+            0.5369, 0.5369, 0.5369, 0.5369, 0.5369, 0.5369, 0.4631
+          ],
+          "loss": [
+            0.8441, 0.8024, 0.7775, 0.7423, 0.7286, 0.7195, 0.7093, 0.7078,
+            0.7091, 0.7042, 0.7021, 0.6976, 0.7003, 0.7006, 0.6975
+          ],
+          "valLoss": [
+            0.6939, 0.6906, 0.6904, 0.6915, 0.6909, 0.6914, 0.6974, 0.691,
+            0.6954, 0.6906, 0.6904, 0.691, 0.691, 0.6907, 0.6954
+          ]
+        }
+      }
+    },
+    {
+      "id": "tanh_tanh_softmax",
+      "conv": "tanh",
+      "dense": "tanh",
+      "output": "softmax",
+      "accuracy": 0.38735177865612647,
+      "auc": 0.5,
+      "precision": {
+        "no": 0.38735177865612647,
+        "yes": 0.0
+      },
+      "recall": {
+        "no": 1.0,
+        "yes": 0.0
+      },
+      "f1": {
+        "no": 0.5584045584045584,
+        "yes": 0.0
+      },
+      "confusion": [
+        [98, 0],
+        [155, 0]
+      ],
+      "kerasLoss": 0.7590475082397461,
+      "kerasAccuracy": 0.38735177865612647,
+      "misclassified": [
+        {
+          "file": "images/yes-001.png",
+          "source": "eval_dataset/yes/Y1.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-002.png",
+          "source": "eval_dataset/yes/Y10.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-003.png",
+          "source": "eval_dataset/yes/Y100.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-004.png",
+          "source": "eval_dataset/yes/Y101.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-005.png",
+          "source": "eval_dataset/yes/Y102.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-006.png",
+          "source": "eval_dataset/yes/Y103.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-007.png",
+          "source": "eval_dataset/yes/Y104.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-008.png",
+          "source": "eval_dataset/yes/Y105.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-009.png",
+          "source": "eval_dataset/yes/Y106.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-010.png",
+          "source": "eval_dataset/yes/Y107.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-011.png",
+          "source": "eval_dataset/yes/Y108.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-012.png",
+          "source": "eval_dataset/yes/Y109.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-013.png",
+          "source": "eval_dataset/yes/Y11.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-014.png",
+          "source": "eval_dataset/yes/Y111.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-015.png",
+          "source": "eval_dataset/yes/Y112.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-016.png",
+          "source": "eval_dataset/yes/Y113.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-018.png",
+          "source": "eval_dataset/yes/Y115.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-019.png",
+          "source": "eval_dataset/yes/Y116.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-020.png",
+          "source": "eval_dataset/yes/Y117.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-021.png",
+          "source": "eval_dataset/yes/Y12.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-022.png",
+          "source": "eval_dataset/yes/Y120.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-023.png",
+          "source": "eval_dataset/yes/Y13.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-024.png",
+          "source": "eval_dataset/yes/Y14.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-025.png",
+          "source": "eval_dataset/yes/Y146.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-026.png",
+          "source": "eval_dataset/yes/Y147.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-027.png",
+          "source": "eval_dataset/yes/Y148.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-028.png",
+          "source": "eval_dataset/yes/Y15.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-029.png",
+          "source": "eval_dataset/yes/Y153.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-030.png",
+          "source": "eval_dataset/yes/Y154.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-031.png",
+          "source": "eval_dataset/yes/Y155.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-032.png",
+          "source": "eval_dataset/yes/Y156.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-033.png",
+          "source": "eval_dataset/yes/Y157.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-034.png",
+          "source": "eval_dataset/yes/Y158.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-035.png",
+          "source": "eval_dataset/yes/Y159.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-036.png",
+          "source": "eval_dataset/yes/Y16.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-037.png",
+          "source": "eval_dataset/yes/Y160.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-038.png",
+          "source": "eval_dataset/yes/Y161.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-039.png",
+          "source": "eval_dataset/yes/Y162.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-040.png",
+          "source": "eval_dataset/yes/Y163.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-041.png",
+          "source": "eval_dataset/yes/Y164.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-042.png",
+          "source": "eval_dataset/yes/Y165.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-043.png",
+          "source": "eval_dataset/yes/Y166.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-044.png",
+          "source": "eval_dataset/yes/Y167.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-045.png",
+          "source": "eval_dataset/yes/Y168.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-046.png",
+          "source": "eval_dataset/yes/Y169.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-047.png",
+          "source": "eval_dataset/yes/Y17.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-048.png",
+          "source": "eval_dataset/yes/Y170.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-049.png",
+          "source": "eval_dataset/yes/Y18.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-050.png",
+          "source": "eval_dataset/yes/Y180.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-051.png",
+          "source": "eval_dataset/yes/Y181.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-052.png",
+          "source": "eval_dataset/yes/Y182.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-053.png",
+          "source": "eval_dataset/yes/Y183.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-054.png",
+          "source": "eval_dataset/yes/Y184.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-055.png",
+          "source": "eval_dataset/yes/Y185.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-056.png",
+          "source": "eval_dataset/yes/Y186.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-058.png",
+          "source": "eval_dataset/yes/Y188.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-059.png",
+          "source": "eval_dataset/yes/Y19.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-060.png",
+          "source": "eval_dataset/yes/Y192.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-061.png",
+          "source": "eval_dataset/yes/Y193.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-062.png",
+          "source": "eval_dataset/yes/Y194.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-063.png",
+          "source": "eval_dataset/yes/Y195.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-064.png",
+          "source": "eval_dataset/yes/Y2.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-065.png",
+          "source": "eval_dataset/yes/Y20.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-066.png",
+          "source": "eval_dataset/yes/Y21.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-068.png",
+          "source": "eval_dataset/yes/Y23.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-069.png",
+          "source": "eval_dataset/yes/Y24.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-070.png",
+          "source": "eval_dataset/yes/Y242.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-071.png",
+          "source": "eval_dataset/yes/Y243.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-072.png",
+          "source": "eval_dataset/yes/Y244.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-073.png",
+          "source": "eval_dataset/yes/Y245.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-074.png",
+          "source": "eval_dataset/yes/Y246.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-075.png",
+          "source": "eval_dataset/yes/Y247.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-076.png",
+          "source": "eval_dataset/yes/Y248.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-077.png",
+          "source": "eval_dataset/yes/Y249.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-078.png",
+          "source": "eval_dataset/yes/Y25.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-079.png",
+          "source": "eval_dataset/yes/Y250.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-080.png",
+          "source": "eval_dataset/yes/Y251.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-082.png",
+          "source": "eval_dataset/yes/Y253.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-083.png",
+          "source": "eval_dataset/yes/Y254.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-084.png",
+          "source": "eval_dataset/yes/Y255.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-085.png",
+          "source": "eval_dataset/yes/Y256.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-086.png",
+          "source": "eval_dataset/yes/Y257.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-087.png",
+          "source": "eval_dataset/yes/Y258.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-088.png",
+          "source": "eval_dataset/yes/Y259.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-089.png",
+          "source": "eval_dataset/yes/Y26.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-090.png",
+          "source": "eval_dataset/yes/Y27.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-091.png",
+          "source": "eval_dataset/yes/Y28.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-092.png",
+          "source": "eval_dataset/yes/Y29.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-093.png",
+          "source": "eval_dataset/yes/Y3.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-094.png",
+          "source": "eval_dataset/yes/Y30.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-095.png",
+          "source": "eval_dataset/yes/Y31.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-096.png",
+          "source": "eval_dataset/yes/Y32.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-097.png",
+          "source": "eval_dataset/yes/Y33.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-098.png",
+          "source": "eval_dataset/yes/Y34.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-099.png",
+          "source": "eval_dataset/yes/Y35.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-100.png",
+          "source": "eval_dataset/yes/Y36.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-101.png",
+          "source": "eval_dataset/yes/Y37.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-102.png",
+          "source": "eval_dataset/yes/Y38.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-103.png",
+          "source": "eval_dataset/yes/Y39.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-104.png",
+          "source": "eval_dataset/yes/Y4.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-105.png",
+          "source": "eval_dataset/yes/Y40.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-106.png",
+          "source": "eval_dataset/yes/Y41.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-107.png",
+          "source": "eval_dataset/yes/Y42.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-108.png",
+          "source": "eval_dataset/yes/Y44.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-109.png",
+          "source": "eval_dataset/yes/Y45.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-110.png",
+          "source": "eval_dataset/yes/Y46.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-111.png",
+          "source": "eval_dataset/yes/Y47.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-112.png",
+          "source": "eval_dataset/yes/Y49.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-113.png",
+          "source": "eval_dataset/yes/Y50.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-114.png",
+          "source": "eval_dataset/yes/Y51.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-115.png",
+          "source": "eval_dataset/yes/Y52.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-116.png",
+          "source": "eval_dataset/yes/Y53.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-117.png",
+          "source": "eval_dataset/yes/Y54.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-118.png",
+          "source": "eval_dataset/yes/Y55.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-119.png",
+          "source": "eval_dataset/yes/Y56.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-120.png",
+          "source": "eval_dataset/yes/Y58.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-122.png",
+          "source": "eval_dataset/yes/Y6.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-123.png",
+          "source": "eval_dataset/yes/Y60.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-124.png",
+          "source": "eval_dataset/yes/Y61.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-125.png",
+          "source": "eval_dataset/yes/Y62.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-126.png",
+          "source": "eval_dataset/yes/Y65.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-127.png",
+          "source": "eval_dataset/yes/Y66.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-129.png",
+          "source": "eval_dataset/yes/Y69.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-130.png",
+          "source": "eval_dataset/yes/Y7.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-131.png",
+          "source": "eval_dataset/yes/Y70.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-132.png",
+          "source": "eval_dataset/yes/Y71.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-133.png",
+          "source": "eval_dataset/yes/Y73.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-134.png",
+          "source": "eval_dataset/yes/Y74.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-135.png",
+          "source": "eval_dataset/yes/Y75.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-136.png",
+          "source": "eval_dataset/yes/Y76.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-137.png",
+          "source": "eval_dataset/yes/Y77.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-138.png",
+          "source": "eval_dataset/yes/Y78.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-139.png",
+          "source": "eval_dataset/yes/Y79.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-140.png",
+          "source": "eval_dataset/yes/Y8.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-141.png",
+          "source": "eval_dataset/yes/Y81.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-142.png",
+          "source": "eval_dataset/yes/Y82.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-143.png",
+          "source": "eval_dataset/yes/Y85.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-144.png",
+          "source": "eval_dataset/yes/Y86.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-145.png",
+          "source": "eval_dataset/yes/Y89.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-146.png",
+          "source": "eval_dataset/yes/Y9.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-147.png",
+          "source": "eval_dataset/yes/Y90.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-148.png",
+          "source": "eval_dataset/yes/Y91.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-149.png",
+          "source": "eval_dataset/yes/Y92.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-150.png",
+          "source": "eval_dataset/yes/Y92.png",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-151.png",
+          "source": "eval_dataset/yes/Y95.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-152.png",
+          "source": "eval_dataset/yes/Y96.jpg",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-153.png",
+          "source": "eval_dataset/yes/Y97.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-154.png",
+          "source": "eval_dataset/yes/Y98.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        },
+        {
+          "file": "images/yes-155.png",
+          "source": "eval_dataset/yes/Y99.JPG",
+          "label": "yes",
+          "pYes": 0.40020954608917236
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.4986,
+        "valAccuracy": 0.4631,
+        "trainLoss": 0.7045,
+        "valLoss": 0.7283,
+        "history": {
+          "accuracy": [
+            0.4983, 0.486, 0.4857, 0.5075, 0.4968, 0.5051, 0.5035, 0.5011,
+            0.5054, 0.4998, 0.5045, 0.5014, 0.4998, 0.4863, 0.4986
+          ],
+          "valAccuracy": [
+            0.4631, 0.5369, 0.5369, 0.5369, 0.5369, 0.5369, 0.4631, 0.5369,
+            0.5369, 0.5369, 0.5369, 0.4631, 0.5369, 0.5369, 0.4631
+          ],
+          "loss": [
+            0.9549, 0.847, 0.7835, 0.7353, 0.7219, 0.7106, 0.7071, 0.7037,
+            0.7058, 0.705, 0.7035, 0.7029, 0.7054, 0.7086, 0.7045
+          ],
+          "valLoss": [
+            0.7082, 0.6904, 0.6953, 0.6906, 0.6905, 0.6942, 0.6958, 0.6905,
+            0.7065, 0.6912, 0.6913, 0.7039, 0.6928, 0.7035, 0.7283
+          ]
+        }
+      }
+    },
+    {
+      "id": "tanh_elu_sigmoid",
+      "conv": "tanh",
+      "dense": "elu",
+      "output": "sigmoid",
+      "accuracy": 0.8932806324110671,
+      "auc": 0.9574720210664911,
+      "precision": {
+        "no": 0.8514851485148515,
+        "yes": 0.9210526315789473
+      },
+      "recall": {
+        "no": 0.8775510204081632,
+        "yes": 0.9032258064516129
+      },
+      "f1": {
+        "no": 0.864321608040201,
+        "yes": 0.9120521172638436
+      },
+      "confusion": [
+        [86, 12],
+        [15, 140]
+      ],
+      "kerasLoss": 0.2820003926753998,
+      "kerasAccuracy": 0.9011857707509882,
+      "misclassified": [
+        {
+          "file": "images/no-007.png",
+          "source": "eval_dataset/no/15 no.jpg",
+          "label": "no",
+          "pYes": 0.45754945278167725
+        },
+        {
+          "file": "images/no-013.png",
+          "source": "eval_dataset/no/21 no.jpg",
+          "label": "no",
+          "pYes": 0.46445319056510925
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.6185364723205566
+        },
+        {
+          "file": "images/no-026.png",
+          "source": "eval_dataset/no/33 no.jpg",
+          "label": "no",
+          "pYes": 0.6284472942352295
+        },
+        {
+          "file": "images/no-040.png",
+          "source": "eval_dataset/no/46 no.jpg",
+          "label": "no",
+          "pYes": 0.507655918598175
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.8270080089569092
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.9159666895866394
+        },
+        {
+          "file": "images/no-059.png",
+          "source": "eval_dataset/no/N22.JPG",
+          "label": "no",
+          "pYes": 0.810691237449646
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.42261314392089844
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.9991287589073181
+        },
+        {
+          "file": "images/no-086.png",
+          "source": "eval_dataset/no/no 89.jpg",
+          "label": "no",
+          "pYes": 0.3612475097179413
+        },
+        {
+          "file": "images/no-094.png",
+          "source": "eval_dataset/no/no 96.jpg",
+          "label": "no",
+          "pYes": 0.45154091715812683
+        },
+        {
+          "file": "images/yes-002.png",
+          "source": "eval_dataset/yes/Y10.jpg",
+          "label": "yes",
+          "pYes": 0.1600053757429123
+        },
+        {
+          "file": "images/yes-007.png",
+          "source": "eval_dataset/yes/Y104.jpg",
+          "label": "yes",
+          "pYes": 0.3319772481918335
+        },
+        {
+          "file": "images/yes-016.png",
+          "source": "eval_dataset/yes/Y113.JPG",
+          "label": "yes",
+          "pYes": 0.0808667242527008
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.05464639514684677
+        },
+        {
+          "file": "images/yes-018.png",
+          "source": "eval_dataset/yes/Y115.JPG",
+          "label": "yes",
+          "pYes": 0.19728943705558777
+        },
+        {
+          "file": "images/yes-026.png",
+          "source": "eval_dataset/yes/Y147.JPG",
+          "label": "yes",
+          "pYes": 0.34921878576278687
+        },
+        {
+          "file": "images/yes-044.png",
+          "source": "eval_dataset/yes/Y167.JPG",
+          "label": "yes",
+          "pYes": 0.09482385963201523
+        },
+        {
+          "file": "images/yes-054.png",
+          "source": "eval_dataset/yes/Y184.JPG",
+          "label": "yes",
+          "pYes": 0.1561667025089264
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.022340044379234314
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.20003025233745575
+        },
+        {
+          "file": "images/yes-077.png",
+          "source": "eval_dataset/yes/Y249.JPG",
+          "label": "yes",
+          "pYes": 0.33234554529190063
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.16074489057064056
+        },
+        {
+          "file": "images/yes-101.png",
+          "source": "eval_dataset/yes/Y37.jpg",
+          "label": "yes",
+          "pYes": 0.1600053757429123
+        },
+        {
+          "file": "images/yes-109.png",
+          "source": "eval_dataset/yes/Y45.JPG",
+          "label": "yes",
+          "pYes": 0.227296844124794
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.11069350689649582
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.8867,
+        "valAccuracy": 0.93,
+        "trainLoss": 0.2605,
+        "valLoss": 0.1772,
+        "history": {
+          "accuracy": [
+            0.6267, 0.7627, 0.7734, 0.8173, 0.8397, 0.8603, 0.8621, 0.8523,
+            0.8603, 0.8803, 0.8775, 0.8885, 0.8913, 0.8956, 0.8867
+          ],
+          "valAccuracy": [
+            0.774, 0.7518, 0.8428, 0.8784, 0.8145, 0.9177, 0.9152, 0.8857,
+            0.9066, 0.887, 0.9054, 0.9042, 0.9165, 0.9398, 0.93
+          ],
+          "loss": [
+            0.7746, 0.5074, 0.4924, 0.4049, 0.353, 0.3247, 0.3277, 0.3369,
+            0.3202, 0.2715, 0.2856, 0.2665, 0.2622, 0.2522, 0.2605
+          ],
+          "valLoss": [
+            0.473, 0.5063, 0.34, 0.2796, 0.4582, 0.226, 0.2248, 0.282, 0.2223,
+            0.2934, 0.2275, 0.2559, 0.2151, 0.1804, 0.1772
+          ]
+        }
+      }
+    },
+    {
+      "id": "tanh_elu_softmax",
+      "conv": "tanh",
+      "dense": "elu",
+      "output": "softmax",
+      "accuracy": 0.8735177865612648,
+      "auc": 0.9547728768926925,
+      "precision": {
+        "no": 0.7844827586206896,
+        "yes": 0.948905109489051
+      },
+      "recall": {
+        "no": 0.9285714285714286,
+        "yes": 0.8387096774193549
+      },
+      "f1": {
+        "no": 0.8504672897196262,
+        "yes": 0.8904109589041096
+      },
+      "confusion": [
+        [91, 7],
+        [25, 130]
+      ],
+      "kerasLoss": 0.3198118805885315,
+      "kerasAccuracy": 0.8735177865612648,
+      "misclassified": [
+        {
+          "file": "images/no-007.png",
+          "source": "eval_dataset/no/15 no.jpg",
+          "label": "no",
+          "pYes": 0.7568726539611816
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.7579658627510071
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.8633424043655396
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.9251089096069336
+        },
+        {
+          "file": "images/no-059.png",
+          "source": "eval_dataset/no/N22.JPG",
+          "label": "no",
+          "pYes": 0.654799222946167
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.9014756679534912
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.9995829463005066
+        },
+        {
+          "file": "images/yes-002.png",
+          "source": "eval_dataset/yes/Y10.jpg",
+          "label": "yes",
+          "pYes": 0.3666245937347412
+        },
+        {
+          "file": "images/yes-003.png",
+          "source": "eval_dataset/yes/Y100.JPG",
+          "label": "yes",
+          "pYes": 0.4484741687774658
+        },
+        {
+          "file": "images/yes-005.png",
+          "source": "eval_dataset/yes/Y102.jpg",
+          "label": "yes",
+          "pYes": 0.2153708040714264
+        },
+        {
+          "file": "images/yes-007.png",
+          "source": "eval_dataset/yes/Y104.jpg",
+          "label": "yes",
+          "pYes": 0.44158902764320374
+        },
+        {
+          "file": "images/yes-015.png",
+          "source": "eval_dataset/yes/Y112.JPG",
+          "label": "yes",
+          "pYes": 0.41902539134025574
+        },
+        {
+          "file": "images/yes-016.png",
+          "source": "eval_dataset/yes/Y113.JPG",
+          "label": "yes",
+          "pYes": 0.013544846326112747
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.019047044217586517
+        },
+        {
+          "file": "images/yes-018.png",
+          "source": "eval_dataset/yes/Y115.JPG",
+          "label": "yes",
+          "pYes": 0.39045098423957825
+        },
+        {
+          "file": "images/yes-026.png",
+          "source": "eval_dataset/yes/Y147.JPG",
+          "label": "yes",
+          "pYes": 0.06703405827283859
+        },
+        {
+          "file": "images/yes-034.png",
+          "source": "eval_dataset/yes/Y158.JPG",
+          "label": "yes",
+          "pYes": 0.40163347125053406
+        },
+        {
+          "file": "images/yes-054.png",
+          "source": "eval_dataset/yes/Y184.JPG",
+          "label": "yes",
+          "pYes": 0.3576589822769165
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.004012419376522303
+        },
+        {
+          "file": "images/yes-062.png",
+          "source": "eval_dataset/yes/Y194.jpg",
+          "label": "yes",
+          "pYes": 0.19607701897621155
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.04535018652677536
+        },
+        {
+          "file": "images/yes-077.png",
+          "source": "eval_dataset/yes/Y249.JPG",
+          "label": "yes",
+          "pYes": 0.19205425679683685
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.17835840582847595
+        },
+        {
+          "file": "images/yes-101.png",
+          "source": "eval_dataset/yes/Y37.jpg",
+          "label": "yes",
+          "pYes": 0.3666245937347412
+        },
+        {
+          "file": "images/yes-109.png",
+          "source": "eval_dataset/yes/Y45.JPG",
+          "label": "yes",
+          "pYes": 0.32013770937919617
+        },
+        {
+          "file": "images/yes-110.png",
+          "source": "eval_dataset/yes/Y46.jpg",
+          "label": "yes",
+          "pYes": 0.49803638458251953
+        },
+        {
+          "file": "images/yes-120.png",
+          "source": "eval_dataset/yes/Y58.JPG",
+          "label": "yes",
+          "pYes": 0.37635090947151184
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.03050551377236843
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.04882561415433884
+        },
+        {
+          "file": "images/yes-142.png",
+          "source": "eval_dataset/yes/Y82.jpg",
+          "label": "yes",
+          "pYes": 0.2203260362148285
+        },
+        {
+          "file": "images/yes-147.png",
+          "source": "eval_dataset/yes/Y90.jpg",
+          "label": "yes",
+          "pYes": 0.39322197437286377
+        },
+        {
+          "file": "images/yes-155.png",
+          "source": "eval_dataset/yes/Y99.JPG",
+          "label": "yes",
+          "pYes": 0.25207820534706116
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.9094,
+        "valAccuracy": 0.9324,
+        "trainLoss": 0.2389,
+        "valLoss": 0.1714,
+        "history": {
+          "accuracy": [
+            0.6678, 0.7805, 0.7894, 0.8244, 0.8572, 0.8496, 0.8508, 0.8677,
+            0.8701, 0.8824, 0.8861, 0.8981, 0.8928, 0.8999, 0.9094
+          ],
+          "valAccuracy": [
+            0.774, 0.8243, 0.8698, 0.871, 0.7985, 0.8735, 0.8993, 0.9054,
+            0.8833, 0.9177, 0.9029, 0.9091, 0.9042, 0.9287, 0.9324
+          ],
+          "loss": [
+            0.8413, 0.4938, 0.4748, 0.3812, 0.3405, 0.3323, 0.3454, 0.3038,
+            0.3051, 0.2793, 0.2732, 0.2532, 0.261, 0.2513, 0.2389
+          ],
+          "valLoss": [
+            0.514, 0.3955, 0.3147, 0.3378, 0.5038, 0.3585, 0.2755, 0.26, 0.2708,
+            0.2383, 0.2455, 0.2342, 0.2205, 0.1802, 0.1714
+          ]
+        }
+      }
+    },
+    {
+      "id": "elu_relu_sigmoid",
+      "conv": "elu",
+      "dense": "relu",
+      "output": "sigmoid",
+      "accuracy": 0.9011857707509882,
+      "auc": 0.9596445029624753,
+      "precision": {
+        "no": 0.9506172839506173,
+        "yes": 0.877906976744186
+      },
+      "recall": {
+        "no": 0.7857142857142857,
+        "yes": 0.9741935483870968
+      },
+      "f1": {
+        "no": 0.8603351955307262,
+        "yes": 0.9235474006116208
+      },
+      "confusion": [
+        [77, 21],
+        [4, 151]
+      ],
+      "kerasLoss": 0.2587873041629791,
+      "kerasAccuracy": 0.9011857707509882,
+      "misclassified": [
+        {
+          "file": "images/no-007.png",
+          "source": "eval_dataset/no/15 no.jpg",
+          "label": "no",
+          "pYes": 0.72507643699646
+        },
+        {
+          "file": "images/no-011.png",
+          "source": "eval_dataset/no/2 no.jpeg",
+          "label": "no",
+          "pYes": 0.3957747519016266
+        },
+        {
+          "file": "images/no-013.png",
+          "source": "eval_dataset/no/21 no.jpg",
+          "label": "no",
+          "pYes": 0.36685729026794434
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.96568763256073
+        },
+        {
+          "file": "images/no-024.png",
+          "source": "eval_dataset/no/31 no.jpg",
+          "label": "no",
+          "pYes": 0.6217569708824158
+        },
+        {
+          "file": "images/no-026.png",
+          "source": "eval_dataset/no/33 no.jpg",
+          "label": "no",
+          "pYes": 0.406636118888855
+        },
+        {
+          "file": "images/no-027.png",
+          "source": "eval_dataset/no/34 no.jpg",
+          "label": "no",
+          "pYes": 0.36064574122428894
+        },
+        {
+          "file": "images/no-033.png",
+          "source": "eval_dataset/no/4 no.jpg",
+          "label": "no",
+          "pYes": 0.4734611213207245
+        },
+        {
+          "file": "images/no-039.png",
+          "source": "eval_dataset/no/45 no.jpg",
+          "label": "no",
+          "pYes": 0.5367987751960754
+        },
+        {
+          "file": "images/no-040.png",
+          "source": "eval_dataset/no/46 no.jpg",
+          "label": "no",
+          "pYes": 0.49852386116981506
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.568351686000824
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.4416753351688385
+        },
+        {
+          "file": "images/no-053.png",
+          "source": "eval_dataset/no/N16.jpg",
+          "label": "no",
+          "pYes": 0.6390731334686279
+        },
+        {
+          "file": "images/no-054.png",
+          "source": "eval_dataset/no/N17.jpg",
+          "label": "no",
+          "pYes": 0.678850531578064
+        },
+        {
+          "file": "images/no-057.png",
+          "source": "eval_dataset/no/N20.JPG",
+          "label": "no",
+          "pYes": 0.35771432518959045
+        },
+        {
+          "file": "images/no-059.png",
+          "source": "eval_dataset/no/N22.JPG",
+          "label": "no",
+          "pYes": 0.8036574125289917
+        },
+        {
+          "file": "images/no-060.png",
+          "source": "eval_dataset/no/N26.JPG",
+          "label": "no",
+          "pYes": 0.45989498496055603
+        },
+        {
+          "file": "images/no-062.png",
+          "source": "eval_dataset/no/N5.jpg",
+          "label": "no",
+          "pYes": 0.4734611213207245
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.7308778166770935
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.6884226202964783
+        },
+        {
+          "file": "images/no-094.png",
+          "source": "eval_dataset/no/no 96.jpg",
+          "label": "no",
+          "pYes": 0.7793571949005127
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.27735742926597595
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.0997762456536293
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.33495351672172546
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.22919949889183044
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.8686,
+        "valAccuracy": 0.8845,
+        "trainLoss": 0.3133,
+        "valLoss": 0.3123,
+        "history": {
+          "accuracy": [
+            0.5766, 0.6801, 0.7621, 0.7621, 0.7881, 0.8093, 0.8136, 0.8324,
+            0.8354, 0.8351, 0.848, 0.8499, 0.8686, 0.8621, 0.8686
+          ],
+          "valAccuracy": [
+            0.7211, 0.7973, 0.8587, 0.871, 0.8206, 0.8821, 0.8943, 0.8612,
+            0.8808, 0.8931, 0.9054, 0.9054, 0.8882, 0.9152, 0.8845
+          ],
+          "loss": [
+            0.7457, 0.5887, 0.4943, 0.4775, 0.4333, 0.4134, 0.4076, 0.374,
+            0.3679, 0.3649, 0.361, 0.3368, 0.3086, 0.3122, 0.3133
+          ],
+          "valLoss": [
+            0.6199, 0.432, 0.3702, 0.3393, 0.3508, 0.2965, 0.2844, 0.3185,
+            0.286, 0.2733, 0.2434, 0.2314, 0.2747, 0.2229, 0.3123
+          ]
+        }
+      }
+    },
+    {
+      "id": "elu_relu_softmax",
+      "conv": "elu",
+      "dense": "relu",
+      "output": "softmax",
+      "accuracy": 0.8774703557312253,
+      "auc": 0.9586570111915734,
+      "precision": {
+        "no": 0.7913043478260869,
+        "yes": 0.9492753623188406
+      },
+      "recall": {
+        "no": 0.9285714285714286,
+        "yes": 0.8451612903225807
+      },
+      "f1": {
+        "no": 0.8544600938967136,
+        "yes": 0.89419795221843
+      },
+      "confusion": [
+        [91, 7],
+        [24, 131]
+      ],
+      "kerasLoss": 0.2814480662345886,
+      "kerasAccuracy": 0.8774703557312253,
+      "misclassified": [
+        {
+          "file": "images/no-007.png",
+          "source": "eval_dataset/no/15 no.jpg",
+          "label": "no",
+          "pYes": 0.6020143628120422
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.8586438894271851
+        },
+        {
+          "file": "images/no-026.png",
+          "source": "eval_dataset/no/33 no.jpg",
+          "label": "no",
+          "pYes": 0.6100497841835022
+        },
+        {
+          "file": "images/no-050.png",
+          "source": "eval_dataset/no/N1.JPG",
+          "label": "no",
+          "pYes": 0.7771233320236206
+        },
+        {
+          "file": "images/no-055.png",
+          "source": "eval_dataset/no/N19.JPG",
+          "label": "no",
+          "pYes": 0.5088199377059937
+        },
+        {
+          "file": "images/no-059.png",
+          "source": "eval_dataset/no/N22.JPG",
+          "label": "no",
+          "pYes": 0.6678135991096497
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.9701321125030518
+        },
+        {
+          "file": "images/yes-003.png",
+          "source": "eval_dataset/yes/Y100.JPG",
+          "label": "yes",
+          "pYes": 0.32129448652267456
+        },
+        {
+          "file": "images/yes-005.png",
+          "source": "eval_dataset/yes/Y102.jpg",
+          "label": "yes",
+          "pYes": 0.47694525122642517
+        },
+        {
+          "file": "images/yes-010.png",
+          "source": "eval_dataset/yes/Y107.jpg",
+          "label": "yes",
+          "pYes": 0.47694525122642517
+        },
+        {
+          "file": "images/yes-016.png",
+          "source": "eval_dataset/yes/Y113.JPG",
+          "label": "yes",
+          "pYes": 0.30310848355293274
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.2135259062051773
+        },
+        {
+          "file": "images/yes-054.png",
+          "source": "eval_dataset/yes/Y184.JPG",
+          "label": "yes",
+          "pYes": 0.47694525122642517
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.122833751142025
+        },
+        {
+          "file": "images/yes-058.png",
+          "source": "eval_dataset/yes/Y188.jpg",
+          "label": "yes",
+          "pYes": 0.3792182505130768
+        },
+        {
+          "file": "images/yes-062.png",
+          "source": "eval_dataset/yes/Y194.jpg",
+          "label": "yes",
+          "pYes": 0.22822941839694977
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.32526007294654846
+        },
+        {
+          "file": "images/yes-069.png",
+          "source": "eval_dataset/yes/Y24.jpg",
+          "label": "yes",
+          "pYes": 0.4254206717014313
+        },
+        {
+          "file": "images/yes-076.png",
+          "source": "eval_dataset/yes/Y248.JPG",
+          "label": "yes",
+          "pYes": 0.47694525122642517
+        },
+        {
+          "file": "images/yes-079.png",
+          "source": "eval_dataset/yes/Y250.jpg",
+          "label": "yes",
+          "pYes": 0.47694525122642517
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.29356512427330017
+        },
+        {
+          "file": "images/yes-091.png",
+          "source": "eval_dataset/yes/Y28.jpg",
+          "label": "yes",
+          "pYes": 0.4089825451374054
+        },
+        {
+          "file": "images/yes-097.png",
+          "source": "eval_dataset/yes/Y33.jpg",
+          "label": "yes",
+          "pYes": 0.47694525122642517
+        },
+        {
+          "file": "images/yes-109.png",
+          "source": "eval_dataset/yes/Y45.JPG",
+          "label": "yes",
+          "pYes": 0.20378926396369934
+        },
+        {
+          "file": "images/yes-113.png",
+          "source": "eval_dataset/yes/Y50.JPG",
+          "label": "yes",
+          "pYes": 0.29932913184165955
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.35888591408729553
+        },
+        {
+          "file": "images/yes-124.png",
+          "source": "eval_dataset/yes/Y61.jpg",
+          "label": "yes",
+          "pYes": 0.44725653529167175
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.20138926804065704
+        },
+        {
+          "file": "images/yes-132.png",
+          "source": "eval_dataset/yes/Y71.JPG",
+          "label": "yes",
+          "pYes": 0.45079800486564636
+        },
+        {
+          "file": "images/yes-142.png",
+          "source": "eval_dataset/yes/Y82.jpg",
+          "label": "yes",
+          "pYes": 0.4829288721084595
+        },
+        {
+          "file": "images/yes-147.png",
+          "source": "eval_dataset/yes/Y90.jpg",
+          "label": "yes",
+          "pYes": 0.31612372398376465
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.8539,
+        "valAccuracy": 0.9017,
+        "trainLoss": 0.3302,
+        "valLoss": 0.2518,
+        "history": {
+          "accuracy": [
+            0.6098, 0.7307, 0.7599, 0.7977, 0.7964, 0.8075, 0.8241, 0.8161,
+            0.8339, 0.8317, 0.8339, 0.8379, 0.8437, 0.8499, 0.8539
+          ],
+          "valAccuracy": [
+            0.7555, 0.8145, 0.828, 0.8771, 0.8722, 0.8428, 0.8931, 0.8661,
+            0.8907, 0.86, 0.8882, 0.8943, 0.8993, 0.8993, 0.9017
+          ],
+          "loss": [
+            0.7253, 0.5249, 0.5001, 0.4324, 0.4275, 0.4131, 0.3905, 0.3885,
+            0.3569, 0.3684, 0.3722, 0.3645, 0.3351, 0.3402, 0.3302
+          ],
+          "valLoss": [
+            0.5286, 0.4223, 0.3678, 0.3301, 0.3055, 0.3622, 0.2548, 0.3068,
+            0.2532, 0.2867, 0.278, 0.2238, 0.2187, 0.2217, 0.2518
+          ]
+        }
+      }
+    },
+    {
+      "id": "elu_tanh_sigmoid",
+      "conv": "elu",
+      "dense": "tanh",
+      "output": "sigmoid",
+      "accuracy": 0.6126482213438735,
+      "auc": 0.5,
+      "precision": {
+        "no": 0.0,
+        "yes": 0.6126482213438735
+      },
+      "recall": {
+        "no": 0.0,
+        "yes": 1.0
+      },
+      "f1": {
+        "no": 0.0,
+        "yes": 0.7598039215686274
+      },
+      "confusion": [
+        [0, 98],
+        [0, 155]
+      ],
+      "kerasLoss": 0.6991931796073914,
+      "kerasAccuracy": 0.38735177865612647,
+      "misclassified": [
+        {
+          "file": "images/no-001.png",
+          "source": "eval_dataset/no/1 no.jpeg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-002.png",
+          "source": "eval_dataset/no/10 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-003.png",
+          "source": "eval_dataset/no/11 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-004.png",
+          "source": "eval_dataset/no/12 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-005.png",
+          "source": "eval_dataset/no/13 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-006.png",
+          "source": "eval_dataset/no/14 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-007.png",
+          "source": "eval_dataset/no/15 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-008.png",
+          "source": "eval_dataset/no/17 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-009.png",
+          "source": "eval_dataset/no/18 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-010.png",
+          "source": "eval_dataset/no/19 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-011.png",
+          "source": "eval_dataset/no/2 no.jpeg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-012.png",
+          "source": "eval_dataset/no/20 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-013.png",
+          "source": "eval_dataset/no/21 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-014.png",
+          "source": "eval_dataset/no/22 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-015.png",
+          "source": "eval_dataset/no/23 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-016.png",
+          "source": "eval_dataset/no/24 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-017.png",
+          "source": "eval_dataset/no/25 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-018.png",
+          "source": "eval_dataset/no/26 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-019.png",
+          "source": "eval_dataset/no/27 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-020.png",
+          "source": "eval_dataset/no/28 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-021.png",
+          "source": "eval_dataset/no/29 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-022.png",
+          "source": "eval_dataset/no/3 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-024.png",
+          "source": "eval_dataset/no/31 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-025.png",
+          "source": "eval_dataset/no/32 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-026.png",
+          "source": "eval_dataset/no/33 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-027.png",
+          "source": "eval_dataset/no/34 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-028.png",
+          "source": "eval_dataset/no/35 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-029.png",
+          "source": "eval_dataset/no/36 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-030.png",
+          "source": "eval_dataset/no/37 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-031.png",
+          "source": "eval_dataset/no/38 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-032.png",
+          "source": "eval_dataset/no/39 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-033.png",
+          "source": "eval_dataset/no/4 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-034.png",
+          "source": "eval_dataset/no/40 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-035.png",
+          "source": "eval_dataset/no/41 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-036.png",
+          "source": "eval_dataset/no/42 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-037.png",
+          "source": "eval_dataset/no/43 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-038.png",
+          "source": "eval_dataset/no/44no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-039.png",
+          "source": "eval_dataset/no/45 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-040.png",
+          "source": "eval_dataset/no/46 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-041.png",
+          "source": "eval_dataset/no/47 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-042.png",
+          "source": "eval_dataset/no/48 no.jpeg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-043.png",
+          "source": "eval_dataset/no/49 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-044.png",
+          "source": "eval_dataset/no/5 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-045.png",
+          "source": "eval_dataset/no/50 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-046.png",
+          "source": "eval_dataset/no/6 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-047.png",
+          "source": "eval_dataset/no/7 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-048.png",
+          "source": "eval_dataset/no/8 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-049.png",
+          "source": "eval_dataset/no/9 no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-050.png",
+          "source": "eval_dataset/no/N1.JPG",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-053.png",
+          "source": "eval_dataset/no/N16.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-054.png",
+          "source": "eval_dataset/no/N17.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-055.png",
+          "source": "eval_dataset/no/N19.JPG",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-056.png",
+          "source": "eval_dataset/no/N2.JPG",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-057.png",
+          "source": "eval_dataset/no/N20.JPG",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-058.png",
+          "source": "eval_dataset/no/N21.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-059.png",
+          "source": "eval_dataset/no/N22.JPG",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-060.png",
+          "source": "eval_dataset/no/N26.JPG",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-061.png",
+          "source": "eval_dataset/no/N3.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-062.png",
+          "source": "eval_dataset/no/N5.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-064.png",
+          "source": "eval_dataset/no/No11.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-065.png",
+          "source": "eval_dataset/no/No12.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-066.png",
+          "source": "eval_dataset/no/No13.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-067.png",
+          "source": "eval_dataset/no/No14.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-068.png",
+          "source": "eval_dataset/no/No15.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-070.png",
+          "source": "eval_dataset/no/No17.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-071.png",
+          "source": "eval_dataset/no/No18.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-072.png",
+          "source": "eval_dataset/no/No19.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-073.png",
+          "source": "eval_dataset/no/No20.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-074.png",
+          "source": "eval_dataset/no/No21.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-075.png",
+          "source": "eval_dataset/no/No22.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-076.png",
+          "source": "eval_dataset/no/no 1.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-077.png",
+          "source": "eval_dataset/no/no 10.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-078.png",
+          "source": "eval_dataset/no/no 100.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-079.png",
+          "source": "eval_dataset/no/no 2.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-080.png",
+          "source": "eval_dataset/no/no 3.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-081.png",
+          "source": "eval_dataset/no/no 4.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-082.png",
+          "source": "eval_dataset/no/no 5.jpeg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-083.png",
+          "source": "eval_dataset/no/no 6.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-084.png",
+          "source": "eval_dataset/no/no 7.jpeg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-085.png",
+          "source": "eval_dataset/no/no 8.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-086.png",
+          "source": "eval_dataset/no/no 89.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-087.png",
+          "source": "eval_dataset/no/no 9.png",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-088.png",
+          "source": "eval_dataset/no/no 90.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-089.png",
+          "source": "eval_dataset/no/no 91.jpeg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-090.png",
+          "source": "eval_dataset/no/no 92.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-091.png",
+          "source": "eval_dataset/no/no 923.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-092.png",
+          "source": "eval_dataset/no/no 94.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-093.png",
+          "source": "eval_dataset/no/no 95.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-094.png",
+          "source": "eval_dataset/no/no 96.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-095.png",
+          "source": "eval_dataset/no/no 97.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-096.png",
+          "source": "eval_dataset/no/no 98.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-097.png",
+          "source": "eval_dataset/no/no 99.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        },
+        {
+          "file": "images/no-098.png",
+          "source": "eval_dataset/no/no.jpg",
+          "label": "no",
+          "pYes": 0.48730090260505676
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.5023,
+        "valAccuracy": 0.4631,
+        "trainLoss": 0.6977,
+        "valLoss": 0.6953,
+        "history": {
+          "accuracy": [
+            0.5014, 0.4873, 0.4897, 0.4949, 0.5143, 0.4995, 0.5041, 0.494,
+            0.4925, 0.4946, 0.5023, 0.5048, 0.4937, 0.5075, 0.5023
+          ],
+          "valAccuracy": [
+            0.4631, 0.5369, 0.5369, 0.5369, 0.5369, 0.5369, 0.4631, 0.5369,
+            0.5369, 0.5369, 0.5369, 0.5369, 0.5369, 0.5369, 0.4631
+          ],
+          "loss": [
+            0.8422, 0.8012, 0.7767, 0.743, 0.7262, 0.7211, 0.7094, 0.7086,
+            0.7076, 0.7047, 0.7014, 0.6979, 0.7003, 0.701, 0.6977
+          ],
+          "valLoss": [
+            0.6951, 0.6906, 0.6904, 0.6916, 0.6908, 0.6912, 0.6971, 0.691,
+            0.6952, 0.6906, 0.6904, 0.6911, 0.6909, 0.6907, 0.6953
+          ]
+        }
+      }
+    },
+    {
+      "id": "elu_tanh_softmax",
+      "conv": "elu",
+      "dense": "tanh",
+      "output": "softmax",
+      "accuracy": 0.38735177865612647,
+      "auc": 0.5,
+      "precision": {
+        "no": 0.38735177865612647,
+        "yes": 0.0
+      },
+      "recall": {
+        "no": 1.0,
+        "yes": 0.0
+      },
+      "f1": {
+        "no": 0.5584045584045584,
+        "yes": 0.0
+      },
+      "confusion": [
+        [98, 0],
+        [155, 0]
+      ],
+      "kerasLoss": 0.7590683698654175,
+      "kerasAccuracy": 0.38735177865612647,
+      "misclassified": [
+        {
+          "file": "images/yes-001.png",
+          "source": "eval_dataset/yes/Y1.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-002.png",
+          "source": "eval_dataset/yes/Y10.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-003.png",
+          "source": "eval_dataset/yes/Y100.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-004.png",
+          "source": "eval_dataset/yes/Y101.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-005.png",
+          "source": "eval_dataset/yes/Y102.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-006.png",
+          "source": "eval_dataset/yes/Y103.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-007.png",
+          "source": "eval_dataset/yes/Y104.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-008.png",
+          "source": "eval_dataset/yes/Y105.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-009.png",
+          "source": "eval_dataset/yes/Y106.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-010.png",
+          "source": "eval_dataset/yes/Y107.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-011.png",
+          "source": "eval_dataset/yes/Y108.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-012.png",
+          "source": "eval_dataset/yes/Y109.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-013.png",
+          "source": "eval_dataset/yes/Y11.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-014.png",
+          "source": "eval_dataset/yes/Y111.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-015.png",
+          "source": "eval_dataset/yes/Y112.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-016.png",
+          "source": "eval_dataset/yes/Y113.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-018.png",
+          "source": "eval_dataset/yes/Y115.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-019.png",
+          "source": "eval_dataset/yes/Y116.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-020.png",
+          "source": "eval_dataset/yes/Y117.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-021.png",
+          "source": "eval_dataset/yes/Y12.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-022.png",
+          "source": "eval_dataset/yes/Y120.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-023.png",
+          "source": "eval_dataset/yes/Y13.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-024.png",
+          "source": "eval_dataset/yes/Y14.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-025.png",
+          "source": "eval_dataset/yes/Y146.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-026.png",
+          "source": "eval_dataset/yes/Y147.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-027.png",
+          "source": "eval_dataset/yes/Y148.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-028.png",
+          "source": "eval_dataset/yes/Y15.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-029.png",
+          "source": "eval_dataset/yes/Y153.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-030.png",
+          "source": "eval_dataset/yes/Y154.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-031.png",
+          "source": "eval_dataset/yes/Y155.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-032.png",
+          "source": "eval_dataset/yes/Y156.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-033.png",
+          "source": "eval_dataset/yes/Y157.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-034.png",
+          "source": "eval_dataset/yes/Y158.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-035.png",
+          "source": "eval_dataset/yes/Y159.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-036.png",
+          "source": "eval_dataset/yes/Y16.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-037.png",
+          "source": "eval_dataset/yes/Y160.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-038.png",
+          "source": "eval_dataset/yes/Y161.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-039.png",
+          "source": "eval_dataset/yes/Y162.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-040.png",
+          "source": "eval_dataset/yes/Y163.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-041.png",
+          "source": "eval_dataset/yes/Y164.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-042.png",
+          "source": "eval_dataset/yes/Y165.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-043.png",
+          "source": "eval_dataset/yes/Y166.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-044.png",
+          "source": "eval_dataset/yes/Y167.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-045.png",
+          "source": "eval_dataset/yes/Y168.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-046.png",
+          "source": "eval_dataset/yes/Y169.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-047.png",
+          "source": "eval_dataset/yes/Y17.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-048.png",
+          "source": "eval_dataset/yes/Y170.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-049.png",
+          "source": "eval_dataset/yes/Y18.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-050.png",
+          "source": "eval_dataset/yes/Y180.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-051.png",
+          "source": "eval_dataset/yes/Y181.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-052.png",
+          "source": "eval_dataset/yes/Y182.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-053.png",
+          "source": "eval_dataset/yes/Y183.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-054.png",
+          "source": "eval_dataset/yes/Y184.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-055.png",
+          "source": "eval_dataset/yes/Y185.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-056.png",
+          "source": "eval_dataset/yes/Y186.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-058.png",
+          "source": "eval_dataset/yes/Y188.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-059.png",
+          "source": "eval_dataset/yes/Y19.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-060.png",
+          "source": "eval_dataset/yes/Y192.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-061.png",
+          "source": "eval_dataset/yes/Y193.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-062.png",
+          "source": "eval_dataset/yes/Y194.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-063.png",
+          "source": "eval_dataset/yes/Y195.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-064.png",
+          "source": "eval_dataset/yes/Y2.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-065.png",
+          "source": "eval_dataset/yes/Y20.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-066.png",
+          "source": "eval_dataset/yes/Y21.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-068.png",
+          "source": "eval_dataset/yes/Y23.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-069.png",
+          "source": "eval_dataset/yes/Y24.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-070.png",
+          "source": "eval_dataset/yes/Y242.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-071.png",
+          "source": "eval_dataset/yes/Y243.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-072.png",
+          "source": "eval_dataset/yes/Y244.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-073.png",
+          "source": "eval_dataset/yes/Y245.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-074.png",
+          "source": "eval_dataset/yes/Y246.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-075.png",
+          "source": "eval_dataset/yes/Y247.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-076.png",
+          "source": "eval_dataset/yes/Y248.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-077.png",
+          "source": "eval_dataset/yes/Y249.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-078.png",
+          "source": "eval_dataset/yes/Y25.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-079.png",
+          "source": "eval_dataset/yes/Y250.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-080.png",
+          "source": "eval_dataset/yes/Y251.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-082.png",
+          "source": "eval_dataset/yes/Y253.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-083.png",
+          "source": "eval_dataset/yes/Y254.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-084.png",
+          "source": "eval_dataset/yes/Y255.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-085.png",
+          "source": "eval_dataset/yes/Y256.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-086.png",
+          "source": "eval_dataset/yes/Y257.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-087.png",
+          "source": "eval_dataset/yes/Y258.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-088.png",
+          "source": "eval_dataset/yes/Y259.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-089.png",
+          "source": "eval_dataset/yes/Y26.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-090.png",
+          "source": "eval_dataset/yes/Y27.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-091.png",
+          "source": "eval_dataset/yes/Y28.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-092.png",
+          "source": "eval_dataset/yes/Y29.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-093.png",
+          "source": "eval_dataset/yes/Y3.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-094.png",
+          "source": "eval_dataset/yes/Y30.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-095.png",
+          "source": "eval_dataset/yes/Y31.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-096.png",
+          "source": "eval_dataset/yes/Y32.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-097.png",
+          "source": "eval_dataset/yes/Y33.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-098.png",
+          "source": "eval_dataset/yes/Y34.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-099.png",
+          "source": "eval_dataset/yes/Y35.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-100.png",
+          "source": "eval_dataset/yes/Y36.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-101.png",
+          "source": "eval_dataset/yes/Y37.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-102.png",
+          "source": "eval_dataset/yes/Y38.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-103.png",
+          "source": "eval_dataset/yes/Y39.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-104.png",
+          "source": "eval_dataset/yes/Y4.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-105.png",
+          "source": "eval_dataset/yes/Y40.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-106.png",
+          "source": "eval_dataset/yes/Y41.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-107.png",
+          "source": "eval_dataset/yes/Y42.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-108.png",
+          "source": "eval_dataset/yes/Y44.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-109.png",
+          "source": "eval_dataset/yes/Y45.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-110.png",
+          "source": "eval_dataset/yes/Y46.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-111.png",
+          "source": "eval_dataset/yes/Y47.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-112.png",
+          "source": "eval_dataset/yes/Y49.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-113.png",
+          "source": "eval_dataset/yes/Y50.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-114.png",
+          "source": "eval_dataset/yes/Y51.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-115.png",
+          "source": "eval_dataset/yes/Y52.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-116.png",
+          "source": "eval_dataset/yes/Y53.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-117.png",
+          "source": "eval_dataset/yes/Y54.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-118.png",
+          "source": "eval_dataset/yes/Y55.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-119.png",
+          "source": "eval_dataset/yes/Y56.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-120.png",
+          "source": "eval_dataset/yes/Y58.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-122.png",
+          "source": "eval_dataset/yes/Y6.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-123.png",
+          "source": "eval_dataset/yes/Y60.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-124.png",
+          "source": "eval_dataset/yes/Y61.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-125.png",
+          "source": "eval_dataset/yes/Y62.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-126.png",
+          "source": "eval_dataset/yes/Y65.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-127.png",
+          "source": "eval_dataset/yes/Y66.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-129.png",
+          "source": "eval_dataset/yes/Y69.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-130.png",
+          "source": "eval_dataset/yes/Y7.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-131.png",
+          "source": "eval_dataset/yes/Y70.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-132.png",
+          "source": "eval_dataset/yes/Y71.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-133.png",
+          "source": "eval_dataset/yes/Y73.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-134.png",
+          "source": "eval_dataset/yes/Y74.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-135.png",
+          "source": "eval_dataset/yes/Y75.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-136.png",
+          "source": "eval_dataset/yes/Y76.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-137.png",
+          "source": "eval_dataset/yes/Y77.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-138.png",
+          "source": "eval_dataset/yes/Y78.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-139.png",
+          "source": "eval_dataset/yes/Y79.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-140.png",
+          "source": "eval_dataset/yes/Y8.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-141.png",
+          "source": "eval_dataset/yes/Y81.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-142.png",
+          "source": "eval_dataset/yes/Y82.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-143.png",
+          "source": "eval_dataset/yes/Y85.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-144.png",
+          "source": "eval_dataset/yes/Y86.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-145.png",
+          "source": "eval_dataset/yes/Y89.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-146.png",
+          "source": "eval_dataset/yes/Y9.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-147.png",
+          "source": "eval_dataset/yes/Y90.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-148.png",
+          "source": "eval_dataset/yes/Y91.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-149.png",
+          "source": "eval_dataset/yes/Y92.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-150.png",
+          "source": "eval_dataset/yes/Y92.png",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-151.png",
+          "source": "eval_dataset/yes/Y95.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-152.png",
+          "source": "eval_dataset/yes/Y96.jpg",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-153.png",
+          "source": "eval_dataset/yes/Y97.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-154.png",
+          "source": "eval_dataset/yes/Y98.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        },
+        {
+          "file": "images/yes-155.png",
+          "source": "eval_dataset/yes/Y99.JPG",
+          "label": "yes",
+          "pYes": 0.4001859724521637
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.4983,
+        "valAccuracy": 0.4631,
+        "trainLoss": 0.7045,
+        "valLoss": 0.7283,
+        "history": {
+          "accuracy": [
+            0.5002, 0.4934, 0.4903, 0.4977, 0.4977, 0.5045, 0.5005, 0.5011,
+            0.5032, 0.5008, 0.5051, 0.4998, 0.4992, 0.4866, 0.4983
+          ],
+          "valAccuracy": [
+            0.4631, 0.5369, 0.5369, 0.5369, 0.5369, 0.5369, 0.4631, 0.5369,
+            0.5369, 0.5369, 0.5369, 0.4631, 0.5369, 0.5369, 0.4631
+          ],
+          "loss": [
+            0.958, 0.8443, 0.7854, 0.7371, 0.7208, 0.7106, 0.7071, 0.7032,
+            0.7058, 0.705, 0.7035, 0.703, 0.7054, 0.7087, 0.7045
+          ],
+          "valLoss": [
+            0.704, 0.6905, 0.6939, 0.6905, 0.6905, 0.694, 0.696, 0.6905, 0.7061,
+            0.6912, 0.6912, 0.704, 0.6928, 0.7036, 0.7283
+          ]
+        }
+      }
+    },
+    {
+      "id": "elu_elu_sigmoid",
+      "conv": "elu",
+      "dense": "elu",
+      "output": "sigmoid",
+      "accuracy": 0.8695652173913043,
+      "auc": 0.9491112574061883,
+      "precision": {
+        "no": 0.7981651376146789,
+        "yes": 0.9236111111111112
+      },
+      "recall": {
+        "no": 0.8877551020408163,
+        "yes": 0.8580645161290322
+      },
+      "f1": {
+        "no": 0.8405797101449275,
+        "yes": 0.8896321070234113
+      },
+      "confusion": [
+        [87, 11],
+        [22, 133]
+      ],
+      "kerasLoss": 0.428225040435791,
+      "kerasAccuracy": 0.849802371541502,
+      "misclassified": [
+        {
+          "file": "images/no-007.png",
+          "source": "eval_dataset/no/15 no.jpg",
+          "label": "no",
+          "pYes": 0.9576623439788818
+        },
+        {
+          "file": "images/no-012.png",
+          "source": "eval_dataset/no/20 no.jpg",
+          "label": "no",
+          "pYes": 0.7006885409355164
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.9599584937095642
+        },
+        {
+          "file": "images/no-026.png",
+          "source": "eval_dataset/no/33 no.jpg",
+          "label": "no",
+          "pYes": 0.9994882345199585
+        },
+        {
+          "file": "images/no-050.png",
+          "source": "eval_dataset/no/N1.JPG",
+          "label": "no",
+          "pYes": 0.9187077879905701
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.9551775455474854
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.8345020413398743
+        },
+        {
+          "file": "images/no-053.png",
+          "source": "eval_dataset/no/N16.jpg",
+          "label": "no",
+          "pYes": 0.6273556351661682
+        },
+        {
+          "file": "images/no-054.png",
+          "source": "eval_dataset/no/N17.jpg",
+          "label": "no",
+          "pYes": 0.5218836665153503
+        },
+        {
+          "file": "images/no-059.png",
+          "source": "eval_dataset/no/N22.JPG",
+          "label": "no",
+          "pYes": 0.6340434551239014
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.7816353440284729
+        },
+        {
+          "file": "images/yes-011.png",
+          "source": "eval_dataset/yes/Y108.jpg",
+          "label": "yes",
+          "pYes": 0.11317431926727295
+        },
+        {
+          "file": "images/yes-016.png",
+          "source": "eval_dataset/yes/Y113.JPG",
+          "label": "yes",
+          "pYes": 0.2670240104198456
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.00010296162508893758
+        },
+        {
+          "file": "images/yes-018.png",
+          "source": "eval_dataset/yes/Y115.JPG",
+          "label": "yes",
+          "pYes": 0.15608495473861694
+        },
+        {
+          "file": "images/yes-037.png",
+          "source": "eval_dataset/yes/Y160.JPG",
+          "label": "yes",
+          "pYes": 0.272259920835495
+        },
+        {
+          "file": "images/yes-038.png",
+          "source": "eval_dataset/yes/Y161.JPG",
+          "label": "yes",
+          "pYes": 0.2110123187303543
+        },
+        {
+          "file": "images/yes-039.png",
+          "source": "eval_dataset/yes/Y162.jpg",
+          "label": "yes",
+          "pYes": 0.11317431926727295
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.0007340036099776626
+        },
+        {
+          "file": "images/yes-062.png",
+          "source": "eval_dataset/yes/Y194.jpg",
+          "label": "yes",
+          "pYes": 0.10340594500303268
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.0057414257898926735
+        },
+        {
+          "file": "images/yes-075.png",
+          "source": "eval_dataset/yes/Y247.JPG",
+          "label": "yes",
+          "pYes": 0.17329932749271393
+        },
+        {
+          "file": "images/yes-076.png",
+          "source": "eval_dataset/yes/Y248.JPG",
+          "label": "yes",
+          "pYes": 0.2699526250362396
+        },
+        {
+          "file": "images/yes-077.png",
+          "source": "eval_dataset/yes/Y249.JPG",
+          "label": "yes",
+          "pYes": 0.19870629906654358
+        },
+        {
+          "file": "images/yes-079.png",
+          "source": "eval_dataset/yes/Y250.jpg",
+          "label": "yes",
+          "pYes": 0.33767083287239075
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.001131604891270399
+        },
+        {
+          "file": "images/yes-110.png",
+          "source": "eval_dataset/yes/Y46.jpg",
+          "label": "yes",
+          "pYes": 0.2183421552181244
+        },
+        {
+          "file": "images/yes-113.png",
+          "source": "eval_dataset/yes/Y50.JPG",
+          "label": "yes",
+          "pYes": 0.18835847079753876
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.27700895071029663
+        },
+        {
+          "file": "images/yes-124.png",
+          "source": "eval_dataset/yes/Y61.jpg",
+          "label": "yes",
+          "pYes": 0.07739509642124176
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.0002492605708539486
+        },
+        {
+          "file": "images/yes-132.png",
+          "source": "eval_dataset/yes/Y71.JPG",
+          "label": "yes",
+          "pYes": 0.12470663338899612
+        },
+        {
+          "file": "images/yes-147.png",
+          "source": "eval_dataset/yes/Y90.jpg",
+          "label": "yes",
+          "pYes": 0.010986797511577606
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.8839,
+        "valAccuracy": 0.9201,
+        "trainLoss": 0.2912,
+        "valLoss": 0.2439,
+        "history": {
+          "accuracy": [
+            0.6647, 0.7636, 0.7946, 0.825, 0.8397, 0.8532, 0.8502, 0.8572,
+            0.8658, 0.8849, 0.8812, 0.8901, 0.8919, 0.9027, 0.8839
+          ],
+          "valAccuracy": [
+            0.8452, 0.8501, 0.8194, 0.8907, 0.7924, 0.9079, 0.9042, 0.8771,
+            0.9054, 0.9152, 0.8919, 0.9287, 0.9373, 0.9201, 0.9201
+          ],
+          "loss": [
+            0.7168, 0.4915, 0.4527, 0.4031, 0.3629, 0.3422, 0.334, 0.3227,
+            0.2957, 0.2732, 0.2896, 0.2557, 0.2556, 0.2393, 0.2912
+          ],
+          "valLoss": [
+            0.4024, 0.3675, 0.4066, 0.2769, 0.4243, 0.2605, 0.2438, 0.3462,
+            0.2225, 0.248, 0.2589, 0.2049, 0.1618, 0.195, 0.2439
+          ]
+        }
+      }
+    },
+    {
+      "id": "elu_elu_softmax",
+      "conv": "elu",
+      "dense": "elu",
+      "output": "softmax",
+      "accuracy": 0.8616600790513834,
+      "auc": 0.9512179065174456,
+      "precision": {
+        "no": 0.7647058823529411,
+        "yes": 0.9477611940298507
+      },
+      "recall": {
+        "no": 0.9285714285714286,
+        "yes": 0.8193548387096774
+      },
+      "f1": {
+        "no": 0.8387096774193549,
+        "yes": 0.8788927335640139
+      },
+      "confusion": [
+        [91, 7],
+        [28, 127]
+      ],
+      "kerasLoss": 0.35241127014160156,
+      "kerasAccuracy": 0.8616600790513834,
+      "misclassified": [
+        {
+          "file": "images/no-007.png",
+          "source": "eval_dataset/no/15 no.jpg",
+          "label": "no",
+          "pYes": 0.5787289142608643
+        },
+        {
+          "file": "images/no-023.png",
+          "source": "eval_dataset/no/30 no.jpg",
+          "label": "no",
+          "pYes": 0.7548421025276184
+        },
+        {
+          "file": "images/no-051.png",
+          "source": "eval_dataset/no/N11.jpg",
+          "label": "no",
+          "pYes": 0.8539515733718872
+        },
+        {
+          "file": "images/no-052.png",
+          "source": "eval_dataset/no/N15.jpg",
+          "label": "no",
+          "pYes": 0.871764063835144
+        },
+        {
+          "file": "images/no-059.png",
+          "source": "eval_dataset/no/N22.JPG",
+          "label": "no",
+          "pYes": 0.9047310948371887
+        },
+        {
+          "file": "images/no-063.png",
+          "source": "eval_dataset/no/N6.jpg",
+          "label": "no",
+          "pYes": 0.6371240019798279
+        },
+        {
+          "file": "images/no-069.png",
+          "source": "eval_dataset/no/No16.jpg",
+          "label": "no",
+          "pYes": 0.9999983310699463
+        },
+        {
+          "file": "images/yes-003.png",
+          "source": "eval_dataset/yes/Y100.JPG",
+          "label": "yes",
+          "pYes": 0.38177722692489624
+        },
+        {
+          "file": "images/yes-005.png",
+          "source": "eval_dataset/yes/Y102.jpg",
+          "label": "yes",
+          "pYes": 0.4192790985107422
+        },
+        {
+          "file": "images/yes-007.png",
+          "source": "eval_dataset/yes/Y104.jpg",
+          "label": "yes",
+          "pYes": 0.32722505927085876
+        },
+        {
+          "file": "images/yes-010.png",
+          "source": "eval_dataset/yes/Y107.jpg",
+          "label": "yes",
+          "pYes": 0.31519168615341187
+        },
+        {
+          "file": "images/yes-011.png",
+          "source": "eval_dataset/yes/Y108.jpg",
+          "label": "yes",
+          "pYes": 0.3346770405769348
+        },
+        {
+          "file": "images/yes-016.png",
+          "source": "eval_dataset/yes/Y113.JPG",
+          "label": "yes",
+          "pYes": 0.0368172824382782
+        },
+        {
+          "file": "images/yes-017.png",
+          "source": "eval_dataset/yes/Y114.JPG",
+          "label": "yes",
+          "pYes": 0.02849363349378109
+        },
+        {
+          "file": "images/yes-018.png",
+          "source": "eval_dataset/yes/Y115.JPG",
+          "label": "yes",
+          "pYes": 0.3868466019630432
+        },
+        {
+          "file": "images/yes-026.png",
+          "source": "eval_dataset/yes/Y147.JPG",
+          "label": "yes",
+          "pYes": 0.19182009994983673
+        },
+        {
+          "file": "images/yes-038.png",
+          "source": "eval_dataset/yes/Y161.JPG",
+          "label": "yes",
+          "pYes": 0.48220396041870117
+        },
+        {
+          "file": "images/yes-039.png",
+          "source": "eval_dataset/yes/Y162.jpg",
+          "label": "yes",
+          "pYes": 0.3346770405769348
+        },
+        {
+          "file": "images/yes-043.png",
+          "source": "eval_dataset/yes/Y166.JPG",
+          "label": "yes",
+          "pYes": 0.3334447145462036
+        },
+        {
+          "file": "images/yes-054.png",
+          "source": "eval_dataset/yes/Y184.JPG",
+          "label": "yes",
+          "pYes": 0.35804519057273865
+        },
+        {
+          "file": "images/yes-057.png",
+          "source": "eval_dataset/yes/Y187.jpg",
+          "label": "yes",
+          "pYes": 0.024211648851633072
+        },
+        {
+          "file": "images/yes-062.png",
+          "source": "eval_dataset/yes/Y194.jpg",
+          "label": "yes",
+          "pYes": 0.24185052514076233
+        },
+        {
+          "file": "images/yes-067.png",
+          "source": "eval_dataset/yes/Y22.jpg",
+          "label": "yes",
+          "pYes": 0.11418531835079193
+        },
+        {
+          "file": "images/yes-077.png",
+          "source": "eval_dataset/yes/Y249.JPG",
+          "label": "yes",
+          "pYes": 0.14123645424842834
+        },
+        {
+          "file": "images/yes-079.png",
+          "source": "eval_dataset/yes/Y250.jpg",
+          "label": "yes",
+          "pYes": 0.24564459919929504
+        },
+        {
+          "file": "images/yes-081.png",
+          "source": "eval_dataset/yes/Y252.jpg",
+          "label": "yes",
+          "pYes": 0.37984079122543335
+        },
+        {
+          "file": "images/yes-097.png",
+          "source": "eval_dataset/yes/Y33.jpg",
+          "label": "yes",
+          "pYes": 0.31519168615341187
+        },
+        {
+          "file": "images/yes-109.png",
+          "source": "eval_dataset/yes/Y45.JPG",
+          "label": "yes",
+          "pYes": 0.1367255300283432
+        },
+        {
+          "file": "images/yes-121.png",
+          "source": "eval_dataset/yes/Y59.JPG",
+          "label": "yes",
+          "pYes": 0.054921939969062805
+        },
+        {
+          "file": "images/yes-128.png",
+          "source": "eval_dataset/yes/Y67.JPG",
+          "label": "yes",
+          "pYes": 0.02532160095870495
+        },
+        {
+          "file": "images/yes-132.png",
+          "source": "eval_dataset/yes/Y71.JPG",
+          "label": "yes",
+          "pYes": 0.45916295051574707
+        },
+        {
+          "file": "images/yes-142.png",
+          "source": "eval_dataset/yes/Y82.jpg",
+          "label": "yes",
+          "pYes": 0.39789268374443054
+        },
+        {
+          "file": "images/yes-147.png",
+          "source": "eval_dataset/yes/Y90.jpg",
+          "label": "yes",
+          "pYes": 0.17375004291534424
+        },
+        {
+          "file": "images/yes-151.png",
+          "source": "eval_dataset/yes/Y95.jpg",
+          "label": "yes",
+          "pYes": 0.4677790105342865
+        },
+        {
+          "file": "images/yes-155.png",
+          "source": "eval_dataset/yes/Y99.JPG",
+          "label": "yes",
+          "pYes": 0.4998926818370819
+        }
+      ],
+      "training": {
+        "trainAccuracy": 0.9045,
+        "valAccuracy": 0.9275,
+        "trainLoss": 0.2498,
+        "valLoss": 0.1858,
+        "history": {
+          "accuracy": [
+            0.6617, 0.7648, 0.79, 0.817, 0.8462, 0.852, 0.856, 0.8689, 0.8735,
+            0.8747, 0.872, 0.8984, 0.8889, 0.8962, 0.9045
+          ],
+          "valAccuracy": [
+            0.8059, 0.8342, 0.871, 0.8808, 0.731, 0.8722, 0.9152, 0.8452, 0.898,
+            0.8968, 0.8894, 0.9017, 0.9251, 0.9177, 0.9275
+          ],
+          "loss": [
+            0.8388, 0.517, 0.4612, 0.3879, 0.3532, 0.3322, 0.3439, 0.3129,
+            0.2925, 0.2877, 0.2869, 0.2488, 0.2735, 0.2517, 0.2498
+          ],
+          "valLoss": [
+            0.4191, 0.3937, 0.3153, 0.3231, 0.7274, 0.3449, 0.2241, 0.409,
+            0.2424, 0.2746, 0.2907, 0.2657, 0.2091, 0.1855, 0.1858
+          ]
+        }
+      }
+    }
+  ]
+}

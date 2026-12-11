@@ -8,7 +8,7 @@
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-display: "Space Grotesk", var(--font-sans);
   --page-width: 64rem;
-  --text-width: 42rem;
+  --text-width: none;
   --gutter: clamp(1rem, 4vw, 2.5rem);
 
   --bg: #f1f1ee;
@@ -38,6 +38,10 @@
 
   --eps: #71717a;
 
+  --acc-eval: #257de0;
+  --acc-val: #f47230;
+  --acc-train: #00b894;
+
   color-scheme: light dark;
 }
 
@@ -63,6 +67,10 @@
 
     --ql: #3987e5;
     --dqn: #d95926;
+
+    --acc-eval: #338ced;
+    --acc-val: #e76624;
+    --acc-train: #00a888;
   }
 }
 

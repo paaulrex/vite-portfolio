@@ -1,0 +1,167 @@
+.demo {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--text);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.secondary {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.secondary:hover {
+  border-color: var(--border-hover);
+}
+
+.primary:disabled,
+.secondary:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.note {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+.error {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.loading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-height: 2.75rem;
+}
+
+.progress {
+  flex: 1 1 10rem;
+  height: 0.5rem;
+  accent-color: var(--accent);
+}
+
+.loadingText {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.result {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+/* Shown at the model's own input size, 224 × 224 */
+.scan {
+  width: 100%;
+  max-width: 14rem;
+  height: auto;
+  border-radius: 0.5rem;
+  background: var(--rule);
+}
+
+.pending {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  font-size: 0.875rem;
+}
+
+.facts dt {
+  color: var(--text-muted);
+}
+
+.verdict {
+  font-weight: 600;
+}
+
+.track {
+  position: relative;
+  height: 0.5rem;
+  margin-top: 1rem;
+  border-radius: 4px;
+  background: var(--rule);
+}
+
+.fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.threshold {
+  position: absolute;
+  top: -0.25rem;
+  bottom: -0.25rem;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+}
+
+.meta {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.outcome {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.disclaimer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+@media (min-width: 40rem) {
+  .demo {
+    padding: 1.5rem;
+  }
+
+  .result {
+    grid-template-columns: 14rem 1fr;
+    align-items: start;
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "source": {
+    "repo": "paaulrex/image-rec",
+    "commit": "17f8957cb75ffb6d86361b44624a668d85d54069",
+    "exported": "2026-12-07"
+  },
+  "model": "relu_relu_softmax",
+  "activations": {
+    "conv": "relu",
+    "dense": "relu",
+    "output": "softmax"
+  },
+  "decision": {
+    "output": "softmax"
+  },
+  "inputSize": 224,
+  "classes": [
+    "no",
+    "yes"
+  ],
+  "file": "model.bin",
+  "sizeBytes": 13217800,
+  "tensors": [
+    {
+      "name": "conv1.kernel",
+      "dtype": "float32",
+      "shape": [
+        3,
+        3,
+        1,
+        32
+      ],
+      "offset": 0,
+      "length": 1152
+    },
+    {
+      "name": "conv1.bias",
+      "dtype": "float32",
+      "shape": [
+        32
+      ],
+      "offset": 1152,
+      "length": 128
+    },
+    {
+      "name": "conv2.kernel",
+      "dtype": "float32",
+      "shape": [
+        3,
+        3,
+        32,
+        64
+      ],
+      "offset": 1280,
+      "length": 73728
+    },
+    {
+      "name": "conv2.bias",
+      "dtype": "float32",
+      "shape": [
+        64
+      ],
+      "offset": 75008,
+      "length": 256
+    },
+    {
+      "name": "conv3.kernel",
+      "dtype": "float32",
+      "shape": [
+        3,
+        3,
+        64,
+        128
+      ],
+      "offset": 75264,
+      "length": 294912
+    },
+    {
+      "name": "conv3.bias",
+      "dtype": "float32",
+      "shape": [
+        128
+      ],
+      "offset": 370176,
+      "length": 512
+    },
+    {
+      "name": "dense.kernel",
+      "dtype": "int8",
+      "shape": [
+        100352,
+        128
+      ],
+      "offset": 370688,
+      "length": 12845056
+    },
+    {
+      "name": "dense.scale",
+      "dtype": "float32",
+      "shape": [
+        128
+      ],
+      "offset": 13215744,
+      "length": 512
+    },
+    {
+      "name": "dense.bias",
+      "dtype": "float32",
+      "shape": [
+        128
+      ],
+      "offset": 13216256,
+      "length": 512
+    },
+    {
+      "name": "out.kernel",
+      "dtype": "float32",
+      "shape": [
+        128,
+        2
+      ],
+      "offset": 13216768,
+      "length": 1024
+    },
+    {
+      "name": "out.bias",
+      "dtype": "float32",
+      "shape": [
+        2
+      ],
+      "offset": 13217792,
+      "length": 8
+    }
+  ]
+}
