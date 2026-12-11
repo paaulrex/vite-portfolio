@@ -78,39 +78,63 @@ function ModelCard({ model: m }: { model: ModelResult }) {
 
 const Y_MIN = 0.5;
 const Y_MAX = 1;
+const Y_TICKS = [0.5, 0.6, 0.7, 0.8, 0.9, 1];
+const EPOCH_TICKS = [1, 5, 10, 15];
+
+const fromTop = (v: number) =>
+  (Y_MAX - Math.min(Y_MAX, Math.max(Y_MIN, v))) / (Y_MAX - Y_MIN);
 
 function Curve({ training: t }: { training: Training }) {
   const { accuracy, valAccuracy } = t.history;
+  const last = accuracy.length - 1;
   const points = (values: number[]) =>
     values
-      .map((v, i) => {
-        const x = (i / (values.length - 1)) * 100;
-        const clamped = Math.min(Y_MAX, Math.max(Y_MIN, v));
-        const y = ((Y_MAX - clamped) / (Y_MAX - Y_MIN)) * 40;
-        return `${x.toFixed(2)},${y.toFixed(2)}`;
-      })
+      .map(
+        (v, i) =>
+          `${((i / last) * 100).toFixed(2)},${(fromTop(v) * 40).toFixed(2)}`,
+      )
       .join(" ");
   return (
     <figure className={styles.curve}>
-      <svg
-        viewBox="0 0 100 40"
-        preserveAspectRatio="none"
-        role="img"
-        aria-label={`Accuracy over ${accuracy.length} epochs: training ends at ${pct(t.trainAccuracy)}, validation at ${pct(t.valAccuracy)}`}
-      >
-        {[0.6, 0.8].map((g) => (
-          <line
-            key={g}
-            className={styles.curveGrid}
-            x1="0"
-            x2="100"
-            y1={((Y_MAX - g) / (Y_MAX - Y_MIN)) * 40}
-            y2={((Y_MAX - g) / (Y_MAX - Y_MIN)) * 40}
-          />
+      <div className={styles.plot}>
+        <div aria-hidden>
+          {Y_TICKS.map((v) => (
+            <span
+              key={v}
+              className={styles.yTick}
+              style={{ top: `${fromTop(v) * 100}%` }}
+            >
+              {Math.round(v * 100)}%
+            </span>
+          ))}
+        </div>
+        <svg
+          viewBox="0 0 100 40"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label={`Accuracy over ${accuracy.length} epochs: training ends at ${pct(t.trainAccuracy)}, validation at ${pct(t.valAccuracy)}`}
+        >
+          {Y_TICKS.slice(1, -1).map((v) => (
+            <line
+              key={v}
+              className={styles.curveGrid}
+              x1="0"
+              x2="100"
+              y1={fromTop(v) * 40}
+              y2={fromTop(v) * 40}
+            />
+          ))}
+          <polyline className={styles.val} points={points(valAccuracy)} />
+          <polyline className={styles.train} points={points(accuracy)} />
+        </svg>
+      </div>
+      <div className={styles.xAxis} aria-hidden>
+        {EPOCH_TICKS.filter((e) => e <= accuracy.length).map((e) => (
+          <span key={e} style={{ left: `${((e - 1) / last) * 100}%` }}>
+            {e}
+          </span>
         ))}
-        <polyline className={styles.val} points={points(valAccuracy)} />
-        <polyline className={styles.train} points={points(accuracy)} />
-      </svg>
+      </div>
       <figcaption className={styles.curveKey}>
         <span>
           <span className={`${styles.key} ${styles.keyTrain}`} />
