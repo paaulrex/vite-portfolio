@@ -1,0 +1,371 @@
+[
+  {
+    "id": "warden",
+    "name": "Warden",
+    "summary": "A shield-bearing defender who plants their feet and dares the enemy to try. Wardens keep allies alive by being the thing in the way.",
+    "hitDie": 10,
+    "primaryAbilities": ["STR"],
+    "savingThrows": ["STR", "CON"],
+    "roles": ["Tank", "Striker"],
+    "armor": ["light", "medium", "heavy", "shield"],
+    "weapons": { "simple": true, "martial": true },
+    "skillChoices": { "count": 2, "from": ["athletics", "insight", "intimidation", "medicine", "perception", "survival"] },
+    "expertiseAt": null,
+    "fightingStyleAt": 1,
+    "fightingStyles": [
+      { "id": "bulwark", "name": "Bulwark", "note": "+1 AC while you wear armor." },
+      { "id": "great-weapon", "name": "Great Weapon", "note": "Reroll 1s and 2s on damage dice for two-handed melee weapons." },
+      { "id": "warder", "name": "Warder", "note": "Use your reaction and a shield to impose disadvantage on an attack against an adjacent ally." },
+      { "id": "archery", "name": "Archery", "note": "+2 to attack rolls with ranged weapons." }
+    ],
+    "spellcasting": null,
+    "features": [
+      { "name": "Fighting Style", "level": 1, "desc": "Choose one fighting style from the list for this class." },
+      { "name": "Hold the Line", "level": 1, "desc": "When a creature within 5 feet of you moves, you can use your reaction to make a melee attack against it. On a hit, its speed becomes 0 for the rest of the turn." },
+      { "name": "Rally", "level": 1, "desc": "As a bonus action, regain 1d10 + your Warden level in hit points. You can use this twice, and regain one use on a short rest and all uses on a long rest." },
+      { "name": "Iron Resolve", "level": 2, "desc": "When you fail a saving throw, you can reroll it and must use the new roll. Once you do, you can’t again until you finish a long rest." },
+      { "name": "Warden’s Oath", "level": 3, "desc": "Swear an oath that shapes your training: the Bastion, who shields others, or the Breaker, who ends fights quickly." },
+      { "name": "Ability Improvement", "level": 4, "desc": "Increase one ability by 2 or two abilities by 1, to a maximum of 20, or take a general feat." },
+      { "name": "Extra Attack", "level": 5, "desc": "You can attack twice, instead of once, whenever you take the Attack action on your turn." }
+    ],
+    "startingEquipment": [
+      { "key": "A", "goldCp": 400, "grants": [{ "itemId": "chain-mail" }, { "itemId": "longsword" }, { "itemId": "shield" }, { "itemId": "javelin", "quantity": 4 }, { "itemId": "travelers-pack" }] },
+      { "key": "B", "goldCp": 1100, "grants": [{ "itemId": "chain-shirt" }, { "itemId": "greatsword" }, { "itemId": "handaxe", "quantity": 2 }, { "itemId": "travelers-pack" }] },
+      { "key": "C", "goldCp": 15500, "grants": [] }
+    ]
+  },
+  {
+    "id": "vanguard",
+    "name": "Vanguard",
+    "summary": "A storm of muscle and nerve who charges in first. Vanguards shrug off blows that would fell others and hit back twice as hard.",
+    "hitDie": 12,
+    "primaryAbilities": ["STR"],
+    "savingThrows": ["STR", "CON"],
+    "roles": ["Tank", "Striker"],
+    "armor": ["light", "medium", "shield"],
+    "weapons": { "simple": true, "martial": true },
+    "skillChoices": { "count": 2, "from": ["animal-handling", "athletics", "intimidation", "nature", "perception", "survival"] },
+    "expertiseAt": null,
+    "fightingStyleAt": null,
+    "fightingStyles": [],
+    "spellcasting": null,
+    "features": [
+      { "name": "Fury", "level": 1, "desc": "As a bonus action, enter a fury for 1 minute. While it lasts, you add +2 to damage with Strength attacks and have resistance to bludgeoning, piercing and slashing damage. You can do this twice per long rest." },
+      { "name": "Thick Skin", "level": 1, "desc": "While you wear no armor, your AC equals 10 + your Dexterity modifier + your Constitution modifier. A shield still adds its bonus." },
+      { "name": "Reckless Swing", "level": 2, "desc": "When you make your first attack on your turn, you can attack recklessly: you have advantage on Strength attacks this turn, but attacks against you have advantage until your next turn." },
+      { "name": "Danger Sense", "level": 2, "desc": "You have advantage on Dexterity saving throws against effects you can see." },
+      { "name": "Battle Cry", "level": 3, "desc": "When you enter your fury, each creature of your choice within 30 feet that can hear you must make a Wisdom save or be Frightened of you until the end of your next turn." },
+      { "name": "Ability Improvement", "level": 4, "desc": "Increase one ability by 2 or two abilities by 1, to a maximum of 20, or take a general feat." },
+      { "name": "Extra Attack", "level": 5, "desc": "You can attack twice, instead of once, whenever you take the Attack action on your turn." },
+      { "name": "Fast Movement", "level": 5, "desc": "Your speed increases by 10 feet while you aren’t wearing heavy armor." }
+    ],
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1500, "grants": [{ "itemId": "greataxe" }, { "itemId": "handaxe", "quantity": 4 }, { "itemId": "travelers-pack" }] },
+      { "key": "B", "goldCp": 7500, "grants": [] }
+    ]
+  },
+  {
+    "id": "duelist",
+    "name": "Duelist",
+    "summary": "A quick blade who wins on footwork and timing. Duelists punish every mistake and are gone before the counter lands.",
+    "hitDie": 10,
+    "primaryAbilities": ["DEX"],
+    "savingThrows": ["DEX", "CHA"],
+    "roles": ["Striker", "Skirmisher"],
+    "armor": ["light"],
+    "weapons": { "simple": true, "martial": ["Finesse", "Light"] },
+    "skillChoices": { "count": 3, "from": ["acrobatics", "athletics", "deception", "insight", "intimidation", "perception", "performance", "persuasion", "sleight-of-hand"] },
+    "expertiseAt": null,
+    "fightingStyleAt": 1,
+    "fightingStyles": [
+      { "id": "dueling", "name": "Dueling", "note": "+2 damage with a melee weapon held in one hand when the other hand is empty." },
+      { "id": "two-weapon", "name": "Two-Weapon Fighting", "note": "Add your ability modifier to the damage of your off-hand attack." },
+      { "id": "archery", "name": "Archery", "note": "+2 to attack rolls with ranged weapons." }
+    ],
+    "spellcasting": null,
+    "features": [
+      { "name": "Fighting Style", "level": 1, "desc": "Choose one fighting style from the list for this class." },
+      { "name": "Riposte", "level": 1, "desc": "When a creature misses you with a melee attack, you can use your reaction to make one melee attack against it. You can do this a number of times equal to your proficiency bonus per long rest." },
+      { "name": "Light on Your Feet", "level": 1, "desc": "While you wear light or no armor, your speed increases by 10 feet." },
+      { "name": "Flourish", "level": 2, "desc": "When you hit with a finesse weapon, you can add 1d6 to the damage and move 5 feet without provoking opportunity attacks. You can do this twice per short rest." },
+      { "name": "Read the Opponent", "level": 3, "desc": "As a bonus action, study a creature you can see. Your next attack against it this turn has advantage." },
+      { "name": "Ability Improvement", "level": 4, "desc": "Increase one ability by 2 or two abilities by 1, to a maximum of 20, or take a general feat." },
+      { "name": "Extra Attack", "level": 5, "desc": "You can attack twice, instead of once, whenever you take the Attack action on your turn." }
+    ],
+    "startingEquipment": [
+      { "key": "A", "goldCp": 800, "grants": [{ "itemId": "leather-coat" }, { "itemId": "rapier" }, { "itemId": "dagger", "quantity": 2 }, { "itemId": "travelers-pack" }] },
+      { "key": "B", "goldCp": 500, "grants": [{ "itemId": "studded-coat" }, { "itemId": "scimitar" }, { "itemId": "shortsword" }, { "itemId": "shortbow" }, { "itemId": "arrows" }] },
+      { "key": "C", "goldCp": 10000, "grants": [] }
+    ]
+  },
+  {
+    "id": "scoundrel",
+    "name": "Scoundrel",
+    "summary": "A sharp-eyed opportunist who solves problems with skill, nerve and a well-placed knife. Scoundrels know a little about everything and a lot about a few things.",
+    "hitDie": 8,
+    "primaryAbilities": ["DEX"],
+    "savingThrows": ["DEX", "INT"],
+    "roles": ["Skirmisher", "Scout", "Skill-Focused"],
+    "armor": ["light"],
+    "weapons": { "simple": true, "martial": ["Finesse", "Light"] },
+    "skillChoices": { "count": 4, "from": ["acrobatics", "athletics", "deception", "insight", "intimidation", "investigation", "perception", "performance", "persuasion", "sleight-of-hand", "stealth"] },
+    "expertiseAt": 1,
+    "fightingStyleAt": null,
+    "fightingStyles": [],
+    "spellcasting": null,
+    "features": [
+      { "name": "Expertise", "level": 1, "desc": "Choose two skills you are proficient in. Your proficiency bonus is doubled for checks with them." },
+      { "name": "Opening Strike", "level": 1, "desc": "Once per turn, when you hit with a finesse or ranged weapon and have advantage, or an ally is within 5 feet of the target, deal an extra 1d6 damage. This grows to 2d6 at level 3 and 3d6 at level 5." },
+      { "name": "Hand Signs", "level": 1, "desc": "You know a silent code of gestures and marks that lets you pass short messages to others who know it." },
+      { "name": "Slippery", "level": 2, "desc": "You can take the Dash, Disengage or Hide action as a bonus action." },
+      { "name": "Steady Aim", "level": 3, "desc": "As a bonus action, give yourself advantage on your next attack this turn, as long as you haven’t moved. Your speed is 0 until the end of the turn." },
+      { "name": "Ability Improvement", "level": 4, "desc": "Increase one ability by 2 or two abilities by 1, to a maximum of 20, or take a general feat." },
+      { "name": "Roll With It", "level": 5, "desc": "When an attacker you can see hits you, you can use your reaction to halve the damage." }
+    ],
+    "startingEquipment": [
+      { "key": "A", "goldCp": 800, "grants": [{ "itemId": "leather-coat" }, { "itemId": "shortsword" }, { "itemId": "dagger", "quantity": 2 }, { "itemId": "shortbow" }, { "itemId": "arrows" }, { "itemId": "lockpicks" }, { "itemId": "delvers-pack" }] },
+      { "key": "B", "goldCp": 10000, "grants": [] }
+    ]
+  },
+  {
+    "id": "outrider",
+    "name": "Outrider",
+    "summary": "A wilderness hunter who reads tracks like letters and marks quarry with a whispered spell. Outriders range ahead and strike from where nobody is looking.",
+    "hitDie": 10,
+    "primaryAbilities": ["DEX", "WIS"],
+    "savingThrows": ["STR", "DEX"],
+    "roles": ["Scout", "Striker", "Skirmisher"],
+    "armor": ["light", "medium", "shield"],
+    "weapons": { "simple": true, "martial": true },
+    "skillChoices": { "count": 3, "from": ["animal-handling", "athletics", "insight", "investigation", "nature", "perception", "stealth", "survival"] },
+    "expertiseAt": 2,
+    "fightingStyleAt": 2,
+    "fightingStyles": [
+      { "id": "archery", "name": "Archery", "note": "+2 to attack rolls with ranged weapons." },
+      { "id": "two-weapon", "name": "Two-Weapon Fighting", "note": "Add your ability modifier to the damage of your off-hand attack." },
+      { "id": "bulwark", "name": "Bulwark", "note": "+1 AC while you wear armor." }
+    ],
+    "spellcasting": { "ability": "WIS", "type": "HALF", "cantrips": 0, "prepared": 2, "slots": 2 },
+    "features": [
+      { "name": "Spellcasting", "level": 1, "desc": "You cast spells from the Outrider list using Wisdom. You start with two spells prepared and two level 1 slots, and regain slots on a long rest." },
+      { "name": "Quarry", "level": 1, "desc": "You always have Quarry Mark prepared. You can cast it without a slot a number of times equal to your Wisdom modifier per long rest." },
+      { "name": "Trailcraft", "level": 1, "desc": "Difficult terrain doesn’t slow your group’s travel, and you can’t become lost except by magic." },
+      { "name": "Fighting Style", "level": 2, "desc": "Choose one fighting style from the list for this class." },
+      { "name": "Wild Expertise", "level": 2, "desc": "Choose two skills you are proficient in. Your proficiency bonus is doubled for checks with them." },
+      { "name": "Outrider’s Calling", "level": 3, "desc": "Choose a calling: the Stalker, who strikes from hiding, or the Beastmate, who fights beside an animal companion." },
+      { "name": "Ability Improvement", "level": 4, "desc": "Increase one ability by 2 or two abilities by 1, to a maximum of 20, or take a general feat." },
+      { "name": "Extra Attack", "level": 5, "desc": "You can attack twice, instead of once, whenever you take the Attack action on your turn." }
+    ],
+    "startingEquipment": [
+      { "key": "A", "goldCp": 700, "grants": [{ "itemId": "studded-coat" }, { "itemId": "scimitar" }, { "itemId": "shortsword" }, { "itemId": "longbow" }, { "itemId": "arrows" }, { "itemId": "living-sprig" }, { "itemId": "travelers-pack" }] },
+      { "key": "B", "goldCp": 15000, "grants": [] }
+    ]
+  },
+  {
+    "id": "arcanist",
+    "name": "Arcanist",
+    "summary": "A scholar of spellcraft who treats magic as a discipline. Arcanists know more spells than anyone and always have the right one prepared.",
+    "hitDie": 6,
+    "primaryAbilities": ["INT"],
+    "savingThrows": ["INT", "WIS"],
+    "roles": ["Caster", "Skill-Focused"],
+    "armor": [],
+    "weapons": { "simple": true, "martial": false },
+    "skillChoices": { "count": 2, "from": ["arcana", "history", "insight", "investigation", "medicine", "nature", "religion"] },
+    "expertiseAt": null,
+    "fightingStyleAt": null,
+    "fightingStyles": [],
+    "spellcasting": { "ability": "INT", "type": "FULL", "cantrips": 3, "prepared": 4, "slots": 2 },
+    "features": [
+      { "name": "Spellcasting", "level": 1, "desc": "You cast spells from the Arcanist list using Intelligence. You know three cantrips, prepare four spells and have two level 1 slots, regained on a long rest." },
+      { "name": "Second Reading", "level": 1, "desc": "Once per day, when you finish a short rest, you can regain one spent spell slot." },
+      { "name": "Ritual Adept", "level": 1, "desc": "You can cast any spell with the ritual tag from your spellbook as a ritual, even if you don’t have it prepared." },
+      { "name": "Scholar", "level": 2, "desc": "Choose one of Arcana, History, Investigation, Nature or Religion that you are proficient in. Your proficiency bonus is doubled for it." },
+      { "name": "Arcane Focus", "level": 3, "desc": "Choose a focus for your studies, such as Evocation, Illusion or Divination, and gain its first benefit." },
+      { "name": "Ability Improvement", "level": 4, "desc": "Increase one ability by 2 or two abilities by 1, to a maximum of 20, or take a general feat." },
+      { "name": "Greater Spells", "level": 5, "desc": "You can now prepare and cast level 3 spells." }
+    ],
+    "startingEquipment": [
+      { "key": "A", "goldCp": 500, "grants": [{ "itemId": "quarterstaff" }, { "itemId": "focus-crystal" }, { "itemId": "journal" }, { "itemId": "scholars-satchel" }] },
+      { "key": "B", "goldCp": 5500, "grants": [] }
+    ]
+  },
+  {
+    "id": "votary",
+    "name": "Votary",
+    "summary": "A servant of a faith, cause or old promise who channels that devotion into healing and holy light. Votaries hold a party together.",
+    "hitDie": 8,
+    "primaryAbilities": ["WIS"],
+    "savingThrows": ["WIS", "CHA"],
+    "roles": ["Caster", "Face"],
+    "armor": ["light", "medium", "shield"],
+    "weapons": { "simple": true, "martial": false },
+    "skillChoices": { "count": 2, "from": ["history", "insight", "medicine", "persuasion", "religion"] },
+    "expertiseAt": null,
+    "fightingStyleAt": null,
+    "fightingStyles": [],
+    "spellcasting": { "ability": "WIS", "type": "FULL", "cantrips": 3, "prepared": 4, "slots": 2 },
+    "features": [
+      { "name": "Spellcasting", "level": 1, "desc": "You cast spells from the Votary list using Wisdom. You know three cantrips, prepare four spells and have two level 1 slots, regained on a long rest." },
+      { "name": "Sacred Vow", "level": 1, "desc": "Choose a vow. **Mercy:** your healing spells restore extra hit points equal to your proficiency bonus. **Wrath:** once per turn, your damaging spells deal extra radiant damage equal to your Wisdom modifier." },
+      { "name": "Channel Grace", "level": 2, "desc": "Twice per long rest, channel your devotion to either drive back undead within 30 feet or restore hit points to allies equal to five times your level, divided as you like." },
+      { "name": "Calling", "level": 3, "desc": "Choose a calling that shapes your devotion, such as the Lantern, the Hearth or the Storm." },
+      { "name": "Ability Improvement", "level": 4, "desc": "Increase one ability by 2 or two abilities by 1, to a maximum of 20, or take a general feat." },
+      { "name": "Greater Spells", "level": 5, "desc": "You can now prepare and cast level 3 spells." }
+    ],
+    "startingEquipment": [
+      { "key": "A", "goldCp": 700, "grants": [{ "itemId": "chain-shirt" }, { "itemId": "shield" }, { "itemId": "mace" }, { "itemId": "sacred-token" }, { "itemId": "pilgrims-pack" }] },
+      { "key": "B", "goldCp": 11000, "grants": [] }
+    ]
+  },
+  {
+    "id": "wildcaller",
+    "name": "Wildcaller",
+    "summary": "A keeper of wild places who speaks for beasts, storms and growing things. Wildcallers bend nature to heal, hinder and hunt.",
+    "hitDie": 8,
+    "primaryAbilities": ["WIS"],
+    "savingThrows": ["INT", "WIS"],
+    "roles": ["Caster", "Scout"],
+    "armor": ["light", "shield"],
+    "weapons": { "simple": true, "martial": false },
+    "skillChoices": { "count": 2, "from": ["animal-handling", "arcana", "insight", "medicine", "nature", "perception", "religion", "survival"] },
+    "expertiseAt": null,
+    "fightingStyleAt": null,
+    "fightingStyles": [],
+    "spellcasting": { "ability": "WIS", "type": "FULL", "cantrips": 2, "prepared": 4, "slots": 2 },
+    "features": [
+      { "name": "Spellcasting", "level": 1, "desc": "You cast spells from the Wildcaller list using Wisdom. You know two cantrips, prepare four spells and have two level 1 slots, regained on a long rest." },
+      { "name": "Wild Tongue", "level": 1, "desc": "You can speak simply with beasts, and you always have Beast Speech prepared." },
+      { "name": "Primal Bond", "level": 1, "desc": "Choose a bond. **Keeper:** you gain proficiency with medium armor. **Seer:** you learn one extra Wildcaller cantrip and add your Wisdom modifier to Nature checks." },
+      { "name": "Wild Form", "level": 2, "desc": "Twice per short rest, take the shape of a beast you have seen, of challenge 1/4 or lower, for up to an hour." },
+      { "name": "Circle", "level": 3, "desc": "Join a circle that shapes your magic, such as the Thorn, the Tide or the Moon." },
+      { "name": "Ability Improvement", "level": 4, "desc": "Increase one ability by 2 or two abilities by 1, to a maximum of 20, or take a general feat." },
+      { "name": "Greater Spells", "level": 5, "desc": "You can now prepare and cast level 3 spells." }
+    ],
+    "startingEquipment": [
+      { "key": "A", "goldCp": 900, "grants": [{ "itemId": "leather-coat" }, { "itemId": "shield" }, { "itemId": "sickle" }, { "itemId": "living-sprig" }, { "itemId": "herbal-kit" }, { "itemId": "travelers-pack" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "minstrel",
+    "name": "Minstrel",
+    "summary": "A performer whose songs carry real magic. Minstrels inspire allies, unsettle enemies and can talk or sing their way into anywhere.",
+    "hitDie": 8,
+    "primaryAbilities": ["CHA"],
+    "savingThrows": ["DEX", "CHA"],
+    "roles": ["Caster", "Face", "Skill-Focused"],
+    "armor": ["light"],
+    "weapons": { "simple": true, "martial": false },
+    "skillChoices": { "count": 3, "from": "any" },
+    "expertiseAt": 2,
+    "fightingStyleAt": null,
+    "fightingStyles": [],
+    "spellcasting": { "ability": "CHA", "type": "FULL", "cantrips": 2, "prepared": 4, "slots": 2 },
+    "features": [
+      { "name": "Spellcasting", "level": 1, "desc": "You cast spells from the Minstrel list using Charisma. You know two cantrips, prepare four spells and have two level 1 slots, regained on a long rest." },
+      { "name": "Encore", "level": 1, "desc": "As a bonus action, give an ally within 60 feet an Encore die, a d6. Within the next hour, they can add it to one d20 roll. You can do this a number of times equal to your Charisma modifier per long rest. The die becomes a d8 at level 5." },
+      { "name": "Expertise", "level": 2, "desc": "Choose two skills you are proficient in. Your proficiency bonus is doubled for checks with them." },
+      { "name": "Dabbler", "level": 2, "desc": "Add half your proficiency bonus, rounded down, to any ability check that doesn’t already use it." },
+      { "name": "Troupe", "level": 3, "desc": "Join a troupe that shapes your art, such as the Satirists, the Battle Choir or the Storytellers." },
+      { "name": "Ability Improvement", "level": 4, "desc": "Increase one ability by 2 or two abilities by 1, to a maximum of 20, or take a general feat." },
+      { "name": "Greater Spells", "level": 5, "desc": "You can now prepare and cast level 3 spells." }
+    ],
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1900, "grants": [{ "itemId": "leather-coat" }, { "itemId": "dagger", "quantity": 2 }, { "itemId": "lute" }, { "itemId": "performers-pack" }] },
+      { "key": "B", "goldCp": 9000, "grants": [] }
+    ]
+  },
+  {
+    "id": "occultist",
+    "name": "Occultist",
+    "summary": "A seeker who struck a bargain with something old and strange. Occultists cast few spells, but recover them fast and bend the rules with whispered secrets.",
+    "hitDie": 8,
+    "primaryAbilities": ["CHA"],
+    "savingThrows": ["WIS", "CHA"],
+    "roles": ["Caster", "Face"],
+    "armor": ["light"],
+    "weapons": { "simple": true, "martial": false },
+    "skillChoices": { "count": 2, "from": ["arcana", "deception", "history", "intimidation", "investigation", "nature", "religion"] },
+    "expertiseAt": null,
+    "fightingStyleAt": null,
+    "fightingStyles": [],
+    "spellcasting": { "ability": "CHA", "type": "PACT", "cantrips": 2, "prepared": 2, "slots": 1 },
+    "features": [
+      { "name": "Pact Magic", "level": 1, "desc": "You cast spells from the Occultist list using Charisma. You know two cantrips, prepare two spells and have one spell slot, which you regain on a short or long rest." },
+      { "name": "Whispered Secret", "level": 1, "desc": "Learn one secret. **Shadow Sight:** you can see in darkness out to 60 feet. **Void Lance:** add your Charisma modifier to Void Bolt damage. **Woven Shroud:** cast Woven Armor on yourself at will, without a slot." },
+      { "name": "Patron’s Favor", "level": 2, "desc": "Learn two more secrets. You can swap one for another whenever you gain a level." },
+      { "name": "Pact Gift", "level": 3, "desc": "Your patron grants a gift: a bound weapon, a familiar spirit or a book of extra cantrips." },
+      { "name": "Ability Improvement", "level": 4, "desc": "Increase one ability by 2 or two abilities by 1, to a maximum of 20, or take a general feat." },
+      { "name": "Greater Spells", "level": 5, "desc": "Your pact slots become level 3, and you can prepare level 3 spells." }
+    ],
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1500, "grants": [{ "itemId": "leather-coat" }, { "itemId": "sickle" }, { "itemId": "dagger", "quantity": 2 }, { "itemId": "component-pouch" }, { "itemId": "journal" }] },
+      { "key": "B", "goldCp": 10000, "grants": [] }
+    ]
+  },
+  {
+    "id": "templar",
+    "name": "Templar",
+    "summary": "A sworn knight whose oath burns bright enough to heal wounds and scorch foes. Templars stand in front, speak for the party and hit with holy fire.",
+    "hitDie": 10,
+    "primaryAbilities": ["STR", "CHA"],
+    "savingThrows": ["WIS", "CHA"],
+    "roles": ["Tank", "Striker", "Face"],
+    "armor": ["light", "medium", "heavy", "shield"],
+    "weapons": { "simple": true, "martial": true },
+    "skillChoices": { "count": 2, "from": ["athletics", "insight", "intimidation", "medicine", "persuasion", "religion"] },
+    "expertiseAt": null,
+    "fightingStyleAt": 2,
+    "fightingStyles": [
+      { "id": "bulwark", "name": "Bulwark", "note": "+1 AC while you wear armor." },
+      { "id": "great-weapon", "name": "Great Weapon", "note": "Reroll 1s and 2s on damage dice for two-handed melee weapons." },
+      { "id": "warder", "name": "Warder", "note": "Use your reaction and a shield to impose disadvantage on an attack against an adjacent ally." }
+    ],
+    "spellcasting": { "ability": "CHA", "type": "HALF", "cantrips": 0, "prepared": 2, "slots": 2 },
+    "features": [
+      { "name": "Spellcasting", "level": 1, "desc": "You cast spells from the Templar list using Charisma. You start with two spells prepared and two level 1 slots, regained on a long rest." },
+      { "name": "Healing Hands", "level": 1, "desc": "You have a pool of healing equal to five times your Templar level, refilled on a long rest. As a bonus action, touch a creature to restore any number of hit points from the pool." },
+      { "name": "Fighting Style", "level": 2, "desc": "Choose one fighting style from the list for this class." },
+      { "name": "Oath Strike", "level": 2, "desc": "You always have Blazing Strike prepared, and you can cast it once per long rest without a slot." },
+      { "name": "Sacred Oath", "level": 3, "desc": "Swear an oath, such as Devotion, Vengeance or the Old Ways, and gain its first benefits." },
+      { "name": "Ability Improvement", "level": 4, "desc": "Increase one ability by 2 or two abilities by 1, to a maximum of 20, or take a general feat." },
+      { "name": "Extra Attack", "level": 5, "desc": "You can attack twice, instead of once, whenever you take the Attack action on your turn." }
+    ],
+    "startingEquipment": [
+      { "key": "A", "goldCp": 900, "grants": [{ "itemId": "chain-mail" }, { "itemId": "shield" }, { "itemId": "longsword" }, { "itemId": "javelin", "quantity": 5 }, { "itemId": "sacred-token" }, { "itemId": "pilgrims-pack" }] },
+      { "key": "B", "goldCp": 15000, "grants": [] }
+    ]
+  },
+  {
+    "id": "adept",
+    "name": "Adept",
+    "summary": "A martial artist who trained body and breath until they became weapons. Adepts fight unarmored, move like water and hit faster than the eye can follow.",
+    "hitDie": 8,
+    "primaryAbilities": ["DEX", "WIS"],
+    "savingThrows": ["STR", "DEX"],
+    "roles": ["Skirmisher", "Striker"],
+    "armor": [],
+    "weapons": { "simple": true, "martial": ["Light"] },
+    "skillChoices": { "count": 2, "from": ["acrobatics", "athletics", "history", "insight", "religion", "stealth"] },
+    "expertiseAt": null,
+    "fightingStyleAt": null,
+    "fightingStyles": [],
+    "spellcasting": null,
+    "features": [
+      { "name": "Open Hand", "level": 1, "desc": "Your unarmed strikes deal 1d6 damage and can use Dexterity. When you take the Attack action, you can make one unarmed strike as a bonus action." },
+      { "name": "Inner Ward", "level": 1, "desc": "While you wear no armor and carry no shield, your AC equals 10 + your Dexterity modifier + your Wisdom modifier." },
+      { "name": "Focus", "level": 2, "desc": "You have focus points equal to your Adept level, regained on a short rest. Spend one to make two unarmed strikes as a bonus action, to Dodge as a bonus action, or to Dash and double your jump distance." },
+      { "name": "Swift Stride", "level": 2, "desc": "Your speed increases by 10 feet while you wear no armor." },
+      { "name": "Deflect Strike", "level": 3, "desc": "When a weapon attack hits you, use your reaction to reduce the damage by 1d10 + your Dexterity modifier + your Adept level." },
+      { "name": "Ability Improvement", "level": 4, "desc": "Increase one ability by 2 or two abilities by 1, to a maximum of 20, or take a general feat." },
+      { "name": "Slow Fall", "level": 4, "desc": "When you fall, use your reaction to reduce the falling damage by five times your Adept level." },
+      { "name": "Extra Attack", "level": 5, "desc": "You can attack twice, instead of once, whenever you take the Attack action on your turn." },
+      { "name": "Stunning Touch", "level": 5, "desc": "Once per turn, when you hit with an unarmed strike, spend a focus point to force a Constitution save. On a failure, the target is Stunned until the start of your next turn." }
+    ],
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1100, "grants": [{ "itemId": "spear" }, { "itemId": "dagger", "quantity": 5 }, { "itemId": "travelers-pack" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  }
+]

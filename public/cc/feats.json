@@ -1,0 +1,146 @@
+[
+  {
+    "id": "initiate-arcanist",
+    "name": "Initiate (Arcanist)",
+    "category": "origin",
+    "prerequisite": null,
+    "spellList": "arcanist",
+    "desc": "You learned a little of the Arcanist’s craft.\n\n- **Two cantrips.** Learn two cantrips from the Arcanist spell list.\n- **One spell.** Choose a level 1 spell from the Arcanist list. You always have it prepared and can cast it once per long rest without a spell slot.\n- **Spellcasting ability.** Intelligence."
+  },
+  {
+    "id": "initiate-votary",
+    "name": "Initiate (Votary)",
+    "category": "origin",
+    "prerequisite": null,
+    "spellList": "votary",
+    "desc": "You took vows, even if you never finished your training.\n\n- **Two cantrips.** Learn two cantrips from the Votary spell list.\n- **One spell.** Choose a level 1 spell from the Votary list. You always have it prepared and can cast it once per long rest without a spell slot.\n- **Spellcasting ability.** Wisdom."
+  },
+  {
+    "id": "initiate-wildcaller",
+    "name": "Initiate (Wildcaller)",
+    "category": "origin",
+    "prerequisite": null,
+    "spellList": "wildcaller",
+    "desc": "The wild spoke to you once, and you listened.\n\n- **Two cantrips.** Learn two cantrips from the Wildcaller spell list.\n- **One spell.** Choose a level 1 spell from the Wildcaller list. You always have it prepared and can cast it once per long rest without a spell slot.\n- **Spellcasting ability.** Wisdom."
+  },
+  {
+    "id": "quick-reflexes",
+    "name": "Quick Reflexes",
+    "category": "origin",
+    "prerequisite": null,
+    "spellList": null,
+    "desc": "You react before others have finished noticing.\n\n- Add your proficiency bonus to initiative rolls.\n- After you roll initiative, you can swap your result with that of a willing ally."
+  },
+  {
+    "id": "hardy",
+    "name": "Hardy",
+    "category": "origin",
+    "prerequisite": null,
+    "spellList": null,
+    "desc": "You can take a beating.\n\n- Your hit point maximum increases by twice your level when you gain this feat, and by 2 more each time you gain a level."
+  },
+  {
+    "id": "field-medic",
+    "name": "Field Medic",
+    "category": "origin",
+    "prerequisite": null,
+    "spellList": null,
+    "desc": "You know how to patch someone up under pressure.\n\n- As an action, you can use a Healer’s Kit to restore 1d6 + 4 hit points to a creature, plus extra hit points equal to its number of hit dice.\n- A creature can benefit from this only once per short rest."
+  },
+  {
+    "id": "lucky-break",
+    "name": "Lucky Break",
+    "category": "origin",
+    "prerequisite": null,
+    "spellList": null,
+    "desc": "Things tend to work out for you, somehow.\n\n- You have a number of luck points equal to your proficiency bonus, which return after a long rest.\n- Spend one to give yourself advantage on a d20 roll, or to give a creature attacking you disadvantage."
+  },
+  {
+    "id": "brawler",
+    "name": "Brawler",
+    "category": "origin",
+    "prerequisite": null,
+    "spellList": null,
+    "desc": "Taverns taught you to fight with whatever is at hand.\n\n- Your unarmed strikes deal 1d4 + your Strength modifier.\n- You are proficient with improvised weapons.\n- Once per turn, when you hit with an unarmed strike, you can push the target 5 feet away."
+  },
+  {
+    "id": "tinkerer",
+    "name": "Tinkerer",
+    "category": "origin",
+    "prerequisite": null,
+    "spellList": null,
+    "desc": "You fix things, build things and know what they should cost.\n\n- You gain proficiency with one set of artisan’s tools.\n- Nonmagical gear costs you 20 percent less.\n- During a long rest, you can make one simple item, such as a ladder, a torch or a length of rope."
+  },
+  {
+    "id": "versatile-training",
+    "name": "Versatile Training",
+    "category": "origin",
+    "prerequisite": null,
+    "spellList": null,
+    "desc": "You have dabbled in a bit of everything.\n\n- You gain proficiency in any combination of three skills or tools."
+  },
+  {
+    "id": "rousing-tune",
+    "name": "Rousing Tune",
+    "category": "origin",
+    "prerequisite": null,
+    "spellList": null,
+    "desc": "Your music lifts people.\n\n- You gain proficiency with three musical instruments.\n- At the end of a short or long rest, you can play a song that gives a number of allies equal to your proficiency bonus advantage on their next d20 roll."
+  },
+  {
+    "id": "heavy-hitter",
+    "name": "Heavy Hitter",
+    "category": "origin",
+    "prerequisite": null,
+    "spellList": null,
+    "desc": "When you connect, it counts.\n\n- Once per turn, when you hit with a weapon, you can roll its damage dice twice and use either total."
+  },
+  {
+    "id": "deadeye",
+    "name": "Deadeye",
+    "category": "general",
+    "prerequisite": "Level 4+, Dexterity 13+",
+    "spellList": null,
+    "desc": "You land shots others would not try.\n\n- Increase your Dexterity by 1, to a maximum of 20.\n- Your ranged weapon attacks ignore half and three-quarters cover.\n- Attacking at long range doesn’t impose disadvantage on your ranged weapon attacks."
+  },
+  {
+    "id": "crushing-blows",
+    "name": "Crushing Blows",
+    "category": "general",
+    "prerequisite": "Level 4+, Strength 13+",
+    "spellList": null,
+    "desc": "Your heavy swings carry through.\n\n- Increase your Strength by 1, to a maximum of 20.\n- When you hit with a Heavy weapon, you deal extra damage equal to your proficiency bonus.\n- When you score a critical hit or drop a creature to 0 hit points with a melee weapon, you can make one more attack as a bonus action."
+  },
+  {
+    "id": "battle-caster",
+    "name": "Battle Caster",
+    "category": "general",
+    "prerequisite": "Level 4+, Spellcasting",
+    "spellList": null,
+    "desc": "You keep casting through the chaos.\n\n- Increase your Intelligence, Wisdom or Charisma by 1, to a maximum of 20.\n- You have advantage on Constitution saves to keep concentration.\n- You can perform somatic components with weapons or a shield in your hands."
+  },
+  {
+    "id": "fleet-footed",
+    "name": "Fleet-Footed",
+    "category": "general",
+    "prerequisite": "Level 4+, Dexterity 13+",
+    "spellList": null,
+    "desc": "You are hard to catch and harder to pin down.\n\n- Increase your Dexterity or Constitution by 1, to a maximum of 20.\n- Your speed increases by 10 feet.\n- When you make a melee attack against a creature, it can’t make opportunity attacks against you for the rest of your turn."
+  },
+  {
+    "id": "watchful-guard",
+    "name": "Watchful Guard",
+    "category": "general",
+    "prerequisite": "Level 4+, Strength or Dexterity 13+",
+    "spellList": null,
+    "desc": "Nothing gets past you.\n\n- Increase your Strength or Dexterity by 1, to a maximum of 20.\n- When you hit a creature with an opportunity attack, its speed becomes 0 for the rest of the turn.\n- When a creature within 5 feet of you attacks someone other than you, you can use your reaction to make a melee attack against it."
+  },
+  {
+    "id": "steeled",
+    "name": "Steeled",
+    "category": "general",
+    "prerequisite": "Level 4+",
+    "spellList": null,
+    "desc": "Training has shored up a weakness.\n\n- Choose one ability. Increase it by 1, to a maximum of 20.\n- You gain proficiency in saving throws using that ability."
+  }
+]

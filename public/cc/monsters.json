@@ -1,0 +1,381 @@
+[
+  {
+    "id": "cave-bat", "name": "Cave Bat", "summary": "A leathery bat that hunts by sound in the dark.", "size": "Tiny", "kind": "Beast", "challenge": "0",
+    "ac": 12, "acNote": null, "hp": 1, "hitDice": "1d4-1", "speed": "5 ft., fly 30 ft.",
+    "abilities": { "STR": 2, "DEX": 15, "CON": 8, "INT": 2, "WIS": 12, "CHA": 4 },
+    "skills": null, "senses": "Blindsight 60 ft., Passive Perception 11", "languages": "None",
+    "traits": [{ "name": "Echolocation", "desc": "The bat can’t use its blindsight while Deafened." }],
+    "actions": [{ "name": "Bite", "desc": "*Melee Attack:* +4 to hit, reach 5 ft. *Hit:* 1 piercing damage." }]
+  },
+  {
+    "id": "giant-rat", "name": "Giant Rat", "summary": "A dog-sized rat that runs in packs through sewers and cellars.", "size": "Small", "kind": "Beast", "challenge": "1/8",
+    "ac": 12, "acNote": null, "hp": 7, "hitDice": "2d6", "speed": "30 ft.",
+    "abilities": { "STR": 7, "DEX": 15, "CON": 11, "INT": 2, "WIS": 10, "CHA": 4 },
+    "skills": null, "senses": "Darkvision 60 ft., Passive Perception 10", "languages": "None",
+    "traits": [{ "name": "Pack Tactics", "desc": "The rat has advantage on attacks against a creature if one of its allies is within 5 feet of that creature and isn’t Incapacitated." }],
+    "actions": [{ "name": "Bite", "desc": "*Melee Attack:* +4 to hit, reach 5 ft. *Hit:* 4 (1d4 + 2) piercing damage." }]
+  },
+  {
+    "id": "bandit", "name": "Bandit", "summary": "A roadside thief who robs travelers and runs when the odds turn.", "size": "Medium", "kind": "Humanoid", "challenge": "1/8",
+    "ac": 12, "acNote": "leather coat", "hp": 11, "hitDice": "2d8+2", "speed": "30 ft.",
+    "abilities": { "STR": 11, "DEX": 12, "CON": 12, "INT": 10, "WIS": 10, "CHA": 10 },
+    "skills": null, "senses": "Passive Perception 10", "languages": "Common",
+    "traits": [],
+    "actions": [
+      { "name": "Scimitar", "desc": "*Melee Attack:* +3 to hit, reach 5 ft. *Hit:* 4 (1d6 + 1) slashing damage." },
+      { "name": "Light Crossbow", "desc": "*Ranged Attack:* +3 to hit, range 80/320 ft. *Hit:* 5 (1d8 + 1) piercing damage." }
+    ]
+  },
+  {
+    "id": "town-watch", "name": "Town Watch", "summary": "A spear-carrying guard who keeps the peace, mostly by being seen.", "size": "Medium", "kind": "Humanoid", "challenge": "1/8",
+    "ac": 16, "acNote": "chain shirt, shield", "hp": 11, "hitDice": "2d8+2", "speed": "30 ft.",
+    "abilities": { "STR": 13, "DEX": 12, "CON": 12, "INT": 10, "WIS": 11, "CHA": 10 },
+    "skills": "Perception +2", "senses": "Passive Perception 12", "languages": "Common",
+    "traits": [],
+    "actions": [{ "name": "Spear", "desc": "*Melee or Ranged Attack:* +3 to hit, reach 5 ft. or range 20/60 ft. *Hit:* 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) if used with two hands in melee." }]
+  },
+  {
+    "id": "wolf", "name": "Wolf", "summary": "A lean gray hunter that wears prey down as a pack.", "size": "Medium", "kind": "Beast", "challenge": "1/4",
+    "ac": 13, "acNote": "natural armor", "hp": 11, "hitDice": "2d8+2", "speed": "40 ft.",
+    "abilities": { "STR": 12, "DEX": 15, "CON": 12, "INT": 3, "WIS": 12, "CHA": 6 },
+    "skills": "Perception +3, Stealth +4", "senses": "Passive Perception 13", "languages": "None",
+    "traits": [
+      { "name": "Keen Hearing and Smell", "desc": "The wolf has advantage on Perception checks that rely on hearing or smell." },
+      { "name": "Pack Tactics", "desc": "The wolf has advantage on attacks against a creature if one of its allies is within 5 feet of that creature and isn’t Incapacitated." }
+    ],
+    "actions": [{ "name": "Bite", "desc": "*Melee Attack:* +4 to hit, reach 5 ft. *Hit:* 7 (2d4 + 2) piercing damage. If the target is a creature, it must succeed on a DC 11 Strength save or be knocked Prone." }]
+  },
+  {
+    "id": "wild-boar", "name": "Wild Boar", "summary": "A bristling, bad-tempered boar that charges anything that startles it.", "size": "Medium", "kind": "Beast", "challenge": "1/4",
+    "ac": 11, "acNote": "natural armor", "hp": 11, "hitDice": "2d8+2", "speed": "40 ft.",
+    "abilities": { "STR": 13, "DEX": 11, "CON": 12, "INT": 2, "WIS": 9, "CHA": 5 },
+    "skills": null, "senses": "Passive Perception 9", "languages": "None",
+    "traits": [
+      { "name": "Charge", "desc": "If the boar moves at least 20 feet straight toward a target and then hits it with a tusk on the same turn, the target takes an extra 3 (1d6) slashing damage and must succeed on a DC 11 Strength save or be knocked Prone." },
+      { "name": "Relentless", "desc": "Once per short or long rest, when the boar takes 7 damage or less that would drop it to 0 hit points, it drops to 1 hit point instead." }
+    ],
+    "actions": [{ "name": "Tusk", "desc": "*Melee Attack:* +3 to hit, reach 5 ft. *Hit:* 4 (1d6 + 1) slashing damage." }]
+  },
+  {
+    "id": "skeleton", "name": "Skeleton", "summary": "Old bones held together by a spell, still following orders long after the caster is gone.", "size": "Medium", "kind": "Undead", "challenge": "1/4",
+    "ac": 13, "acNote": "armor scraps", "hp": 13, "hitDice": "2d8+4", "speed": "30 ft.",
+    "abilities": { "STR": 10, "DEX": 16, "CON": 15, "INT": 6, "WIS": 8, "CHA": 5 },
+    "skills": null, "senses": "Darkvision 60 ft., Passive Perception 9", "languages": "Understands the languages it knew in life but can’t speak",
+    "traits": [{ "name": "Brittle", "desc": "The skeleton is vulnerable to bludgeoning damage and immune to poison damage and the Poisoned and Exhaustion conditions." }],
+    "actions": [
+      { "name": "Shortsword", "desc": "*Melee Attack:* +5 to hit, reach 5 ft. *Hit:* 6 (1d6 + 3) piercing damage." },
+      { "name": "Shortbow", "desc": "*Ranged Attack:* +5 to hit, range 80/320 ft. *Hit:* 6 (1d6 + 3) piercing damage." }
+    ]
+  },
+  {
+    "id": "risen-corpse", "name": "Risen Corpse", "summary": "A dead body dragged back to its feet, slow and very hard to put down.", "size": "Medium", "kind": "Undead", "challenge": "1/4",
+    "ac": 8, "acNote": null, "hp": 22, "hitDice": "3d8+9", "speed": "20 ft.",
+    "abilities": { "STR": 13, "DEX": 6, "CON": 16, "INT": 3, "WIS": 6, "CHA": 5 },
+    "skills": null, "senses": "Darkvision 60 ft., Passive Perception 8", "languages": "Understands the languages it knew in life but can’t speak",
+    "traits": [{ "name": "Won’t Stay Down", "desc": "If damage drops the corpse to 0 hit points, it makes a Constitution save with a DC of 5 + the damage taken, unless the damage was radiant or from a critical hit. On a success, it drops to 1 hit point instead." }],
+    "actions": [{ "name": "Slam", "desc": "*Melee Attack:* +3 to hit, reach 5 ft. *Hit:* 5 (1d8 + 1) bludgeoning damage." }]
+  },
+  {
+    "id": "goblin-raider", "name": "Goblin Raider", "summary": "A quick, mean raider who strikes from ambush and vanishes before the counterattack.", "size": "Small", "kind": "Humanoid", "challenge": "1/4",
+    "ac": 15, "acNote": "leather coat, shield", "hp": 7, "hitDice": "2d6", "speed": "30 ft.",
+    "abilities": { "STR": 8, "DEX": 14, "CON": 10, "INT": 10, "WIS": 8, "CHA": 8 },
+    "skills": "Stealth +6", "senses": "Darkvision 60 ft., Passive Perception 9", "languages": "Common, Goblin",
+    "traits": [{ "name": "Nimble Escape", "desc": "The raider can take the Disengage or Hide action as a bonus action on each of its turns." }],
+    "actions": [
+      { "name": "Scimitar", "desc": "*Melee Attack:* +4 to hit, reach 5 ft. *Hit:* 5 (1d6 + 2) slashing damage." },
+      { "name": "Shortbow", "desc": "*Ranged Attack:* +4 to hit, range 80/320 ft. *Hit:* 5 (1d6 + 2) piercing damage." }
+    ]
+  },
+  {
+    "id": "gloom-moth", "name": "Gloom Moth", "summary": "A moth the size of a cat, drawn to lantern light and covered in choking dust.", "size": "Small", "kind": "Beast", "challenge": "1/4",
+    "ac": 12, "acNote": null, "hp": 10, "hitDice": "3d6", "speed": "10 ft., fly 40 ft.",
+    "abilities": { "STR": 4, "DEX": 15, "CON": 10, "INT": 2, "WIS": 12, "CHA": 6 },
+    "skills": null, "senses": "Darkvision 60 ft., Passive Perception 11", "languages": "None",
+    "traits": [
+      { "name": "Drawn to Light", "desc": "The moth has disadvantage on saves against effects from a creature carrying a light source, and always moves toward the brightest light it can see." },
+      { "name": "Wing Dust", "desc": "A creature that starts its turn within 5 feet of the moth must succeed on a DC 10 Constitution save or be Poisoned until the start of its next turn." }
+    ],
+    "actions": [{ "name": "Proboscis", "desc": "*Melee Attack:* +4 to hit, reach 5 ft. *Hit:* 4 (1d4 + 2) piercing damage." }]
+  },
+  {
+    "id": "bramble-hound", "name": "Bramble Hound", "summary": "A dog-shaped tangle of thorns and roots that guards old groves.", "size": "Medium", "kind": "Plant", "challenge": "1/2",
+    "ac": 13, "acNote": "natural armor", "hp": 22, "hitDice": "4d8+4", "speed": "40 ft.",
+    "abilities": { "STR": 13, "DEX": 14, "CON": 13, "INT": 3, "WIS": 12, "CHA": 5 },
+    "skills": "Perception +3", "senses": "Passive Perception 13", "languages": "None",
+    "traits": [
+      { "name": "Thorny Hide", "desc": "A creature that grapples the hound or hits it with an unarmed strike takes 2 (1d4) piercing damage." },
+      { "name": "Dry Wood", "desc": "The hound is vulnerable to fire damage." }
+    ],
+    "actions": [
+      { "name": "Bite", "desc": "*Melee Attack:* +4 to hit, reach 5 ft. *Hit:* 6 (1d8 + 2) piercing damage." },
+      { "name": "Thorn Spray (Recharge 5–6)", "desc": "The hound shakes out a 15-foot cone of thorns. Each creature in it must make a DC 11 Dexterity save, taking 7 (2d6) piercing damage on a failure or half as much on a success." }
+    ]
+  },
+  {
+    "id": "reefclaw-crab", "name": "Reefclaw Crab", "summary": "A crab as big as a cart wheel that lurks in tide pools and shallow wrecks.", "size": "Medium", "kind": "Beast", "challenge": "1/2",
+    "ac": 15, "acNote": "natural armor", "hp": 26, "hitDice": "4d8+8", "speed": "30 ft., swim 30 ft.",
+    "abilities": { "STR": 15, "DEX": 11, "CON": 14, "INT": 1, "WIS": 9, "CHA": 3 },
+    "skills": "Stealth +2", "senses": "Blindsight 30 ft., Passive Perception 9", "languages": "None",
+    "traits": [{ "name": "Amphibious", "desc": "The crab can breathe air and water." }],
+    "actions": [{ "name": "Claw", "desc": "*Melee Attack:* +4 to hit, reach 5 ft. *Hit:* 6 (1d8 + 2) bludgeoning damage, and the target is Grappled (escape DC 12). The crab has two claws, each of which can grapple one target." }]
+  },
+  {
+    "id": "brown-bear", "name": "Brown Bear", "summary": "A huge, shaggy bear that is usually more interested in fish than in you.", "size": "Large", "kind": "Beast", "challenge": "1",
+    "ac": 11, "acNote": "natural armor", "hp": 30, "hitDice": "4d10+8", "speed": "40 ft., climb 30 ft.",
+    "abilities": { "STR": 19, "DEX": 10, "CON": 14, "INT": 2, "WIS": 13, "CHA": 7 },
+    "skills": "Perception +3", "senses": "Passive Perception 13", "languages": "None",
+    "traits": [{ "name": "Keen Smell", "desc": "The bear has advantage on Perception checks that rely on smell." }],
+    "actions": [
+      { "name": "Multiattack", "desc": "The bear makes one Bite attack and one Claw attack." },
+      { "name": "Bite", "desc": "*Melee Attack:* +6 to hit, reach 5 ft. *Hit:* 8 (1d8 + 4) piercing damage." },
+      { "name": "Claw", "desc": "*Melee Attack:* +6 to hit, reach 5 ft. *Hit:* 11 (2d6 + 4) slashing damage." }
+    ]
+  },
+  {
+    "id": "giant-spider", "name": "Giant Spider", "summary": "A spider the size of a horse that waits in its web for anything foolish enough to touch it.", "size": "Large", "kind": "Beast", "challenge": "1",
+    "ac": 14, "acNote": "natural armor", "hp": 26, "hitDice": "4d10+4", "speed": "30 ft., climb 30 ft.",
+    "abilities": { "STR": 14, "DEX": 16, "CON": 12, "INT": 2, "WIS": 11, "CHA": 4 },
+    "skills": "Stealth +7", "senses": "Blindsight 10 ft., Darkvision 60 ft., Passive Perception 10", "languages": "None",
+    "traits": [
+      { "name": "Spider Climb", "desc": "The spider can climb difficult surfaces, including ceilings, without a check." },
+      { "name": "Web Walker", "desc": "The spider ignores movement restrictions caused by webs and knows the location of any creature touching its web." }
+    ],
+    "actions": [
+      { "name": "Bite", "desc": "*Melee Attack:* +5 to hit, reach 5 ft. *Hit:* 7 (1d8 + 3) piercing damage, and the target must make a DC 11 Constitution save, taking 9 (2d8) poison damage on a failure or half as much on a success." },
+      { "name": "Web (Recharge 5–6)", "desc": "*Ranged Attack:* +5 to hit, range 30/60 ft. *Hit:* The target is Restrained by webbing. It can escape with a DC 12 Strength check, or the web can be destroyed (AC 10, 5 hit points)." }
+    ]
+  },
+  {
+    "id": "harpy", "name": "Harpy", "summary": "A winged predator with a haunting song that lures travelers off cliffs.", "size": "Medium", "kind": "Monstrosity", "challenge": "1",
+    "ac": 11, "acNote": null, "hp": 31, "hitDice": "7d8", "speed": "20 ft., fly 40 ft.",
+    "abilities": { "STR": 12, "DEX": 13, "CON": 10, "INT": 7, "WIS": 10, "CHA": 13 },
+    "skills": null, "senses": "Passive Perception 10", "languages": "Common",
+    "traits": [],
+    "actions": [
+      { "name": "Claws", "desc": "*Melee Attack:* +3 to hit, reach 5 ft. *Hit:* 6 (2d4 + 1) slashing damage." },
+      { "name": "Luring Song", "desc": "The harpy sings. Each creature within 300 feet that can hear it must succeed on a DC 11 Wisdom save or be Charmed until the song ends. A charmed creature must move toward the harpy by the safest route and can repeat the save at the end of each of its turns, or whenever it takes damage. The song lasts while the harpy keeps singing, as a bonus action each turn." }
+    ]
+  },
+  {
+    "id": "cinder-imp", "name": "Cinder Imp", "summary": "A small, smirking fiend made of smoke and spite, often bound as a servant.", "size": "Tiny", "kind": "Fiend", "challenge": "1",
+    "ac": 13, "acNote": null, "hp": 10, "hitDice": "3d4+3", "speed": "20 ft., fly 40 ft.",
+    "abilities": { "STR": 6, "DEX": 17, "CON": 13, "INT": 11, "WIS": 12, "CHA": 14 },
+    "skills": "Deception +4, Stealth +5", "senses": "Darkvision 120 ft., Passive Perception 11", "languages": "Common, Fiendish",
+    "traits": [{ "name": "Fireborn", "desc": "The imp is immune to fire and poison damage and resists cold damage." }],
+    "actions": [
+      { "name": "Searing Claw", "desc": "*Melee Attack:* +5 to hit, reach 5 ft. *Hit:* 5 (1d4 + 3) slashing damage plus 3 (1d6) fire damage." },
+      { "name": "Fade", "desc": "The imp turns Invisible until it attacks or until its concentration ends, as if concentrating on a spell." }
+    ]
+  },
+  {
+    "id": "brigand-leader", "name": "Brigand Leader", "summary": "A cunning outlaw who keeps a gang in line with a quick blade and quicker words.", "size": "Medium", "kind": "Humanoid", "challenge": "2",
+    "ac": 15, "acNote": "studded coat", "hp": 65, "hitDice": "10d8+20", "speed": "30 ft.",
+    "abilities": { "STR": 15, "DEX": 16, "CON": 14, "INT": 14, "WIS": 11, "CHA": 14 },
+    "skills": "Athletics +4, Deception +4", "senses": "Passive Perception 10", "languages": "Common, Hand Signs",
+    "traits": [{ "name": "Parry", "desc": "As a reaction when a melee attack would hit it, the leader adds 2 to its AC against that attack, if it is holding a melee weapon." }],
+    "actions": [
+      { "name": "Multiattack", "desc": "The leader makes three attacks: two with its scimitar and one with its dagger." },
+      { "name": "Scimitar", "desc": "*Melee Attack:* +5 to hit, reach 5 ft. *Hit:* 6 (1d6 + 3) slashing damage." },
+      { "name": "Dagger", "desc": "*Melee or Ranged Attack:* +5 to hit, reach 5 ft. or range 20/60 ft. *Hit:* 5 (1d4 + 3) piercing damage." }
+    ]
+  },
+  {
+    "id": "zealot", "name": "Zealot", "summary": "A fervent follower of a dark cause, armed with daggers and a few borrowed prayers.", "size": "Medium", "kind": "Humanoid", "challenge": "2",
+    "ac": 13, "acNote": "leather coat", "hp": 27, "hitDice": "6d8", "speed": "30 ft.",
+    "abilities": { "STR": 11, "DEX": 14, "CON": 12, "INT": 10, "WIS": 13, "CHA": 14 },
+    "skills": "Deception +4, Religion +2", "senses": "Passive Perception 11", "languages": "Common",
+    "traits": [{ "name": "Spellcasting", "desc": "The zealot casts spells using Wisdom (spell save DC 11, +3 to hit):\n\n- At will: Grave Chill, Glimmer\n- 1/day each: Withering Touch, Aegis of Devotion, Word of Command" }],
+    "actions": [
+      { "name": "Multiattack", "desc": "The zealot makes two Dagger attacks." },
+      { "name": "Dagger", "desc": "*Melee or Ranged Attack:* +4 to hit, reach 5 ft. or range 20/60 ft. *Hit:* 4 (1d4 + 2) piercing damage." }
+    ]
+  },
+  {
+    "id": "ogre", "name": "Ogre", "summary": "A hulking, hungry brute that solves every problem by hitting it.", "size": "Large", "kind": "Giant", "challenge": "2",
+    "ac": 11, "acNote": "hide wrap", "hp": 59, "hitDice": "7d10+21", "speed": "40 ft.",
+    "abilities": { "STR": 19, "DEX": 8, "CON": 16, "INT": 5, "WIS": 7, "CHA": 7 },
+    "skills": null, "senses": "Darkvision 60 ft., Passive Perception 8", "languages": "Common, Giant",
+    "traits": [],
+    "actions": [
+      { "name": "Greatclub", "desc": "*Melee Attack:* +6 to hit, reach 5 ft. *Hit:* 13 (2d8 + 4) bludgeoning damage." },
+      { "name": "Javelin", "desc": "*Melee or Ranged Attack:* +6 to hit, reach 5 ft. or range 30/120 ft. *Hit:* 11 (2d6 + 4) piercing damage." }
+    ]
+  },
+  {
+    "id": "griffin", "name": "Griffin", "summary": "A proud beast with an eagle’s head and wings and a lion’s body, prized as a mount if you can raise one.", "size": "Large", "kind": "Monstrosity", "challenge": "2",
+    "ac": 12, "acNote": null, "hp": 59, "hitDice": "7d10+21", "speed": "30 ft., fly 80 ft.",
+    "abilities": { "STR": 18, "DEX": 15, "CON": 16, "INT": 2, "WIS": 13, "CHA": 8 },
+    "skills": "Perception +5", "senses": "Darkvision 60 ft., Passive Perception 15", "languages": "None",
+    "traits": [{ "name": "Keen Sight", "desc": "The griffin has advantage on Perception checks that rely on sight." }],
+    "actions": [
+      { "name": "Multiattack", "desc": "The griffin makes one Beak attack and one Claws attack." },
+      { "name": "Beak", "desc": "*Melee Attack:* +6 to hit, reach 5 ft. *Hit:* 8 (1d8 + 4) piercing damage." },
+      { "name": "Claws", "desc": "*Melee Attack:* +6 to hit, reach 5 ft. *Hit:* 11 (2d6 + 4) slashing damage." }
+    ]
+  },
+  {
+    "id": "mire-lurker", "name": "Mire Lurker", "summary": "A long, low swamp predator that waits under the water with only its eyes showing.", "size": "Large", "kind": "Monstrosity", "challenge": "2",
+    "ac": 13, "acNote": "natural armor", "hp": 45, "hitDice": "6d10+12", "speed": "20 ft., swim 40 ft.",
+    "abilities": { "STR": 17, "DEX": 12, "CON": 14, "INT": 3, "WIS": 12, "CHA": 5 },
+    "skills": "Stealth +3", "senses": "Darkvision 60 ft., Passive Perception 11", "languages": "None",
+    "traits": [
+      { "name": "Hold Breath", "desc": "The lurker can hold its breath for 30 minutes." },
+      { "name": "Swamp Camouflage", "desc": "The lurker has advantage on Stealth checks made in murky water." }
+    ],
+    "actions": [
+      { "name": "Bite", "desc": "*Melee Attack:* +5 to hit, reach 5 ft. *Hit:* 12 (2d8 + 3) piercing damage, and the target is Grappled (escape DC 13). Until the grapple ends, the lurker can’t bite another target." },
+      { "name": "Drag Under", "desc": "The lurker moves up to its swimming speed, pulling a creature it is grappling with it. The creature can’t breathe while underwater." }
+    ]
+  },
+  {
+    "id": "ironbark-stag", "name": "Ironbark Stag", "summary": "A great stag whose antlers and hide have hardened like old bark. It guards its forest fiercely.", "size": "Large", "kind": "Beast", "challenge": "2",
+    "ac": 15, "acNote": "natural armor", "hp": 51, "hitDice": "6d10+18", "speed": "50 ft.",
+    "abilities": { "STR": 18, "DEX": 14, "CON": 16, "INT": 3, "WIS": 14, "CHA": 8 },
+    "skills": "Perception +4", "senses": "Passive Perception 14", "languages": "None",
+    "traits": [{ "name": "Charge", "desc": "If the stag moves at least 20 feet straight toward a target and then hits it with its antlers on the same turn, the target takes an extra 9 (2d8) piercing damage and must succeed on a DC 14 Strength save or be knocked Prone." }],
+    "actions": [
+      { "name": "Antlers", "desc": "*Melee Attack:* +6 to hit, reach 5 ft. *Hit:* 13 (2d8 + 4) piercing damage." },
+      { "name": "Hooves", "desc": "*Melee Attack:* +6 to hit, reach 5 ft., one Prone creature. *Hit:* 11 (2d6 + 4) bludgeoning damage." }
+    ]
+  },
+  {
+    "id": "marsh-light", "name": "Marsh Light", "summary": "A drifting ball of pale light that leads travelers into bogs and feeds on their last breath.", "size": "Tiny", "kind": "Undead", "challenge": "2",
+    "ac": 19, "acNote": null, "hp": 22, "hitDice": "9d4", "speed": "0 ft., fly 50 ft. (hover)",
+    "abilities": { "STR": 1, "DEX": 18, "CON": 10, "INT": 13, "WIS": 14, "CHA": 11 },
+    "skills": null, "senses": "Darkvision 120 ft., Passive Perception 12", "languages": "The languages it knew in life",
+    "traits": [
+      { "name": "Ghostly", "desc": "The light is immune to lightning and poison damage, can move through creatures and objects, and can’t pick anything up." },
+      { "name": "Variable Glow", "desc": "As a bonus action, the light can brighten to shine in a 20-foot radius, or dim to nothing and become Invisible." }
+    ],
+    "actions": [
+      { "name": "Shock", "desc": "*Melee Attack:* +6 to hit, reach 5 ft. *Hit:* 9 (2d8) lightning damage." },
+      { "name": "Feast", "desc": "The light targets a creature within 5 feet that has 0 hit points. It must succeed on a DC 10 Constitution save or die, and the light regains 3d6 hit points." }
+    ]
+  },
+  {
+    "id": "basilisk", "name": "Basilisk", "summary": "A squat, eight-legged reptile whose gaze slowly turns flesh to stone.", "size": "Medium", "kind": "Monstrosity", "challenge": "3",
+    "ac": 15, "acNote": "natural armor", "hp": 52, "hitDice": "8d8+16", "speed": "20 ft.",
+    "abilities": { "STR": 16, "DEX": 8, "CON": 15, "INT": 2, "WIS": 8, "CHA": 7 },
+    "skills": null, "senses": "Darkvision 60 ft., Passive Perception 9", "languages": "None",
+    "traits": [{ "name": "Stone Gaze", "desc": "A creature that starts its turn within 30 feet of the basilisk and can see its eyes must make a DC 12 Constitution save, unless it averts its eyes. On a failure, it is Restrained as it begins to harden. At the end of its next turn, it repeats the save, becoming Petrified on a failure or ending the effect on a success." }],
+    "actions": [{ "name": "Bite", "desc": "*Melee Attack:* +5 to hit, reach 5 ft. *Hit:* 10 (2d6 + 3) piercing damage plus 7 (2d6) poison damage." }]
+  },
+  {
+    "id": "sworn-knight", "name": "Sworn Knight", "summary": "A plate-clad warrior bound by an oath to a lord, a cause or a temple.", "size": "Medium", "kind": "Humanoid", "challenge": "3",
+    "ac": 18, "acNote": "plate armor", "hp": 52, "hitDice": "8d8+16", "speed": "30 ft.",
+    "abilities": { "STR": 16, "DEX": 11, "CON": 14, "INT": 11, "WIS": 11, "CHA": 15 },
+    "skills": "Athletics +5", "senses": "Passive Perception 10", "languages": "Common",
+    "traits": [
+      { "name": "Brave", "desc": "The knight has advantage on saves against being Frightened." },
+      { "name": "Rallying Call", "desc": "Once per short rest, as a bonus action, the knight lets each ally within 30 feet add 1d4 to attack rolls and saves for 1 minute." }
+    ],
+    "actions": [
+      { "name": "Multiattack", "desc": "The knight makes two Greatsword attacks." },
+      { "name": "Greatsword", "desc": "*Melee Attack:* +5 to hit, reach 5 ft. *Hit:* 10 (2d6 + 3) slashing damage." }
+    ]
+  },
+  {
+    "id": "ash-drake", "name": "Ash Drake", "summary": "A wingspan of sooty scales and a temper to match. Ash drakes nest in volcanic vents and old chimneys.", "size": "Medium", "kind": "Dragon", "challenge": "3",
+    "ac": 15, "acNote": "natural armor", "hp": 52, "hitDice": "7d8+21", "speed": "30 ft., fly 60 ft.",
+    "abilities": { "STR": 15, "DEX": 14, "CON": 16, "INT": 6, "WIS": 11, "CHA": 9 },
+    "skills": "Perception +2", "senses": "Darkvision 60 ft., Passive Perception 12", "languages": "Understands the speech of dragons but can’t speak",
+    "traits": [{ "name": "Fireproof", "desc": "The drake is immune to fire damage." }],
+    "actions": [
+      { "name": "Multiattack", "desc": "The drake makes one Bite attack and one Claw attack." },
+      { "name": "Bite", "desc": "*Melee Attack:* +4 to hit, reach 5 ft. *Hit:* 7 (1d10 + 2) piercing damage." },
+      { "name": "Claw", "desc": "*Melee Attack:* +4 to hit, reach 5 ft. *Hit:* 5 (1d6 + 2) slashing damage." },
+      { "name": "Ash Breath (Recharge 5–6)", "desc": "The drake exhales burning ash in a 15-foot cone. Each creature in it must make a DC 13 Dexterity save, taking 14 (4d6) fire damage on a failure or half as much on a success." }
+    ]
+  },
+  {
+    "id": "fen-crone", "name": "Fen Crone", "summary": "A wicked old fey of the marshes who bargains, lies and drowns anyone who refuses her.", "size": "Medium", "kind": "Fey", "challenge": "3",
+    "ac": 17, "acNote": "natural armor", "hp": 82, "hitDice": "11d8+33", "speed": "30 ft., swim 30 ft.",
+    "abilities": { "STR": 18, "DEX": 12, "CON": 16, "INT": 13, "WIS": 14, "CHA": 14 },
+    "skills": "Arcana +3, Deception +4, Perception +4, Stealth +3", "senses": "Darkvision 60 ft., Passive Perception 14", "languages": "Common, Fey",
+    "traits": [
+      { "name": "Amphibious", "desc": "The crone can breathe air and water." },
+      { "name": "Mimicry", "desc": "The crone can copy animal sounds and humanoid voices. A listener can tell they are fake with a DC 14 Insight check." },
+      { "name": "Spellcasting", "desc": "The crone casts spells using Wisdom (spell save DC 12):\n\n- At will: Hollow Voice, Glimmer, Borrowed Face\n- 1/day: Mist Veil" }
+    ],
+    "actions": [{ "name": "Claws", "desc": "*Melee Attack:* +6 to hit, reach 5 ft. *Hit:* 13 (2d8 + 4) slashing damage." }]
+  },
+  {
+    "id": "manticore", "name": "Manticore", "summary": "A winged lion with a man’s face and a tail full of spikes it can fling like darts.", "size": "Large", "kind": "Monstrosity", "challenge": "3",
+    "ac": 14, "acNote": "natural armor", "hp": 68, "hitDice": "8d10+24", "speed": "30 ft., fly 50 ft.",
+    "abilities": { "STR": 17, "DEX": 16, "CON": 17, "INT": 7, "WIS": 12, "CHA": 8 },
+    "skills": null, "senses": "Darkvision 60 ft., Passive Perception 11", "languages": "Common",
+    "traits": [{ "name": "Spike Regrowth", "desc": "The manticore has twenty-four tail spikes. Used spikes regrow after a long rest." }],
+    "actions": [
+      { "name": "Multiattack", "desc": "The manticore makes three attacks: one Bite and two Claws, or three Tail Spikes." },
+      { "name": "Bite", "desc": "*Melee Attack:* +5 to hit, reach 5 ft. *Hit:* 7 (1d8 + 3) piercing damage." },
+      { "name": "Claw", "desc": "*Melee Attack:* +5 to hit, reach 5 ft. *Hit:* 6 (1d6 + 3) slashing damage." },
+      { "name": "Tail Spike", "desc": "*Ranged Attack:* +5 to hit, range 100/200 ft. *Hit:* 7 (1d8 + 3) piercing damage." }
+    ]
+  },
+  {
+    "id": "wailing-spirit", "name": "Wailing Spirit", "summary": "The grieving ghost of someone who died with words unsaid. Its scream can stop a heart.", "size": "Medium", "kind": "Undead", "challenge": "4",
+    "ac": 12, "acNote": null, "hp": 58, "hitDice": "13d8", "speed": "0 ft., fly 40 ft. (hover)",
+    "abilities": { "STR": 1, "DEX": 14, "CON": 10, "INT": 12, "WIS": 11, "CHA": 17 },
+    "skills": null, "senses": "Darkvision 60 ft., Passive Perception 10", "languages": "The languages it knew in life",
+    "traits": [
+      { "name": "Incorporeal", "desc": "The spirit can move through creatures and objects. It takes 5 (1d10) force damage if it ends its turn inside an object." },
+      { "name": "Ghostly Form", "desc": "The spirit resists acid, fire, lightning and thunder damage, and bludgeoning, piercing and slashing damage from nonmagical attacks. It is immune to cold, necrotic and poison damage." }
+    ],
+    "actions": [
+      { "name": "Grieving Touch", "desc": "*Melee Attack:* +4 to hit, reach 5 ft. *Hit:* 12 (3d6 + 2) necrotic damage." },
+      { "name": "Wail (1/Day)", "desc": "The spirit screams. Each creature within 30 feet that can hear it must make a DC 13 Constitution save, taking 21 (6d6) psychic damage on a failure or half as much on a success." }
+    ]
+  },
+  {
+    "id": "stone-sentinel", "name": "Stone Sentinel", "summary": "A carved guardian brought to life to protect a tomb, gate or vault until the end of time.", "size": "Large", "kind": "Construct", "challenge": "4",
+    "ac": 16, "acNote": "natural armor", "hp": 85, "hitDice": "9d10+36", "speed": "25 ft.",
+    "abilities": { "STR": 20, "DEX": 9, "CON": 18, "INT": 3, "WIS": 10, "CHA": 1 },
+    "skills": null, "senses": "Darkvision 60 ft., Passive Perception 10", "languages": "Understands its creator’s language but can’t speak",
+    "traits": [
+      { "name": "Unchanging", "desc": "The sentinel is immune to poison and psychic damage, and to any spell or effect that would change its form." },
+      { "name": "Spell Resistant", "desc": "The sentinel has advantage on saves against spells." }
+    ],
+    "actions": [
+      { "name": "Multiattack", "desc": "The sentinel makes two Slam attacks." },
+      { "name": "Slam", "desc": "*Melee Attack:* +7 to hit, reach 5 ft. *Hit:* 14 (2d8 + 5) bludgeoning damage." }
+    ]
+  },
+  {
+    "id": "troll", "name": "Troll", "summary": "A gangly, rubbery giant that heals almost anything except fire and acid.", "size": "Large", "kind": "Giant", "challenge": "5",
+    "ac": 15, "acNote": "natural armor", "hp": 84, "hitDice": "8d10+40", "speed": "30 ft.",
+    "abilities": { "STR": 18, "DEX": 13, "CON": 20, "INT": 7, "WIS": 9, "CHA": 7 },
+    "skills": "Perception +2", "senses": "Darkvision 60 ft., Passive Perception 12", "languages": "Giant",
+    "traits": [{ "name": "Regeneration", "desc": "The troll regains 10 hit points at the start of its turn. If it takes acid or fire damage, this doesn’t work at the start of its next turn. It dies only if it starts its turn at 0 hit points and doesn’t regenerate." }],
+    "actions": [
+      { "name": "Multiattack", "desc": "The troll makes three attacks: one Bite and two Claws." },
+      { "name": "Bite", "desc": "*Melee Attack:* +7 to hit, reach 5 ft. *Hit:* 7 (1d6 + 4) piercing damage." },
+      { "name": "Claw", "desc": "*Melee Attack:* +7 to hit, reach 5 ft. *Hit:* 11 (2d6 + 4) slashing damage." }
+    ]
+  },
+  {
+    "id": "wyvern", "name": "Wyvern", "summary": "A two-legged winged reptile with a venomous tail stinger and no patience at all.", "size": "Large", "kind": "Dragon", "challenge": "6",
+    "ac": 13, "acNote": "natural armor", "hp": 110, "hitDice": "13d10+39", "speed": "20 ft., fly 80 ft.",
+    "abilities": { "STR": 19, "DEX": 10, "CON": 16, "INT": 5, "WIS": 12, "CHA": 6 },
+    "skills": "Perception +4", "senses": "Darkvision 60 ft., Passive Perception 14", "languages": "None",
+    "traits": [],
+    "actions": [
+      { "name": "Multiattack", "desc": "The wyvern makes one Bite attack and one Stinger attack." },
+      { "name": "Bite", "desc": "*Melee Attack:* +7 to hit, reach 10 ft. *Hit:* 11 (2d6 + 4) piercing damage." },
+      { "name": "Stinger", "desc": "*Melee Attack:* +7 to hit, reach 10 ft. *Hit:* 11 (2d6 + 4) piercing damage, and the target must make a DC 15 Constitution save, taking 24 (7d6) poison damage on a failure or half as much on a success." }
+    ]
+  },
+  {
+    "id": "hydra", "name": "Hydra", "summary": "A many-headed river serpent. Cut off one head and two grow back in its place.", "size": "Huge", "kind": "Monstrosity", "challenge": "8",
+    "ac": 15, "acNote": "natural armor", "hp": 172, "hitDice": "15d12+75", "speed": "30 ft., swim 30 ft.",
+    "abilities": { "STR": 20, "DEX": 12, "CON": 20, "INT": 2, "WIS": 10, "CHA": 7 },
+    "skills": "Perception +6", "senses": "Darkvision 60 ft., Passive Perception 16", "languages": "None",
+    "traits": [
+      { "name": "Many Heads", "desc": "The hydra has five heads. Whenever it takes 25 or more damage in a single turn, one head dies. At the end of its turn, it grows two heads for each head that died since its last turn, unless it took fire damage. It dies if all its heads die." },
+      { "name": "Wakeful", "desc": "While the hydra sleeps, at least one head is awake. It has advantage on saves against being Blinded, Charmed, Deafened, Frightened, Stunned or knocked Unconscious." }
+    ],
+    "actions": [
+      { "name": "Multiattack", "desc": "The hydra makes as many Bite attacks as it has heads." },
+      { "name": "Bite", "desc": "*Melee Attack:* +8 to hit, reach 10 ft. *Hit:* 10 (1d10 + 5) piercing damage." }
+    ]
+  }
+]

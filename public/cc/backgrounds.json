@@ -1,0 +1,184 @@
+[
+  {
+    "id": "novice",
+    "name": "Novice",
+    "summary": "You grew up in a temple, shrine or monastery, sweeping floors and copying prayers until the rites became second nature.",
+    "abilityOptions": ["INT", "WIS", "CHA"],
+    "skillIds": ["insight", "religion"],
+    "featId": "initiate-votary",
+    "tool": { "itemId": "calligraphy-set" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 800, "grants": [{ "itemId": "sacred-token" }, { "itemId": "calligraphy-set" }, { "itemId": "journal" }, { "itemId": "pilgrims-pack" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "scholar",
+    "name": "Scholar",
+    "summary": "You spent years in libraries and lecture halls, chasing footnotes and arguing about old texts.",
+    "abilityOptions": ["CON", "INT", "WIS"],
+    "skillIds": ["arcana", "history"],
+    "featId": "initiate-arcanist",
+    "tool": { "itemId": "cartographers-tools" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 800, "grants": [{ "itemId": "quarterstaff" }, { "itemId": "cartographers-tools" }, { "itemId": "journal" }, { "itemId": "ink-quill" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "hermit",
+    "name": "Hermit",
+    "summary": "You lived alone in the wild for years, tending a garden, listening to the wind and learning what the plants could do.",
+    "abilityOptions": ["CON", "WIS", "CHA"],
+    "skillIds": ["medicine", "survival"],
+    "featId": "initiate-wildcaller",
+    "tool": { "itemId": "herbal-kit" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1600, "grants": [{ "itemId": "quarterstaff" }, { "itemId": "herbal-kit" }, { "itemId": "bedroll" }, { "itemId": "lantern" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "soldier",
+    "name": "Soldier",
+    "summary": "You marched, drilled and fought in a company. You know how to follow orders, dig a trench and keep your head when arrows fly.",
+    "abilityOptions": ["STR", "DEX", "CON"],
+    "skillIds": ["athletics", "intimidation"],
+    "featId": "heavy-hitter",
+    "tool": { "choose": "gaming", "text": "One gaming set of your choice" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1400, "grants": [{ "itemId": "spear" }, { "itemId": "shortbow" }, { "itemId": "arrows" }, { "itemId": "healers-kit" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "cutpurse",
+    "name": "Cutpurse",
+    "summary": "You made your living on the wrong side of the law, lifting purses, picking locks and staying a step ahead of the watch.",
+    "abilityOptions": ["DEX", "CON", "INT"],
+    "skillIds": ["sleight-of-hand", "stealth"],
+    "featId": "quick-reflexes",
+    "tool": { "itemId": "lockpicks" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1600, "grants": [{ "itemId": "dagger", "quantity": 2 }, { "itemId": "lockpicks" }, { "itemId": "crowbar" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "wayfarer",
+    "name": "Wayfarer",
+    "summary": "You grew up on the move, crossing borders and wild country with caravans, herds or just your own two feet.",
+    "abilityOptions": ["STR", "DEX", "WIS"],
+    "skillIds": ["animal-handling", "survival"],
+    "featId": "hardy",
+    "tool": { "itemId": "cartographers-tools" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1000, "grants": [{ "itemId": "sling" }, { "itemId": "sling-bullets" }, { "itemId": "cartographers-tools" }, { "itemId": "travelers-pack" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "entertainer",
+    "name": "Entertainer",
+    "summary": "You worked fairs, taverns and street corners, juggling, tumbling and singing for coin and applause.",
+    "abilityOptions": ["STR", "DEX", "CHA"],
+    "skillIds": ["acrobatics", "performance"],
+    "featId": "rousing-tune",
+    "tool": { "choose": "instrument", "text": "One musical instrument of your choice" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1100, "grants": [{ "itemId": "flute" }, { "itemId": "mirror" }, { "itemId": "performers-pack" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "artisan",
+    "name": "Artisan",
+    "summary": "You apprenticed in a workshop and learned a trade with your hands. You know good work when you see it, and what it should cost.",
+    "abilityOptions": ["STR", "DEX", "INT"],
+    "skillIds": ["investigation", "persuasion"],
+    "featId": "tinkerer",
+    "tool": { "choose": "artisan", "text": "One set of artisan’s tools of your choice" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 3200, "grants": [{ "itemId": "light-hammer" }, { "itemId": "backpack" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "noble",
+    "name": "Noble",
+    "summary": "You were raised among titles, ledgers and long dinners. You know etiquette, politics and exactly whom to flatter.",
+    "abilityOptions": ["STR", "INT", "CHA"],
+    "skillIds": ["history", "persuasion"],
+    "featId": "versatile-training",
+    "tool": { "choose": "gaming", "text": "One gaming set of your choice" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 2900, "grants": [{ "itemId": "strategy-board" }, { "itemId": "ink-quill" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "sailor",
+    "name": "Sailor",
+    "summary": "You crewed a ship through calm and storm. You can climb rigging, read the sky and win most fights below deck.",
+    "abilityOptions": ["STR", "DEX", "WIS"],
+    "skillIds": ["acrobatics", "perception"],
+    "featId": "brawler",
+    "tool": { "itemId": "navigators-tools" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1500, "grants": [{ "itemId": "dagger" }, { "itemId": "navigators-tools" }, { "itemId": "rope" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "guard",
+    "name": "Guard",
+    "summary": "You stood watch on walls and gates, learning to spot trouble long before it reached you.",
+    "abilityOptions": ["STR", "INT", "WIS"],
+    "skillIds": ["athletics", "perception"],
+    "featId": "quick-reflexes",
+    "tool": { "choose": "gaming", "text": "One gaming set of your choice" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1200, "grants": [{ "itemId": "spear" }, { "itemId": "light-crossbow" }, { "itemId": "bolts" }, { "itemId": "lantern" }, { "itemId": "manacles" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "herbalist",
+    "name": "Herbalist",
+    "summary": "You gathered roots and brewed remedies for a village that had no other healer.",
+    "abilityOptions": ["CON", "WIS", "CHA"],
+    "skillIds": ["medicine", "nature"],
+    "featId": "field-medic",
+    "tool": { "itemId": "herbal-kit" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1800, "grants": [{ "itemId": "sickle" }, { "itemId": "herbal-kit" }, { "itemId": "healers-kit" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "charlatan",
+    "name": "Charlatan",
+    "summary": "You sold miracle tonics, forged letters and played whoever the mark needed you to be.",
+    "abilityOptions": ["DEX", "CON", "CHA"],
+    "skillIds": ["deception", "sleight-of-hand"],
+    "featId": "lucky-break",
+    "tool": { "itemId": "forgery-kit" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 1500, "grants": [{ "itemId": "forgery-kit" }, { "itemId": "disguise-kit" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  },
+  {
+    "id": "farmhand",
+    "name": "Farmhand",
+    "summary": "You worked fields and barns from dawn to dusk. You are strong, patient and good with animals and weather.",
+    "abilityOptions": ["STR", "CON", "WIS"],
+    "skillIds": ["animal-handling", "nature"],
+    "featId": "hardy",
+    "tool": { "itemId": "carpenters-tools" },
+    "startingEquipment": [
+      { "key": "A", "goldCp": 2000, "grants": [{ "itemId": "sickle" }, { "itemId": "carpenters-tools" }, { "itemId": "healers-kit" }] },
+      { "key": "B", "goldCp": 5000, "grants": [] }
+    ]
+  }
+]
