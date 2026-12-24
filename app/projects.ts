@@ -58,5 +58,6 @@ export const PROJECTS: Project[] = [
       "A full-stack Dungeons & Dragons character creator, with a React frontend and a FastAPI and Redis backend.",
     tags: ["React", "FastAPI", "Redis"],
     glyph: "triangle",
+    to: "/projects/character-creator",
   },
 ];
