@@ -114,13 +114,27 @@ describe("content detail", () => {
     expect(out).toContain('aria-label="Ability scores"');
     expect(out).toContain("<em>Melee Attack:</em>");
     const bat = text(out);
+    const summary = content.monsters.find((m) => m.id === "cave-bat")!.summary;
+    expect(bat.startsWith(`${summary} Creature Tiny Beast`)).toBe(true);
     expect(bat).toContain("Creature Tiny Beast Armor class 12");
+    expect(bat).toContain("Languages None");
     expect(bat).toContain("Hit points 1 (1d4-1)");
     expect(bat).toContain("STR DEX CON INT WIS CHA 2 (−4) 15 (+2)");
     expect(bat).toContain("Challenge 0 (10 XP, proficiency +2)");
     const hydra = shown("monsters", "hydra");
     expect(hydra).toContain("(natural armor)");
     expect(hydra).toContain("Challenge 8 (3,900 XP, proficiency +3)");
+  });
+
+  it("leaves out a heading with nothing under it", () => {
+    const plain = content.monsters.filter((m) => m.traits.length === 0);
+    expect(plain.length).toBeGreaterThan(0);
+    for (const monster of plain) {
+      const headings = html("monsters", monster.id).match(/<h4[^>]*>[^<]*/g);
+      expect(headings?.map((h) => h.replace(/<h4[^>]*>/, ""))).toEqual([
+        "Actions",
+      ]);
+    }
   });
 
   it("gives a race's sizes with their heights", () => {
@@ -143,5 +157,18 @@ describe("content detail", () => {
     expect(shown("magicItems", "potion-of-mending")).toContain(
       "Type Potion Rarity Common Attunement Not required",
     );
+  });
+
+  it("shows every magic item's description", () => {
+    for (const item of content.magicItems) {
+      const first = item.desc
+        .split("\n")[0]
+        .replace(/^[-*]\s+/, "")
+        .replace(/[*|]/g, " ")
+        .trim();
+      expect(shown("magicItems", item.id)).toContain(
+        first.split(/\s+/).slice(0, 4).join(" "),
+      );
+    }
   });
 });

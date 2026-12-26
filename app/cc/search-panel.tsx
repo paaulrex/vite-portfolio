@@ -12,7 +12,7 @@ import {
   search,
   type Kind,
 } from "./search";
-import styles from "./search-pangel.module.css";
+import styles from "./search-panel.module.css";
 
 export function SearchPanel() {
   const index = useMemo(() => indexCatalog(catalog), []);
@@ -36,6 +36,7 @@ export function SearchPanel() {
         <LuSearch aria-hidden className={styles.icon} />
         <input
           type="search"
+          aria-label="Search the content"
           className={styles.input}
           placeholder="Try 'longsword', 'fire', or 'dwarf'"
           value={query}

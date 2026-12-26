@@ -159,6 +159,7 @@ function Traits({
   title: string;
   traits: (Trait & { level?: number })[];
 }) {
+  if (traits.length === 0) return null;
   return (
     <Section title={title}>
       {traits.map((trait, i) => (
@@ -266,7 +267,7 @@ function BackgroundDetail({ bg }: { bg: Background }) {
       <p className={styles.summary}>{bg.summary}</p>
       <Facts
         facts={[
-          ["Ability score", sentence(bg.abilityOptions)],
+          ["Ability scores", sentence(bg.abilityOptions)],
           ["Skills", names(bg.skillIds, getSkill)],
           ["Feat", getFeat(bg.featId)?.name ?? bg.featId],
           ["Tool", bg.tool.text],
@@ -353,7 +354,7 @@ function MonsterDetail({ monster }: { monster: Monster }) {
   const bonus = formatModifier(monster.proficiencyBonus);
   return (
     <div className={styles.detail}>
-      <p className={styles.summary}>{monster.name}</p>
+      <p className={styles.summary}>{monster.summary}</p>
       <Facts
         facts={[
           ["Creature", `${monster.size} ${monster.kind}`],
@@ -367,12 +368,12 @@ function MonsterDetail({ monster }: { monster: Monster }) {
           ["Speed", monster.speed],
         ]}
       />
-      <TableView table={monster.abilityTable} label="Ability score" />
+      <TableView table={monster.abilityTable} label="Ability scores" />
       <Facts
         facts={[
           ["Skills", monster.skills],
           ["Senses", monster.senses],
-          ["Language", monster.languages],
+          ["Languages", monster.languages],
           [
             "Challenge",
             `${monster.challenge} (${xp} XP, proficiency ${bonus})`,
@@ -395,6 +396,7 @@ function MagicItemDetail({ item }: { item: MagicItem }) {
           ["Attunement", item.attunement ? "Required" : "Not required"],
         ]}
       />
+      <Markdown source={item.desc} />
     </div>
   );
 }
