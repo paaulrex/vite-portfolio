@@ -1,0 +1,237 @@
+.panel {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.modes {
+  display: grid;
+  gap: 1rem;
+}
+
+.mode {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.note {
+  font-size: 0.8125rem;
+  color: var(--text-subtle);
+}
+
+.notice {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.empty {
+  margin-top: 1rem;
+  color: var(--text-muted);
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.item {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.card {
+  display: grid;
+  gap: 0.875rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.status,
+.done,
+.jsonLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.done {
+  color: var(--accent-text);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.meta {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.stats div {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.stats dt {
+  font-size: 0.6875rem;
+  color: var(--text-subtle);
+}
+
+.stats dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.abilities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.375rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.abilities li {
+  display: grid;
+  padding: 0.375rem 0;
+  border-radius: 0.5rem;
+  background: var(--bg);
+}
+
+.abilityName {
+  font-size: 0.6875rem;
+  color: var(--text-subtle);
+}
+
+.score {
+  font-weight: 600;
+}
+
+.modifier {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.picks {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.picks div {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.75rem;
+}
+
+.picks dt {
+  color: var(--text-subtle);
+}
+
+.plays {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.issues {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.issues ul {
+  margin-top: 0.25rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.json {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.code {
+  max-height: 22rem;
+  overflow: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 30rem) {
+  .abilities {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (min-width: 48rem) {
+  .panel {
+    padding: 1.5rem;
+  }
+
+  .modes {
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+  }
+
+  .item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  /* Side by side, the JSON takes the card's height and scrolls inside it, rather
+   * than stretching the row to its full length. */
+  .json {
+    display: flex;
+    flex-direction: column;
+    contain: size;
+  }
+
+  .code {
+    flex: 1 1 0;
+    max-height: none;
+  }
+}

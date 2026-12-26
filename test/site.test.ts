@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 
@@ -117,12 +118,15 @@ describe("routes", () => {
   type Meta = { title?: string; name?: string; content?: string }[];
   type Page = { meta: (args: object) => Meta };
 
-  // Every page module, keyed like "../app/routes/home.tsx"
-  const pages = import.meta.glob<Page>("../app/routes/*.tsx");
+  // Loaded when the test runs, not listed with import.meta.glob: Vitest caches
+  // that list with this file, so a page added later would read as missing.
   const metaFor = async (file: string) => {
-    const load = pages[`../app/${file}`];
-    if (!load) throw new Error(`routes.ts names a missing file: ${file}`);
-    return (await load()).meta({});
+    const path = `../app/${file}`;
+    if (!existsSync(new URL(path, import.meta.url))) {
+      throw new Error(`routes.ts names a missing file: ${file}`);
+    }
+    const page: Page = await import(/* @vite-ignore */ path);
+    return page.meta({});
   };
 
   it.each(routes.map((r) => [r.path ?? "/", r.file]))(

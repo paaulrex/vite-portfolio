@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
 import { LuArrowLeft } from "react-icons/lu";
 import { Link } from "react-router";
 
-import { useCatalog } from "~/cc/load";
+import { useCatalog, type CatalogState } from "~/cc/load";
+import { SavedCharacters } from "~/cc/saved-characters";
 import { SearchPanel } from "~/cc/search-panel";
-import styles from "./projects.module.css";
+import styles from "~/components/project.module.css";
 import type { Route } from "./+types/character-creator";
 
 export function meta({}: Route.MetaArgs) {
@@ -40,24 +42,51 @@ export default function CharacterCreator() {
       </header>
 
       <section className={styles.section}>
+        <h2>Saved characters</h2>
+        <p className={styles.text}>
+          Characters are saved in your browser, standing in for the original
+          app&rsquo;s database. Pure random makes any legal character; strict
+          random builds one that plays the role you pick. Each card sits beside
+          the JSON it&rsquo;s drawn from.
+        </p>
+        <Loaded content={content}>
+          <SavedCharacters />
+        </Loaded>
+      </section>
+
+      <section className={styles.section}>
         <h2>Browse the content</h2>
         <p className={styles.text}>
           Search every race, class, background, skill, spell, item, feat,
           monster, and condition the creator draws on. All of it was written for
           this build.
         </p>
-        {content.status === "ready" ? (
+        <Loaded content={content}>
           <SearchPanel />
-        ) : content.status === "loading" ? (
-          <p className={styles.text} role="status">
-            Loading the content&hellip;
-          </p>
-        ) : (
-          <p className={styles.text} role="alert">
-            {content.message} Reload the page to try again.
-          </p>
-        )}
+        </Loaded>
       </section>
     </main>
+  );
+}
+
+function Loaded({
+  content,
+  children,
+}: {
+  content: CatalogState;
+  children: ReactNode;
+}) {
+  if (content.status === "ready") return children;
+  if (content.status === "loading") {
+    return (
+      <p className={styles.text} role="status">
+        Loading the content&hellip;
+      </p>
+    );
+  }
+  return (
+    <p className={styles.text} role="alert">
+      {content.message} Reload the page to try again.
+    </p>
   );
 }

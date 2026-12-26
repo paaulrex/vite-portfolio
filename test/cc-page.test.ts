@@ -22,10 +22,18 @@ describe("character creator page", () => {
     });
   });
 
-  it("shows a loading note until the content arrives", () => {
+  it("shows a loading note in each section until the content arrives", () => {
     const html = page();
-    expect(text(html)).toContain("Loading the content…");
+    expect(text(html).match(/Loading the content…/g)).toHaveLength(2);
     expect(html).not.toContain('type="search"');
+    expect(html).not.toContain("Strict random");
+  });
+
+  it("puts the saved characters before the content search", () => {
+    const headings = [...page().matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map(
+      ([, heading]) => heading,
+    );
+    expect(headings).toEqual(["Saved characters", "Browse the content"]);
   });
 
   it("shows the search, with a count on every filter, once the content is in", () => {
@@ -41,6 +49,18 @@ describe("character creator page", () => {
       );
     }
     expect(shown).toContain(`${total} results`);
+  });
+
+  it("labels the search box for screen readers", () => {
+    const input = page().match(/<input[^>]*type="search"[^>]*>/)![0];
+    expect(input).toContain('aria-label="Search the content"');
+  });
+
+  it("offers both random modes once the content is in", () => {
+    const shown = text(page());
+    expect(shown).toContain("Pure random");
+    expect(shown).toContain("Strict random");
+    expect(shown).toContain("Nothing saved yet.");
   });
 
   it("opens with the first result chosen and shown in full", () => {
