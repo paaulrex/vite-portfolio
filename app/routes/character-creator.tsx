@@ -1,7 +1,9 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { LuArrowLeft } from "react-icons/lu";
 import { Link } from "react-router";
 
+import type { Character } from "~/cc/character";
+import { Creator } from "~/cc/creator";
 import { useCatalog, type CatalogState } from "~/cc/load";
 import { SavedCharacters } from "~/cc/saved-characters";
 import { SearchPanel } from "~/cc/search-panel";
@@ -21,6 +23,9 @@ export function meta({}: Route.MetaArgs) {
 
 export default function CharacterCreator() {
   const content = useCatalog();
+  const [editing, setEditing] = useState<{ n: number; character?: Character }>({
+    n: 0,
+  });
 
   return (
     <main>
@@ -42,15 +47,31 @@ export default function CharacterCreator() {
       </header>
 
       <section className={styles.section}>
+        <h2>Create a character</h2>
+        <p className={styles.text}>
+          Build a character one step at a time, as in the original app. Continue
+          unlocks once a step is done, and saves your progress to the list
+          below.
+        </p>
+        <Loaded content={content}>
+          <Creator key={editing.n} start={editing.character} />
+        </Loaded>
+      </section>
+
+      <section className={styles.section}>
         <h2>Saved characters</h2>
         <p className={styles.text}>
           Characters are saved in your browser, standing in for the original
           app&rsquo;s database. Pure random makes any legal character; strict
           random builds one that plays the role you pick. Each card sits beside
-          the JSON it&rsquo;s drawn from.
+          the JSON it&rsquo;s drawn from, and Edit opens it in the creator.
         </p>
         <Loaded content={content}>
-          <SavedCharacters />
+          <SavedCharacters
+            onEdit={(character) =>
+              setEditing(({ n }) => ({ n: n + 1, character }))
+            }
+          />
         </Loaded>
       </section>
 

@@ -25,6 +25,7 @@ const card = (character: Character) =>
   render(
     createElement(CharacterCard, {
       character,
+      onEdit: noop,
       onDuplicate: noop,
       onDelete: noop,
     }),
@@ -53,7 +54,7 @@ function pureWhere(test: (c: Character) => boolean): Character {
 describe("saved characters panel", () => {
   // Rendered on the server there is no localStorage, so the list is empty.
   it("starts with both random modes and nothing saved", () => {
-    const html = render(createElement(SavedCharacters));
+    const html = render(createElement(SavedCharacters, { onEdit: noop }));
     const shown = text(html);
     expect(shown).toContain("Pure random");
     expect(shown).toContain("Strict random");
@@ -62,7 +63,7 @@ describe("saved characters panel", () => {
   });
 
   it("offers every role, with Tank picked and described", () => {
-    const html = render(createElement(SavedCharacters));
+    const html = render(createElement(SavedCharacters, { onEdit: noop }));
     const options = [...html.matchAll(/<option[^>]*>([^<]*)<\/option>/g)];
     expect(options.map(([, name]) => name)).toEqual([
       ...CHARACTER_TYPE_PRESETS,
@@ -163,9 +164,9 @@ describe("character card", () => {
     expect(text(card(unfinished))).not.toMatch(/\brole\b/);
   });
 
-  it("starts with Duplicate and Delete, not the confirmation", () => {
+  it("starts with Edit, Duplicate, and Delete, not the confirmation", () => {
     const shown = text(card(tank));
-    expect(shown).toContain("Duplicate Delete");
+    expect(shown).toContain("Edit Duplicate Delete");
     expect(shown).not.toContain("Delete for good");
   });
 

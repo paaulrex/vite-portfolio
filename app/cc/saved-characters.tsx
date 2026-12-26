@@ -1,5 +1,12 @@
 import { useId, useState } from "react";
-import { LuCheck, LuCopy, LuDices, LuShuffle, LuTrash2 } from "react-icons/lu";
+import {
+  LuCheck,
+  LuCopy,
+  LuDices,
+  LuPencil,
+  LuShuffle,
+  LuTrash2,
+} from "react-icons/lu";
 
 import { formatModifier } from "./abilities";
 import { getBg, getClass, getRace, getSpell } from "./catalog";
@@ -18,7 +25,11 @@ import { abilityRows, derived, skillRows } from "./sheets";
 import { useCharacters } from "./store";
 import ui from "./ui.module.css";
 
-export function SavedCharacters() {
+export function SavedCharacters({
+  onEdit,
+}: {
+  onEdit: (character: Character) => void;
+}) {
   const { characters, save, remove } = useCharacters();
   const [preset, setPreset] = useState<CharacterTypePreset>("Tank");
   const [notice, setNotice] = useState("");
@@ -95,6 +106,7 @@ export function SavedCharacters() {
             <li key={c.id}>
               <CharacterCard
                 character={c}
+                onEdit={() => onEdit(c)}
                 onDuplicate={() => keep(duplicateCharacter(c))}
                 onDelete={() => remove(c.id)}
               />
@@ -118,10 +130,12 @@ export function lineage(c: Character): string {
 
 export function CharacterCard({
   character: c,
+  onEdit,
   onDuplicate,
   onDelete,
 }: {
   character: Character;
+  onEdit: () => void;
   onDuplicate: () => void;
   onDelete: () => void;
 }) {
@@ -200,10 +214,16 @@ export function CharacterCard({
 
         <div className={styles.actions}>
           {!confirming && (
-            <button type="button" className={ui.button} onClick={onDuplicate}>
-              <LuCopy aria-hidden />
-              Duplicate
-            </button>
+            <>
+              <button type="button" className={ui.button} onClick={onEdit}>
+                <LuPencil aria-hidden />
+                Edit
+              </button>
+              <button type="button" className={ui.button} onClick={onDuplicate}>
+                <LuCopy aria-hidden />
+                Duplicate
+              </button>
+            </>
           )}
           <button
             type="button"

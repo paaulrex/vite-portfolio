@@ -24,16 +24,21 @@ describe("character creator page", () => {
 
   it("shows a loading note in each section until the content arrives", () => {
     const html = page();
-    expect(text(html).match(/Loading the content…/g)).toHaveLength(2);
+    expect(text(html).match(/Loading the content…/g)).toHaveLength(3);
     expect(html).not.toContain('type="search"');
     expect(html).not.toContain("Strict random");
+    expect(html).not.toContain("Character name");
   });
 
-  it("puts the saved characters before the content search", () => {
+  it("puts the creator first, then the saved characters, then the search", () => {
     const headings = [...page().matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map(
       ([, heading]) => heading,
     );
-    expect(headings).toEqual(["Saved characters", "Browse the content"]);
+    expect(headings).toEqual([
+      "Create a character",
+      "Saved characters",
+      "Browse the content",
+    ]);
   });
 
   it("shows the search, with a count on every filter, once the content is in", () => {
@@ -56,6 +61,15 @@ describe("character creator page", () => {
     expect(input).toContain('aria-label="Search the content"');
   });
 
+  it("opens the creator on a new character's name once the content is in", () => {
+    const shown = text(page());
+    expect(shown).toContain("New character Level 1");
+    expect(shown).toContain("Character name");
+    expect(shown.indexOf("Character name")).toBeLessThan(
+      shown.indexOf("Pure random"),
+    );
+  });
+
   it("offers both random modes once the content is in", () => {
     const shown = text(page());
     expect(shown).toContain("Pure random");
@@ -64,7 +78,9 @@ describe("character creator page", () => {
   });
 
   it("opens with the first result chosen and shown in full", () => {
-    const html = page();
+    // Only the search section, since the creator has radios and buttons too.
+    const whole = page();
+    const html = whole.slice(whole.indexOf("Browse the content"));
     const first = [...seedFromFiles().races].sort((a, b) =>
       a.name.localeCompare(b.name),
     )[0];
