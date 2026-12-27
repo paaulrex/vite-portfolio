@@ -18,7 +18,7 @@ export const PRESETS: Record<
     spellTags: ["damage"],
   },
   Skirmisher: {
-    blurb: "Hits, moves and is never where the enemy wants.",
+    blurb: "Hits, moves, and is never where the enemy wants.",
     skills: ["acrobatics", "stealth", "perception"],
     spellTags: ["damage", "utility"],
   },
@@ -33,7 +33,7 @@ export const PRESETS: Record<
     spellTags: ["utility"],
   },
   Scout: {
-    blurb: "Ranges ahead, spots danger and finds the way.",
+    blurb: "Ranges ahead, spots danger, and finds the way.",
     skills: ["stealth", "perception", "survival", "nature"],
     spellTags: ["utility"],
   },

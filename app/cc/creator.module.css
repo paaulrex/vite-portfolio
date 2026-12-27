@@ -102,11 +102,6 @@
   font-weight: 500;
 }
 
-.soon {
-  margin-top: 0.25rem;
-  color: var(--text-muted);
-}
-
 .foot {
   display: flex;
   justify-content: space-between;

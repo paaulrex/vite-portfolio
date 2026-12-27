@@ -1,14 +1,22 @@
 import { useId, useState, type ReactNode } from "react";
 import { LuCheck } from "react-icons/lu";
 
+import { formatModifier } from "./abilities";
 import {
   catalog,
+  classSkillOptions,
   equipmentInGroup,
+  expertiseCounts,
   getBg,
   getClass,
   getEquipment,
   getRace,
+  getSkill,
+  getSpell,
   purchaseableEquipment,
+  spellBudget,
+  spellLists,
+  spellOptions,
 } from "./catalog";
 import type { Character } from "./character";
 import { ContentDetail } from "./content-detail";
@@ -25,8 +33,17 @@ import {
   setRace,
   setSizeChoice,
   setToolChoice,
+  toggleExpertise,
+  toggleSkill,
+  toggleSpell,
 } from "./progress";
 import { KIND_NAMES, type Entry } from "./search";
+import {
+  armorStealthDisadvantage,
+  derived,
+  skillRows,
+  spellDerived,
+} from "./sheets";
 import styles from "./steps.module.css";
 import ui from "./ui.module.css";
 
@@ -38,9 +55,9 @@ export type StepProps = {
 const joined = (parts: (string | false)[]) =>
   parts.filter(Boolean).join(" \u00b7 ");
 
-type Choice<T extends string> = { id: T; name: string; meta?: string };
+export type Choice<T extends string> = { id: T; name: string; meta?: string };
 
-function Choices<T extends string>({
+export function Choices<T extends string>({
   legend,
   choices,
   chosen,
@@ -416,6 +433,299 @@ export function EquipmentStep({ character, onChange }: StepProps) {
           </ul>
         )}
       </section>
+    </>
+  );
+}
+
+export const andList = (items: string[]) =>
+  items.length < 3
+    ? items.join(" and ")
+    : `${items.slice(0, -1).join(", ")}, and ${items.at(-1)}`;
+
+function Picks({
+  legend,
+  choices,
+  picked,
+  max,
+  note,
+  onToggle,
+}: {
+  legend: string;
+  choices: Choice<string>[];
+  picked: readonly string[];
+  max: number;
+  note?: string;
+  onToggle: (id: string) => void;
+}) {
+  const count = choices.filter((choice) => picked.includes(choice.id)).length;
+  const full = count >= max;
+  return (
+    <fieldset className={styles.choices}>
+      <legend className={styles.legend}>{legend}</legend>
+      <div className={styles.tiles}>
+        {choices.map((choice) => {
+          const on = picked.includes(choice.id);
+          return (
+            <label key={choice.id} className={styles.tile}>
+              <input
+                type="checkbox"
+                className={styles.radio}
+                checked={on}
+                disabled={!on && full}
+                onChange={() => onToggle(choice.id)}
+              />
+              <span className={styles.tileName}>{choice.name}</span>
+              {choice.meta && (
+                <span className={styles.tileMeta}>{choice.meta}</span>
+              )}
+              {on && <LuCheck aria-hidden className={styles.check} />}
+            </label>
+          );
+        })}
+      </div>
+      <p className={styles.tally} aria-live="polite">
+        {count} of {max} picked
+        {full && ". Clear one to pick another."}
+      </p>
+      {note && <p className={styles.hint}>{note}</p>}
+    </fieldset>
+  );
+}
+
+export function Aside({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  const id = useId();
+  return (
+    <section className={styles.aside} aria-labelledby={id}>
+      <h4 id={id} className={styles.legend}>
+        {title}
+      </h4>
+      {children}
+    </section>
+  );
+}
+
+export function Figure({
+  label,
+  value,
+  from,
+}: {
+  label: string;
+  value: number | string | undefined;
+  from: string;
+}) {
+  return (
+    <div>
+      <dt>{label}</dt>
+      <dd className={styles.value}>{value ?? "\u2014"}</dd>
+      <dd className={styles.from}>{from}</dd>
+    </div>
+  );
+}
+
+export function SkillsStep({ character, onChange }: StepProps) {
+  const cls = getClass(character.classId);
+  const bg = getBg(character.backgroundId);
+  if (!cls || !bg) {
+    return <p className={styles.intro}>Pick a class and a background first.</p>;
+  }
+
+  const max = cls.skillChoices.count;
+  const experts = expertiseCounts(cls, character.level);
+  const d = derived(character);
+  const stealth = armorStealthDisadvantage(character);
+  const granted = bg.skillIds.map((id) => getSkill(id)?.name ?? id);
+  const tile = (id: string) => ({
+    id,
+    name: getSkill(id)?.name ?? id,
+    meta: getSkill(id)?.ability,
+  });
+  const trained = catalog.skills
+    .map((skill) => skill.id)
+    .filter(
+      (id) =>
+        bg.skillIds.includes(id) || character.proficientSkillIds.includes(id),
+    );
+
+  return (
+    <>
+      <p className={styles.intro}>
+        Your {bg.name} background already trains you in {andList(granted)}, so
+        they’re left off the list. Pick {max} more from the {cls.name} list.
+      </p>
+      <div className={styles.withAside}>
+        <div className={styles.stack}>
+          <Picks
+            legend={`${cls.name} skills`}
+            choices={classSkillOptions(cls, bg).map(tile)}
+            picked={character.proficientSkillIds}
+            max={max}
+            onToggle={(id) => onChange(toggleSkill(character, id, max))}
+          />
+          {experts > 0 && (
+            <Picks
+              legend="Expertise"
+              choices={trained.map(tile)}
+              picked={character.expertiseIds}
+              max={experts}
+              note={`Expertise doubles your proficiency bonus on a skill, so ${formatModifier(d.proficiencyBonus)} becomes ${formatModifier(d.proficiencyBonus * 2)}.`}
+              onToggle={(id) =>
+                onChange(toggleExpertise(character, id, experts))
+              }
+            />
+          )}
+        </div>
+
+        <Aside title="Skill bonuses">
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th scope="col">Skill</th>
+                <th scope="col">Bonus</th>
+              </tr>
+            </thead>
+            <tbody>
+              {skillRows(character).map((row) => (
+                <tr
+                  key={row.id}
+                  className={row.source ? undefined : styles.untrained}
+                >
+                  <th scope="row">
+                    <span className={styles.cellName}>{row.name}</span>
+                    <span className={styles.cellMeta}>
+                      {joined([
+                        row.ability,
+                        row.source?.label ?? false,
+                        row.source?.expert === true && "Expertise",
+                        row.stealthDisadvantage && "Disadvantage",
+                      ])}
+                    </span>
+                  </th>
+                  <td>
+                    {row.bonus === undefined
+                      ? "\u2014"
+                      : formatModifier(row.bonus)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <dl className={styles.stats}>
+            <Figure
+              label="Passive Perception"
+              value={d.passivePerception}
+              from="10 + Perception"
+            />
+          </dl>
+          {stealth && (
+            <p className={styles.hint}>
+              {stealth} gives disadvantage on Stealth checks.
+            </p>
+          )}
+        </Aside>
+      </div>
+    </>
+  );
+}
+
+export function SpellsStep({ character, onChange }: StepProps) {
+  const cls = getClass(character.classId);
+  const bg = getBg(character.backgroundId);
+  const options = spellOptions(cls, bg);
+  if (options.length === 0) {
+    return <p className={styles.intro}>This character doesn’t cast spells.</p>;
+  }
+
+  const budget = spellBudget(cls, bg);
+  const lists = spellLists(cls, bg).map((id) => getClass(id)?.name ?? id);
+  const magic = spellDerived(character);
+  const ability = magic.ability ?? "ability";
+  const last = getSpell(character.spellIds.at(-1) ?? "");
+  const groups = [
+    {
+      legend: "Cantrips",
+      one: "cantrip",
+      spells: options.filter((spell) => spell.level === 0),
+      max: budget.cantrips,
+    },
+    {
+      legend: "1st-level spells",
+      one: "1st-level spell",
+      spells: options.filter((spell) => spell.level > 0),
+      max: budget.prepared,
+    },
+  ].filter((group) => group.max > 0 && group.spells.length > 0);
+
+  return (
+    <>
+      <p className={styles.intro}>
+        Your spells come from the {andList(lists)}{" "}
+        {lists.length === 1 ? "list" : "lists"}. Pick{" "}
+        {andList(
+          groups.map(
+            (g) => `${g.max} ${g.max === 1 ? g.one : g.legend.toLowerCase()}`,
+          ),
+        )}
+        .
+      </p>
+      <div className={styles.withAside}>
+        <div className={styles.stack}>
+          {groups.map((group) => (
+            <Picks
+              key={group.legend}
+              legend={group.legend}
+              choices={group.spells.map((spell) => ({
+                id: spell.id,
+                name: spell.name,
+                meta: joined([
+                  spell.school,
+                  spell.concentration && "Concentration",
+                ]),
+              }))}
+              picked={character.spellIds}
+              max={group.max}
+              onToggle={(id) => onChange(toggleSpell(character, id))}
+            />
+          ))}
+        </div>
+
+        <div className={styles.stack}>
+          <Aside title="Worked out for you">
+            <dl className={styles.stats}>
+              <Figure
+                label="Spell save DC"
+                value={magic.saveDC}
+                from={`8 + proficiency + ${ability}`}
+              />
+              <Figure
+                label="Spell attack"
+                value={
+                  magic.attackBonus === undefined
+                    ? undefined
+                    : formatModifier(magic.attackBonus)
+                }
+                from={`Proficiency + ${ability}`}
+              />
+              {magic.slots > 0 && (
+                <Figure
+                  label="1st-level slots"
+                  value={magic.slots}
+                  from={`${cls?.name} table`}
+                />
+              )}
+            </dl>
+          </Aside>
+          <Chosen
+            entry={last ? { kind: "spells", value: last } : null}
+            empty="Pick a spell to read what it does here."
+          />
+        </div>
+      </div>
     </>
   );
 }

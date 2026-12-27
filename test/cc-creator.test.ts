@@ -136,6 +136,24 @@ describe("creator", () => {
     }
   });
 
+  it("opens the last three steps on their own panels", () => {
+    const caster = strictRandom("Caster", seeded(2));
+    const panels = {
+      attributes: "Method",
+      skills: "Skill bonuses",
+      spells: "Cantrips",
+    };
+    for (const [step, mark] of Object.entries(panels)) {
+      const html = creator({
+        ...caster,
+        completedSteps: caster.completedSteps.filter((id) => id !== step),
+      });
+      expect(heading(html)).toBe(STEPS.find((s) => s.id === step)?.label);
+      expect(text(html)).toContain(mark);
+      expect(text(html)).not.toContain("next update");
+    }
+  });
+
   it("keeps Continue off until the step is done", () => {
     const named = completeStep(setName(createDraft(), "Ash"), "name");
     const html = creator(named);

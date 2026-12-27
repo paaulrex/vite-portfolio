@@ -19,17 +19,23 @@ import {
   EquipmentStep,
   NameStep,
   RaceStep,
+  SkillsStep,
+  SpellsStep,
   type StepProps,
 } from "./steps";
 import { useCharacters } from "./store";
 import ui from "./ui.module.css";
+import { AttributeStep } from "./attributes";
 
-const PANELS: Partial<Record<StepId, (props: StepProps) => ReactElement>> = {
+const PANELS: Record<StepId, (props: StepProps) => ReactElement> = {
   name: NameStep,
   race: RaceStep,
   class: ClassStep,
   background: BackgroundStep,
   equipment: EquipmentStep,
+  attributes: AttributeStep,
+  skills: SkillsStep,
+  spells: SpellsStep,
 };
 
 export function Creator({ start }: { start?: Character }) {
@@ -137,11 +143,7 @@ export function Creator({ start }: { start?: Character }) {
         <h3 id={headingId} ref={heading} tabIndex={-1} className={styles.title}>
           {STEPS.find((s) => s.id === step)?.label}
         </h3>
-        {Panel ? (
-          <Panel character={draft} onChange={setDraft} />
-        ) : (
-          <p className={styles.soon}>This step arrives in the next update.</p>
-        )}
+        <Panel character={draft} onChange={setDraft} />
       </section>
 
       <div className={styles.foot}>
