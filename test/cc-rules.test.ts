@@ -15,7 +15,7 @@ import {
   setBackground,
   setClass,
 } from "../app/cc/progress";
-import { attackRows, spellDerived } from "../app/cc/sheets";
+import { attackRows, derived, spellDerived } from "../app/cc/sheets";
 import { seedFromFiles } from "./cc-content";
 
 seedFromFiles();
@@ -120,5 +120,59 @@ describe("tool choices", () => {
     expect(isStepValid("background", { ...c, toolChoiceId: "lute" })).toBe(
       true,
     );
+  });
+});
+
+describe("armor class", () => {
+  // DEX 16 (+3), CON 12 (+1), WIS 12 (+1), and nothing owned yet.
+  const ac = (c: Character, ...items: string[]) =>
+    derived({ ...c, purchasedItemIds: items }).armorClass;
+
+  it("is 10 + DEX in no armor, and the best armor owned otherwise", () => {
+    const warden = character("warden", "soldier");
+    expect(ac(warden)).toBe(13);
+    expect(ac(warden, "leather-coat")).toBe(14);
+    expect(ac(warden, "half-plate")).toBe(17);
+    expect(ac(warden, "leather-coat", "chain-mail")).toBe(16);
+  });
+
+  it("adds one shield, however many are owned", () => {
+    const warden = character("warden", "soldier");
+    expect(ac(warden, "shield")).toBe(15);
+    expect(ac(warden, "shield", "shield")).toBe(15);
+  });
+
+  it("gives Bulwark +1 only in armor", () => {
+    const bulwark = {
+      ...character("warden", "soldier"),
+      fightingStyleId: "bulwark",
+    };
+    expect(ac(bulwark)).toBe(13);
+    expect(ac(bulwark, "chain-mail")).toBe(17);
+    expect(ac(bulwark, "chain-mail", "shield")).toBe(19);
+  });
+
+  it("lets a Vanguard add CON in no armor, shield and all", () => {
+    const vanguard = character("vanguard", "soldier");
+    expect(ac(vanguard)).toBe(14);
+    expect(ac(vanguard, "shield")).toBe(16);
+    expect(ac(vanguard, "chain-mail")).toBe(16);
+    expect(ac(vanguard, "leather-coat")).toBe(14);
+  });
+
+  it("lets an Adept add WIS, but only with no armor and no shield", () => {
+    const adept = character("adept", "soldier");
+    expect(ac(adept)).toBe(14);
+    // 10 + DEX + a shield beats 10 + DEX + WIS by one.
+    expect(ac(adept, "shield")).toBe(15);
+    expect(
+      ac(
+        {
+          ...adept,
+          abilities: { ...adept.abilities, base: { ...SCORES, WIS: 18 } },
+        },
+        "shield",
+      ),
+    ).toBe(17);
   });
 });

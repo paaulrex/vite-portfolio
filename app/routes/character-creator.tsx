@@ -7,6 +7,7 @@ import { Creator } from "~/cc/creator";
 import { useCatalog, type CatalogState } from "~/cc/load";
 import { SavedCharacters } from "~/cc/saved-characters";
 import { SearchPanel } from "~/cc/search-panel";
+import { SheetPanel } from "~/cc/sheet";
 import styles from "~/components/project.module.css";
 import type { Route } from "./+types/character-creator";
 
@@ -72,6 +73,18 @@ export default function CharacterCreator() {
               setEditing(({ n }) => ({ n: n + 1, character }))
             }
           />
+        </Loaded>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Character sheet</h2>
+        <p className={styles.text}>
+          Every finished character gets a sheet laid out like the paper one,
+          with each number worked out from its JSON. Print it, or save it as a
+          PDF.
+        </p>
+        <Loaded content={content}>
+          <SheetPanel />
         </Loaded>
       </section>
 

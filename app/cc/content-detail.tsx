@@ -69,14 +69,14 @@ const names = (
   get: (id: string) => { name: string } | undefined,
 ) => ids.map((id) => get(id)?.name ?? id).join(", ");
 
-function armorTraining(kinds: ArmorKind[]): string {
+export function armorTraining(kinds: ArmorKind[]): string {
   const armor = kinds.filter((kind) => kind !== "shield");
   const parts = armor.length > 0 ? [`${sentence(armor)} armor`] : [];
   if (kinds.includes("shield")) parts.push("shields");
   return parts.length > 0 ? capitalize(parts.join(" and ")) : "None";
 }
 
-function weaponTraining({ simple, martial }: WeaponTraining): string {
+export function weaponTraining({ simple, martial }: WeaponTraining): string {
   const parts: string[] = [];
   if (simple) parts.push("simple weapons");
   if (martial === true) parts.push("martial weapons");

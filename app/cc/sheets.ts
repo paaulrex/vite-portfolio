@@ -1,4 +1,4 @@
-import type { Ability, Character } from "./character";
+import type { Ability, AbilityScores, Character } from "./character";
 import {
   ABILITIES,
   abilityModifier,
@@ -166,28 +166,50 @@ export function armorStealthDisadvantage(c: Character): string | null {
   return null;
 }
 
-/** Armor sets a base Armor Class (AC) rating and a shield adds to it. */
+/** Classes that defend well in no armor: 10 + DEX + this ability, and whether a
+ * shield still adds to it. */
+const UNARMORED: Partial<
+  Record<string, { ability: Ability; shield: boolean }>
+> = {
+  vanguard: { ability: "CON", shield: true },
+  adept: { ability: "WIS", shield: false },
+};
 
-function armorClass(c: Character, dexMod: number): number {
-  let base = 10 + dexMod;
-  let bonus = 0;
+/** The best Armor Class (AC) the character's gear allows. It tries no armor,
+ * each armor it owns, and its class's unarmored defense, then adds a shield
+ * where one is allowed, and 1 in armor for the Bulwark style. */
+function armorClass(
+  c: Character,
+  totals: Partial<AbilityScores>,
+  dexMod: number,
+): number {
+  const owned = ownedItemIds(c).flatMap((id) => getEquipment(id)?.armor ?? []);
+  const shield = Math.max(
+    0,
+    ...owned.filter((a) => a.kind === "shield").map((a) => a.base),
+  );
+  const bulwark = c.fightingStyleId === "bulwark" ? 1 : 0;
 
-  for (const id of ownedItemIds(c)) {
-    const armor = catalog.equipment.find((eq) => eq.id === id)?.armor;
-    if (!armor) continue;
-
-    if (armor.base < 10) {
-      bonus += armor.base;
-      continue;
-    }
-    const dex = armor.addDex
-      ? armor.capDex === null
+  const options = [{ ac: 10 + dexMod, shield: true }];
+  for (const armor of owned) {
+    if (armor.kind === "shield") continue;
+    const dex = !armor.addDex
+      ? 0
+      : armor.capDex === null
         ? dexMod
-        : Math.min(dexMod, armor.capDex)
-      : 0;
-    base = Math.max(base, armor.base + dex);
+        : Math.min(dexMod, armor.capDex);
+    options.push({ ac: armor.base + dex + bulwark, shield: true });
   }
-  return base + bonus;
+
+  const unarmored = c.classId ? UNARMORED[c.classId] : undefined;
+  const score = unarmored && totals[unarmored.ability];
+  if (unarmored && score !== undefined) {
+    options.push({
+      ac: 10 + dexMod + abilityModifier(score),
+      shield: unarmored.shield,
+    });
+  }
+  return Math.max(...options.map((o) => o.ac + (o.shield ? shield : 0)));
 }
 
 export type SavingThrow = {
@@ -226,7 +248,8 @@ export function derived(c: Character): Derived {
     speed: race?.speed,
     size: race ? (c.sizeChoice ?? race.sizes[0]) : undefined,
     hitPoints: cls && conMod !== undefined ? cls.hitDie + conMod : undefined,
-    armorClass: dexMod === undefined ? undefined : armorClass(c, dexMod),
+    armorClass:
+      dexMod === undefined ? undefined : armorClass(c, totals, dexMod),
     passivePerception: perception === undefined ? undefined : 10 + perception,
     savingThrows: ABILITIES.flatMap((ability) => {
       const score = totals[ability];
