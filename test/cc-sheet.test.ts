@@ -15,7 +15,7 @@ import { createDraft, type Character } from "../app/cc/character";
 import { armorTraining, weaponTraining } from "../app/cc/content-detail";
 import { isComplete, setName } from "../app/cc/progress";
 import { pureRandom, strictRandom } from "../app/cc/random";
-import { CharacterSheet, Sheets } from "../app/cc/sheet";
+import { CharacterSheet, Pager, Sheets } from "../app/cc/sheet";
 import {
   abilityRows,
   attackRows,
@@ -31,8 +31,8 @@ import { render, text } from "./render";
 
 seedFromFiles();
 
-const sheet = (character: Character) =>
-  render(createElement(CharacterSheet, { character }));
+const sheet = (character: Character, page?: number) =>
+  render(createElement(CharacterSheet, { character, page }));
 const sheets = (characters: Character[]) =>
   render(createElement(Sheets, { characters }));
 
@@ -60,6 +60,8 @@ function finishedWhere(test: (c: Character) => boolean): Character {
   }
   throw new Error("No seed gave such a character");
 }
+
+const PAGES = ["Character", "Appearance and backstory", "Spells"];
 
 /** One page of the sheet, by its label, or null if there's no such page. */
 function page(html: string, label: string): string | null {
@@ -109,6 +111,58 @@ describe("sheet panel", () => {
     expect(html).toContain('aria-label="Iselde’s sheet"');
     expect(html).toMatch(/<h3[^>]*>Iselde<\/h3>/);
     expect(pressableText(html, "Print or save as PDF")).toBe(true);
+  });
+
+  it("opens on the first page, in a carousel named for the character", () => {
+    const html = sheets([tank]);
+    expect(html).toMatch(
+      /role="region" aria-roledescription="carousel" aria-label="Brakka’s sheet"/,
+    );
+    expect(text(html)).toContain("Previous Page 1 of 3 · Character Next");
+    expect(pressableText(html, "Previous")).toBe(false);
+    expect(pressableText(html, "Next")).toBe(true);
+    expect(html).toContain('style="--page:0"');
+  });
+});
+
+describe("pager", () => {
+  const pager = (page: number) =>
+    render(createElement(Pager, { page, onMove: () => {} }));
+
+  it("names the page showing, and turns each button off at its end", () => {
+    PAGES.forEach((label, i) => {
+      const html = pager(i);
+      expect(text(html)).toBe(`Previous Page ${i + 1} of 3 · ${label} Next`);
+      expect(html).toMatch(/<p[^>]*aria-live="polite"/);
+      expect(pressableText(html, "Previous")).toBe(i > 0);
+      expect(pressableText(html, "Next")).toBe(i < 2);
+    });
+  });
+});
+
+describe("sheet pages", () => {
+  it("has three pages, and only the one showing can be reached", () => {
+    for (const c of [tank, caster]) {
+      for (const shown of [0, 1, 2]) {
+        const html = sheet(c, shown);
+        expect(html).toContain(`style="--page:${shown}"`);
+        const articles = [...html.matchAll(/<article([^>]*)>/g)].map(
+          ([, attrs]) => attrs,
+        );
+        expect(
+          articles.map((a) => a.match(/aria-label="([^"]*)"/)![1]),
+        ).toEqual(PAGES);
+        articles.forEach((attrs, i) =>
+          expect(/\binert=""/.test(attrs)).toBe(i !== shown),
+        );
+      }
+    }
+  });
+
+  it("leaves the looks and backstory page blank, apart from the name", () => {
+    expect(text(page(sheet(tank), "Appearance and backstory")!)).toBe(
+      "Brakka Character name Age Height Weight Eyes Skin Hair Character appearance Allies & organizations Name Symbol Character backstory Additional features & traits Treasure",
+    );
   });
 });
 
@@ -244,11 +298,13 @@ describe("character sheet", () => {
     expect(shown).toContain(`${getFeat(bg.featId)!.name} ${bg.name}`);
   });
 
-  it("leaves the spells page off for a character with no spells", () => {
+  it("gives a character with no spells a blank spells page", () => {
     expect(tank.spellIds).toEqual([]);
-    const html = sheet(tank);
-    expect(page(html, "Character")).not.toBeNull();
-    expect(page(html, "Spells")).toBeNull();
+    const spells = page(sheet(tank), "Spells")!;
+    expect(text(spells)).toBe(
+      "Spell list Spellcasting ability Spell save DC Spell attack bonus Cantrips 1st-level spells",
+    );
+    expect(spells).not.toContain("<li");
   });
 
   it("gives a caster a page of spells, cantrips first", () => {
@@ -299,6 +355,6 @@ describe("character sheet", () => {
     const blank = setName(createDraft(), "Nobody");
     const shown = text(sheet(blank));
     for (const ability of ABILITIES) expect(shown).toContain(NAMES[ability]);
-    expect(page(sheet(blank), "Spells")).toBeNull();
+    for (const label of PAGES) expect(page(sheet(blank), label)).not.toBeNull();
   });
 });

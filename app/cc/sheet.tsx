@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { LuPrinter } from "react-icons/lu";
+import { useState, type CSSProperties, type ReactNode } from "react";
+import { LuChevronLeft, LuChevronRight, LuPrinter } from "react-icons/lu";
 
 import { formatModifier } from "./abilities";
 import {
@@ -40,6 +40,10 @@ const ABILITY_NAMES: Record<Ability, string> = {
 };
 
 const COINS = ["GP", "SP", "CP"] as const;
+
+const PAGES = ["Character", "Appearance and backstory", "Spells"];
+
+const LOOKS = ["Age", "Height", "Weight", "Eyes", "Skin", "Hair"];
 
 const signed = (n: number | undefined) =>
   n === undefined ? "" : formatModifier(n);
@@ -103,6 +107,7 @@ export function SheetPanel() {
 
 export function Sheets({ characters }: { characters: Character[] }) {
   const [chosenId, setChosenId] = useState<string | null>(null);
+  const [page, setPage] = useState(0);
   const finished = characters.filter(isComplete).reverse();
   const chosen = finished.find((c) => c.id === chosenId) ?? finished[0];
 
@@ -139,15 +144,53 @@ export function Sheets({ characters }: { characters: Character[] }) {
           Print or save as PDF
         </button>
       </div>
+      <Pager page={page} onMove={setPage} />
       <div
         className={styles.scroll}
         tabIndex={0}
         role="region"
+        aria-roledescription="carousel"
         aria-label={`${nameOf(chosen)}’s sheet`}
       >
-        <CharacterSheet character={chosen} />
+        <div className={styles.viewport}>
+          <CharacterSheet character={chosen} page={page} />
+        </div>
       </div>
     </>
+  );
+}
+
+export function Pager({
+  page,
+  onMove,
+}: {
+  page: number;
+  onMove: (page: number) => void;
+}) {
+  return (
+    <div className={styles.pager}>
+      <button
+        type="button"
+        className={ui.button}
+        disabled={page === 0}
+        onClick={() => onMove(page - 1)}
+      >
+        <LuChevronLeft aria-hidden />
+        Previous
+      </button>
+      <p className={styles.pageName} aria-live="polite">
+        {`Page ${page + 1} of ${PAGES.length} \u00b7 ${PAGES[page]}`}
+      </p>
+      <button
+        type="button"
+        className={ui.button}
+        disabled={page === PAGES.length - 1}
+        onClick={() => onMove(page + 1)}
+      >
+        Next
+        <LuChevronRight aria-hidden />
+      </button>
+    </div>
   );
 }
 
@@ -227,7 +270,13 @@ function SpellCard({ spell }: { spell: Spell }) {
   );
 }
 
-export function CharacterSheet({ character }: { character: Character }) {
+export function CharacterSheet({
+  character,
+  page = 0,
+}: {
+  character: Character;
+  page?: number;
+}) {
   const race = getRace(character.raceId);
   const cls = getClass(character.classId);
   const bg = getBg(character.backgroundId);
@@ -248,8 +297,8 @@ export function CharacterSheet({ character }: { character: Character }) {
   ];
 
   return (
-    <div className={styles.sheet}>
-      <article className={styles.page} aria-label="Character">
+    <div className={styles.sheet} style={{ "--page": page } as CSSProperties}>
+      <article className={styles.page} aria-label={PAGES[0]} inert={page !== 0}>
         <header className={styles.head}>
           <div className={styles.banner}>
             <h3 className={styles.name}>{nameOf(character)}</h3>
@@ -463,65 +512,95 @@ export function CharacterSheet({ character }: { character: Character }) {
         </div>
       </article>
 
-      {spells.length > 0 && (
-        <article
-          className={`${styles.page} ${styles.spellsPage}`}
-          aria-label="Spells"
-        >
-          <header className={styles.head}>
-            <div className={styles.banner}>
-              <p className={styles.name}>{andList(lists)}</p>
-              <span className={styles.label}>
-                {lists.length === 1 ? "Spell list" : "Spell lists"}
+      <article className={styles.page} aria-label={PAGES[1]} inert={page !== 1}>
+        <header className={styles.head}>
+          <div className={styles.banner}>
+            <p className={styles.name}>{nameOf(character)}</p>
+            <span className={styles.label}>Character name</span>
+          </div>
+          <div className={styles.fields}>
+            {LOOKS.map((label) => (
+              <Field key={label} label={label} />
+            ))}
+          </div>
+        </header>
+
+        <div className={styles.story}>
+          <Box label="Character appearance" className={styles.appearance} />
+          <Box label="Allies & organizations" className={styles.allies}>
+            <div className={styles.symbol}>
+              <span className={styles.label}>Name</span>
+              <span className={styles.symbolName} />
+              <span className={styles.symbolArt} />
+              <span className={`${styles.label} ${styles.symbolCaption}`}>
+                Symbol
               </span>
             </div>
-            <div className={styles.headStats}>
-              <div className={styles.headStat}>
-                <span className={styles.statBox}>
-                  {magic.ability && ABILITY_NAMES[magic.ability]}
-                </span>
-                <span className={styles.label}>Spellcasting ability</span>
-              </div>
-              <div className={styles.headStat}>
-                <span className={styles.statBox}>{magic.saveDC}</span>
-                <span className={styles.label}>Spell save DC</span>
-              </div>
-              <div className={styles.headStat}>
-                <span className={styles.statBox}>
-                  {signed(magic.attackBonus)}
-                </span>
-                <span className={styles.label}>Spell attack bonus</span>
-              </div>
-              {magic.slots > 0 && (
-                <div className={styles.headStat}>
-                  <span className={styles.statBox}>
-                    {magic.slots}
-                    <Marks count={magic.slots} />
-                  </span>
-                  <span className={styles.label}>1st-level slots</span>
-                </div>
-              )}
-            </div>
-          </header>
+          </Box>
+          <Box label="Character backstory" className={styles.backstory} />
+          <Box
+            label="Additional features & traits"
+            className={styles.additional}
+          />
+          <Box label="Treasure" className={styles.treasure} />
+        </div>
+      </article>
 
-          {[0, 1].map((level) => {
-            const shown = spells.filter((spell) => spell.level === level);
-            if (shown.length === 0) return null;
-            return (
-              <section key={level}>
-                <h4 className={styles.group}>
-                  {level === 0 ? "Cantrips" : "1st-level spells"}
-                </h4>
+      <article className={styles.page} aria-label={PAGES[2]} inert={page !== 2}>
+        <header className={styles.head}>
+          <div className={styles.banner}>
+            <p className={styles.name}>{andList(lists)}</p>
+            <span className={styles.label}>
+              {lists.length > 1 ? "Spell lists" : "Spell list"}
+            </span>
+          </div>
+          <div className={styles.headStats}>
+            <div className={styles.headStat}>
+              <span className={styles.statBox}>
+                {magic.ability && ABILITY_NAMES[magic.ability]}
+              </span>
+              <span className={styles.label}>Spellcasting ability</span>
+            </div>
+            <div className={styles.headStat}>
+              <span className={styles.statBox}>{magic.saveDC}</span>
+              <span className={styles.label}>Spell save DC</span>
+            </div>
+            <div className={styles.headStat}>
+              <span className={styles.statBox}>
+                {signed(magic.attackBonus)}
+              </span>
+              <span className={styles.label}>Spell attack bonus</span>
+            </div>
+            {magic.slots > 0 && (
+              <div className={styles.headStat}>
+                <span className={styles.statBox}>
+                  {magic.slots}
+                  <Marks count={magic.slots} />
+                </span>
+                <span className={styles.label}>1st-level slots</span>
+              </div>
+            )}
+          </div>
+        </header>
+
+        {[0, 1].map((level) => {
+          const shown = spells.filter((spell) => spell.level === level);
+          return (
+            <section key={level}>
+              <h4 className={styles.group}>
+                {level === 0 ? "Cantrips" : "1st-level spells"}
+              </h4>
+              {shown.length > 0 && (
                 <ul className={styles.spells}>
                   {shown.map((spell) => (
                     <SpellCard key={spell.id} spell={spell} />
                   ))}
                 </ul>
-              </section>
-            );
-          })}
-        </article>
-      )}
+              )}
+            </section>
+          );
+        })}
+      </article>
     </div>
   );
 }
