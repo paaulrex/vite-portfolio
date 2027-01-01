@@ -1,0 +1,309 @@
+/* The hit point simulator: the meter and the form on the left, the session's
+ * log on the right, one above the other on a phone. */
+
+.toolbar {
+  margin-top: 1.5rem;
+}
+
+.empty {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.sim {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+@media (min-width: 48rem) {
+  .sim {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    padding: 1.25rem;
+  }
+
+  .foot {
+    grid-column: 1 / -1;
+  }
+}
+
+.main {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.meter,
+.log {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg);
+}
+
+.meter {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+/* Dice read d8, not D8. */
+.die {
+  text-transform: none;
+}
+
+.muted {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Meter */
+
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+
+.current {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.max {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+}
+
+.temp {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.small {
+  width: 2.75rem;
+  padding: 0;
+}
+
+.tempValue {
+  min-width: 2ch;
+  font-weight: 600;
+  text-align: center;
+}
+
+.bar {
+  height: 0.625rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--rule);
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}
+
+.down {
+  font-size: 0.875rem;
+  color: var(--accent-text);
+}
+
+/* Take damage or heal */
+
+.modes {
+  display: inline-flex;
+  justify-self: start;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.625rem;
+}
+
+.mode {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.mode:hover {
+  color: var(--text);
+}
+
+.mode[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.rest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 0.75rem;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.input {
+  width: 8rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  font-size: 1rem;
+}
+
+.dice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dice .eyebrow {
+  flex-basis: 100%;
+}
+
+.chip {
+  min-width: 3rem;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--border-hover);
+}
+
+.apply {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.preview {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.preview strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Log */
+
+.entries {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.entries li {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.875rem;
+}
+
+.delta {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.loss {
+  color: var(--accent-text);
+}
+
+/* At the bottom of the log while the list is short. */
+.note {
+  margin-top: auto;
+  font-size: 0.8125rem;
+  color: var(--text-subtle);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}

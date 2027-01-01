@@ -24,13 +24,13 @@ describe("character creator page", () => {
 
   it("shows a loading note in each section until the content arrives", () => {
     const html = page();
-    expect(text(html).match(/Loading the content…/g)).toHaveLength(4);
+    expect(text(html).match(/Loading the content…/g)).toHaveLength(5);
     expect(html).not.toContain('type="search"');
     expect(html).not.toContain("Strict random");
     expect(html).not.toContain("Character name");
   });
 
-  it("puts the creator first, then the saved characters, the sheet, and the search", () => {
+  it("puts the creator first, then the saved characters, the sheet, the simulator, and the search", () => {
     const headings = [...page().matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map(
       ([, heading]) => heading,
     );
@@ -38,6 +38,7 @@ describe("character creator page", () => {
       "Create a character",
       "Saved characters",
       "Character sheet",
+      "Hit point simulator",
       "Browse the content",
     ]);
   });

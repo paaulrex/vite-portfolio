@@ -8,6 +8,7 @@ import { useCatalog, type CatalogState } from "~/cc/load";
 import { SavedCharacters } from "~/cc/saved-characters";
 import { SearchPanel } from "~/cc/search-panel";
 import { SheetPanel } from "~/cc/sheet";
+import { HpPanel } from "~/cc/hp-simulator";
 import styles from "~/components/project.module.css";
 import type { Route } from "./+types/character-creator";
 
@@ -85,6 +86,18 @@ export default function CharacterCreator() {
         </p>
         <Loaded content={content}>
           <SheetPanel />
+        </Loaded>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Hit point simulator</h2>
+        <p className={styles.text}>
+          Put a finished character through a fight. Take damage, let temporary
+          hit points soak it, heal, and spend hit dice on a short rest. Every
+          step is logged, so you can undo it. Nothing here is saved.
+        </p>
+        <Loaded content={content}>
+          <HpPanel />
         </Loaded>
       </section>
 
