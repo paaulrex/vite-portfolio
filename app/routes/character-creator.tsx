@@ -12,13 +12,16 @@ import { HpPanel } from "~/cc/hp-simulator";
 import styles from "~/components/project.module.css";
 import type { Route } from "./+types/character-creator";
 
+const CREDIT =
+  "The full app, Adventurer’s Forge, was a team capstone with Kaz I., Lucas V., and Jafreen R. I built most of its React frontend and some of its FastAPI backend. The rest of the team built most of the backend and some of the frontend.";
+
 export function meta({}: Route.MetaArgs) {
   return [
     { title: "Character creator | Paul De Silos" },
     {
       name: "description",
       content:
-        "A lightweight build of a full-stack tabletop RPG character creator. Browse its races, classes, spells, and monsters in your browser.",
+        "A lightweight build of a full-stack tabletop RPG character creator. Build a character or roll a random one, print its sheet, and put it through a fight, all in your browser.",
     },
   ];
 }
@@ -38,7 +41,7 @@ export default function CharacterCreator() {
 
       <header className={styles.intro}>
         <p className={styles.eyebrow}>
-          Master&rsquo;s program capstone &middot; Team project
+          Software Engineering Capstone &middot; Team project
         </p>
         <h1 className={styles.title}>Character creator</h1>
         <p className={styles.lede}>
@@ -46,6 +49,7 @@ export default function CharacterCreator() {
           lightweight build of the actual app, only showcasing the vital parts.
           Everything runs in your browser.
         </p>
+        <p className={styles.credit}>{CREDIT}</p>
       </header>
 
       <section className={styles.section}>

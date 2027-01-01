@@ -90,7 +90,7 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
-/** The saved characters, kepy in step across components and tabs. Emply while
+/** The saved characters, kept in step across components and tabs. Empty while
  * prerendering, since there is no localStorage on the server. */
 export function useCharacters() {
   const characters = useSyncExternalStore(subscribe, snapshot, () => NONE);

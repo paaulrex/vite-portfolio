@@ -261,7 +261,7 @@
     "actions": [{ "name": "Bite", "desc": "*Melee Attack:* +5 to hit, reach 5 ft. *Hit:* 10 (2d6 + 3) piercing damage plus 7 (2d6) poison damage." }]
   },
   {
-    "id": "sworn-knight", "name": "Sworn Knight", "summary": "A plate-clad warrior bound by an oath to a lord, a cause or a temple.", "size": "Medium", "kind": "Humanoid", "challenge": "3",
+    "id": "sworn-knight", "name": "Sworn Knight", "summary": "A plate-clad warrior bound by an oath to a lord, a cause, or a temple.", "size": "Medium", "kind": "Humanoid", "challenge": "3",
     "ac": 18, "acNote": "plate armor", "hp": 52, "hitDice": "8d8+16", "speed": "30 ft.",
     "abilities": { "STR": 16, "DEX": 11, "CON": 14, "INT": 11, "WIS": 11, "CHA": 15 },
     "skills": "Athletics +5", "senses": "Passive Perception 10", "languages": "Common",
@@ -288,7 +288,7 @@
     ]
   },
   {
-    "id": "fen-crone", "name": "Fen Crone", "summary": "A wicked old fey of the marshes who bargains, lies and drowns anyone who refuses her.", "size": "Medium", "kind": "Fey", "challenge": "3",
+    "id": "fen-crone", "name": "Fen Crone", "summary": "A wicked old fey of the marshes who bargains, lies, and drowns anyone who refuses her.", "size": "Medium", "kind": "Fey", "challenge": "3",
     "ac": 17, "acNote": "natural armor", "hp": 82, "hitDice": "11d8+33", "speed": "30 ft., swim 30 ft.",
     "abilities": { "STR": 18, "DEX": 12, "CON": 16, "INT": 13, "WIS": 14, "CHA": 14 },
     "skills": "Arcana +3, Deception +4, Perception +4, Stealth +3", "senses": "Darkvision 60 ft., Passive Perception 14", "languages": "Common, Fey",
@@ -319,7 +319,7 @@
     "skills": null, "senses": "Darkvision 60 ft., Passive Perception 10", "languages": "The languages it knew in life",
     "traits": [
       { "name": "Incorporeal", "desc": "The spirit can move through creatures and objects. It takes 5 (1d10) force damage if it ends its turn inside an object." },
-      { "name": "Ghostly Form", "desc": "The spirit resists acid, fire, lightning and thunder damage, and bludgeoning, piercing and slashing damage from nonmagical attacks. It is immune to cold, necrotic and poison damage." }
+      { "name": "Ghostly Form", "desc": "The spirit resists acid, fire, lightning, and thunder damage, and bludgeoning, piercing, and slashing damage from nonmagical attacks. It is immune to cold, necrotic, and poison damage." }
     ],
     "actions": [
       { "name": "Grieving Touch", "desc": "*Melee Attack:* +4 to hit, reach 5 ft. *Hit:* 12 (3d6 + 2) necrotic damage." },
@@ -327,7 +327,7 @@
     ]
   },
   {
-    "id": "stone-sentinel", "name": "Stone Sentinel", "summary": "A carved guardian brought to life to protect a tomb, gate or vault until the end of time.", "size": "Large", "kind": "Construct", "challenge": "4",
+    "id": "stone-sentinel", "name": "Stone Sentinel", "summary": "A carved guardian brought to life to protect a tomb, gate, or vault until the end of time.", "size": "Large", "kind": "Construct", "challenge": "4",
     "ac": 16, "acNote": "natural armor", "hp": 85, "hitDice": "9d10+36", "speed": "25 ft.",
     "abilities": { "STR": 20, "DEX": 9, "CON": 18, "INT": 3, "WIS": 10, "CHA": 1 },
     "skills": null, "senses": "Darkvision 60 ft., Passive Perception 10", "languages": "Understands its creator’s language but can’t speak",
@@ -371,7 +371,7 @@
     "skills": "Perception +6", "senses": "Darkvision 60 ft., Passive Perception 16", "languages": "None",
     "traits": [
       { "name": "Many Heads", "desc": "The hydra has five heads. Whenever it takes 25 or more damage in a single turn, one head dies. At the end of its turn, it grows two heads for each head that died since its last turn, unless it took fire damage. It dies if all its heads die." },
-      { "name": "Wakeful", "desc": "While the hydra sleeps, at least one head is awake. It has advantage on saves against being Blinded, Charmed, Deafened, Frightened, Stunned or knocked Unconscious." }
+      { "name": "Wakeful", "desc": "While the hydra sleeps, at least one head is awake. It has advantage on saves against being Blinded, Charmed, Deafened, Frightened, Stunned, or knocked Unconscious." }
     ],
     "actions": [
       { "name": "Multiattack", "desc": "The hydra makes as many Bite attacks as it has heads." },

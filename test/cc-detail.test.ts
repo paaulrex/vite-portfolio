@@ -32,7 +32,9 @@ describe("content detail", () => {
 
   it("spells out a class's training and spellcasting", () => {
     const warden = shown("classes", "warden");
-    expect(warden).toContain("Armor Light, medium and heavy armor and shields");
+    expect(warden).toContain(
+      "Armor Light, medium, and heavy armor and shields",
+    );
     expect(warden).toContain("Weapons Simple weapons and martial weapons");
     expect(warden).toContain("Spellcasting None");
     expect(shown("classes", "duelist")).toContain(
@@ -70,7 +72,7 @@ describe("content detail", () => {
 
   it("names a background's skills, feat and tool", () => {
     const novice = shown("backgrounds", "novice");
-    expect(novice).toContain("Ability scores INT, WIS and CHA");
+    expect(novice).toContain("Ability scores INT, WIS, and CHA");
     expect(novice).toContain("Skills Insight, Religion");
     expect(novice).toContain("Feat Initiate (Votary)");
     expect(shown("backgrounds", "soldier")).toContain(

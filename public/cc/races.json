@@ -2,7 +2,7 @@
   {
     "id": "human",
     "name": "Human",
-    "summary": "Short-lived, restless and everywhere. Humans make up for their brief lives with ambition and an unmatched knack for picking things up.",
+    "summary": "Short-lived, restless, and everywhere. Humans make up for their brief lives with ambition and an unmatched knack for picking things up.",
     "sizes": ["Medium", "Small"],
     "heightHints": { "Medium": "about 4–7 feet tall", "Small": "about 2–4 feet tall" },
     "speed": 30,
@@ -38,7 +38,7 @@
     "traits": [
       { "name": "Hardy Constitution", "desc": "You have resistance to poison damage and advantage on saving throws to avoid or end the Poisoned condition." },
       { "name": "Deep Toughness", "desc": "Your hit point maximum increases by 1, and it increases by 1 again whenever you gain a level." },
-      { "name": "Stone Sense", "desc": "As a bonus action, you sense hollows, seams and worked stone within 60 feet for 10 minutes. You can use this a number of times equal to your proficiency bonus per long rest." }
+      { "name": "Stone Sense", "desc": "As a bonus action, you sense hollows, seams, and worked stone within 60 feet for 10 minutes. You can use this a number of times equal to your proficiency bonus per long rest." }
     ]
   },
   {
@@ -50,14 +50,14 @@
     "speed": 30,
     "darkvisionFt": 60,
     "traits": [
-      { "name": "Clever Mind", "desc": "You have advantage on Intelligence, Wisdom and Charisma saving throws against magic." },
-      { "name": "Tinker", "desc": "You can spend an hour to build a Tiny clockwork toy, fire starter or music box. It works for 8 hours, then falls apart." }
+      { "name": "Clever Mind", "desc": "You have advantage on Intelligence, Wisdom, and Charisma saving throws against magic." },
+      { "name": "Tinker", "desc": "You can spend an hour to build a Tiny clockwork toy, fire starter, or music box. It works for 8 hours, then falls apart." }
     ]
   },
   {
     "id": "orc",
     "name": "Orc",
-    "summary": "Tall, broad and tireless. Orcs prize strength, loyalty and a good fight, and they do not stay down.",
+    "summary": "Tall, broad, and tireless. Orcs prize strength, loyalty, and a good fight, and they do not stay down.",
     "sizes": ["Medium"],
     "heightHints": { "Medium": "about 6–7 feet tall" },
     "speed": 30,
@@ -70,7 +70,7 @@
   {
     "id": "goblin",
     "name": "Goblin",
-    "summary": "Small, sharp-eared and hard to pin down. Goblins survive by being quicker and sneakier than everything bigger than them.",
+    "summary": "Small, sharp-eared, and hard to pin down. Goblins survive by being quicker and sneakier than everything bigger than them.",
     "sizes": ["Small"],
     "heightHints": { "Small": "about 3–4 feet tall" },
     "speed": 30,
@@ -83,7 +83,7 @@
   {
     "id": "tidefolk",
     "name": "Tidefolk",
-    "summary": "Amphibious coastal people with webbed hands and sea-colored skin. Tidefolk are at home in harbors, reefs and storms.",
+    "summary": "Amphibious coastal people with webbed hands and sea-colored skin. Tidefolk are at home in harbors, reefs, and storms.",
     "sizes": ["Medium"],
     "heightHints": { "Medium": "about 5–6 feet tall" },
     "speed": 30,
@@ -111,13 +111,13 @@
   {
     "id": "mossling",
     "name": "Mossling",
-    "summary": "Small plant folk who sprout from old forest floors. Mosslings are patient, kind and very hard to spot among the leaves.",
+    "summary": "Small plant folk who sprout from old forest floors. Mosslings are patient, kind, and very hard to spot among the leaves.",
     "sizes": ["Small"],
     "heightHints": { "Small": "about 2–3 feet tall" },
     "speed": 25,
     "darkvisionFt": null,
     "traits": [
-      { "name": "Leaf Cover", "desc": "You can try to hide when you are only lightly obscured by foliage, mist or rain." },
+      { "name": "Leaf Cover", "desc": "You can try to hide when you are only lightly obscured by foliage, mist, or rain." },
       { "name": "Sunfed", "desc": "An hour in sunlight counts as a meal for you, and you need half as much water as others." },
       { "name": "Root Down", "desc": "As a reaction when something tries to move you or knock you prone, you can take root and ignore it." }
     ]

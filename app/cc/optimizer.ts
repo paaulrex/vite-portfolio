@@ -101,7 +101,7 @@ export function bonusPlacements(
 
 /**
  * A cheaper base score that reaches the same modifier once `bonus` is added, or null if there is none.
- * A score with a cheaper twin wastes points, so the tip flags it and the optimiser never buys it.
+ * A score with a cheaper twin wastes points, so the tip flags it and the optimizer never buys it.
  */
 export function cheaperScore(score: number, bonus = 0): number | null {
   const modifier = abilityModifier(score + bonus);

@@ -50,14 +50,15 @@ export const PROJECTS: Project[] = [
     repo: "https://github.com/paaulrex/image-rec",
   },
   {
-    name: "Adventurer's Forge",
-    course: "Master's program capstone",
+    name: "Character creator",
+    course: "Software Engineering Capstone",
     team: true,
-    blurb: "A full-stack Dungeons & Dragons character creator.",
+    blurb: "Build a character, print its sheet, and put it through a fight.",
     summary:
-      "A full-stack Dungeons & Dragons character creator, with a React frontend and a FastAPI and Redis backend.",
+      "A lightweight build of Adventurer’s Forge, a full-stack character creator for tabletop role-playing games. Build a character or roll a random one, print its sheet, and put it through a fight.",
     tags: ["React", "FastAPI", "Redis"],
     glyph: "triangle",
     to: "/projects/character-creator",
+    repo: "https://github.com/Adventurer-s-Forge",
   },
 ];

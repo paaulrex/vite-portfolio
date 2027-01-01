@@ -2,7 +2,7 @@
   {
     "id": "novice",
     "name": "Novice",
-    "summary": "You grew up in a temple, shrine or monastery, sweeping floors and copying prayers until the rites became second nature.",
+    "summary": "You grew up in a temple, shrine, or monastery, sweeping floors and copying prayers until the rites became second nature.",
     "abilityOptions": ["INT", "WIS", "CHA"],
     "skillIds": ["insight", "religion"],
     "featId": "initiate-votary",
@@ -28,7 +28,7 @@
   {
     "id": "hermit",
     "name": "Hermit",
-    "summary": "You lived alone in the wild for years, tending a garden, listening to the wind and learning what the plants could do.",
+    "summary": "You lived alone in the wild for years, tending a garden, listening to the wind, and learning what the plants could do.",
     "abilityOptions": ["CON", "WIS", "CHA"],
     "skillIds": ["medicine", "survival"],
     "featId": "initiate-wildcaller",
@@ -41,7 +41,7 @@
   {
     "id": "soldier",
     "name": "Soldier",
-    "summary": "You marched, drilled and fought in a company. You know how to follow orders, dig a trench and keep your head when arrows fly.",
+    "summary": "You marched, drilled, and fought in a company. You know how to follow orders, dig a trench, and keep your head when arrows fly.",
     "abilityOptions": ["STR", "DEX", "CON"],
     "skillIds": ["athletics", "intimidation"],
     "featId": "heavy-hitter",
@@ -54,7 +54,7 @@
   {
     "id": "cutpurse",
     "name": "Cutpurse",
-    "summary": "You made your living on the wrong side of the law, lifting purses, picking locks and staying a step ahead of the watch.",
+    "summary": "You made your living on the wrong side of the law, lifting purses, picking locks, and staying a step ahead of the watch.",
     "abilityOptions": ["DEX", "CON", "INT"],
     "skillIds": ["sleight-of-hand", "stealth"],
     "featId": "quick-reflexes",
@@ -67,7 +67,7 @@
   {
     "id": "wayfarer",
     "name": "Wayfarer",
-    "summary": "You grew up on the move, crossing borders and wild country with caravans, herds or just your own two feet.",
+    "summary": "You grew up on the move, crossing borders and wild country with caravans, herds, or just your own two feet.",
     "abilityOptions": ["STR", "DEX", "WIS"],
     "skillIds": ["animal-handling", "survival"],
     "featId": "hardy",
@@ -80,7 +80,7 @@
   {
     "id": "entertainer",
     "name": "Entertainer",
-    "summary": "You worked fairs, taverns and street corners, juggling, tumbling and singing for coin and applause.",
+    "summary": "You worked fairs, taverns, and street corners, juggling, tumbling, and singing for coin and applause.",
     "abilityOptions": ["STR", "DEX", "CHA"],
     "skillIds": ["acrobatics", "performance"],
     "featId": "rousing-tune",
@@ -106,7 +106,7 @@
   {
     "id": "noble",
     "name": "Noble",
-    "summary": "You were raised among titles, ledgers and long dinners. You know etiquette, politics and exactly whom to flatter.",
+    "summary": "You were raised among titles, ledgers, and long dinners. You know etiquette, politics, and exactly whom to flatter.",
     "abilityOptions": ["STR", "INT", "CHA"],
     "skillIds": ["history", "persuasion"],
     "featId": "versatile-training",
@@ -119,7 +119,7 @@
   {
     "id": "sailor",
     "name": "Sailor",
-    "summary": "You crewed a ship through calm and storm. You can climb rigging, read the sky and win most fights below deck.",
+    "summary": "You crewed a ship through calm and storm. You can climb rigging, read the sky, and win most fights below deck.",
     "abilityOptions": ["STR", "DEX", "WIS"],
     "skillIds": ["acrobatics", "perception"],
     "featId": "brawler",
@@ -158,7 +158,7 @@
   {
     "id": "charlatan",
     "name": "Charlatan",
-    "summary": "You sold miracle tonics, forged letters and played whoever the mark needed you to be.",
+    "summary": "You sold miracle tonics, forged letters, and played whoever the mark needed you to be.",
     "abilityOptions": ["DEX", "CON", "CHA"],
     "skillIds": ["deception", "sleight-of-hand"],
     "featId": "lucky-break",
@@ -171,7 +171,7 @@
   {
     "id": "farmhand",
     "name": "Farmhand",
-    "summary": "You worked fields and barns from dawn to dusk. You are strong, patient and good with animals and weather.",
+    "summary": "You worked fields and barns from dawn to dusk. You are strong, patient, and good with animals and weather.",
     "abilityOptions": ["STR", "CON", "WIS"],
     "skillIds": ["animal-handling", "nature"],
     "featId": "hardy",

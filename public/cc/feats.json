@@ -69,7 +69,7 @@
     "category": "origin",
     "prerequisite": null,
     "spellList": null,
-    "desc": "You fix things, build things and know what they should cost.\n\n- You gain proficiency with one set of artisan’s tools.\n- Nonmagical gear costs you 20 percent less.\n- During a long rest, you can make one simple item, such as a ladder, a torch or a length of rope."
+    "desc": "You fix things, build things, and know what they should cost.\n\n- You gain proficiency with one set of artisan’s tools.\n- Nonmagical gear costs you 20 percent less.\n- During a long rest, you can make one simple item, such as a ladder, a torch, or a length of rope."
   },
   {
     "id": "versatile-training",
@@ -117,7 +117,7 @@
     "category": "general",
     "prerequisite": "Level 4+, Spellcasting",
     "spellList": null,
-    "desc": "You keep casting through the chaos.\n\n- Increase your Intelligence, Wisdom or Charisma by 1, to a maximum of 20.\n- You have advantage on Constitution saves to keep concentration.\n- You can perform somatic components with weapons or a shield in your hands."
+    "desc": "You keep casting through the chaos.\n\n- Increase your Intelligence, Wisdom, or Charisma by 1, to a maximum of 20.\n- You have advantage on Constitution saves to keep concentration.\n- You can perform somatic components with weapons or a shield in your hands."
   },
   {
     "id": "fleet-footed",

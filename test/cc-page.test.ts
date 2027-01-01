@@ -22,6 +22,13 @@ describe("character creator page", () => {
     });
   });
 
+  it("credits the team and names the full app", () => {
+    const shown = text(page());
+    expect(shown).toContain("The full app, Adventurer’s Forge");
+    expect(shown).toContain("with Kaz I., Lucas V., and Jafreen R.");
+    expect(shown).toContain("I built most of its React frontend");
+  });
+
   it("shows a loading note in each section until the content arrives", () => {
     const html = page();
     expect(text(html).match(/Loading the content…/g)).toHaveLength(5);
