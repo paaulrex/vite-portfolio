@@ -1,0 +1,139 @@
+[
+  {
+    "id": "human",
+    "name": "Human",
+    "summary": "Short-lived, restless, and everywhere. Humans make up for their brief lives with ambition and an unmatched knack for picking things up.",
+    "sizes": ["Medium", "Small"],
+    "heightHints": { "Medium": "about 4–7 feet tall", "Small": "about 2–4 feet tall" },
+    "speed": 30,
+    "darkvisionFt": null,
+    "traits": [
+      { "name": "Quick Study", "desc": "You gain proficiency in one skill of your choice." },
+      { "name": "Stubborn", "desc":"When you fail an ability check, you can reroll it and use the new roll. Once you do, you can’t again until you finish a long rest." },
+      { "name": "Adaptable", "desc": "Once per long rest, you can give yourself advantage on one d20 roll before you make it." }
+    ]
+  },
+  {
+    "id": "elf",
+    "name": "Elf",
+    "summary": "Long-lived folk of old forests and quiet towers. Elves see centuries pass and carry an easy grace and keen senses.",
+    "sizes": ["Medium"],
+    "heightHints": { "Medium": "about 5–6 feet tall" },
+    "speed": 30,
+    "darkvisionFt": 60,
+    "traits": [
+      { "name": "Keen Senses", "desc": "You have proficiency in the Perception skill." },
+      { "name": "Ancestral Calm", "desc": "You have advantage on saving throws you make to avoid or end the Charmed condition." },
+      { "name": "Reverie", "desc": "You don’t need to sleep. You can finish a long rest in 4 hours of quiet meditation, staying aware of your surroundings." }
+    ]
+  },
+  {
+    "id": "dwarf",
+    "name": "Dwarf",
+    "summary": "Stout, stubborn mountain folk who build to last. Dwarves are slow to trust and slower to forget.",
+    "sizes": ["Medium"],
+    "heightHints": { "Medium": "about 4–5 feet tall" },
+    "speed": 30,
+    "darkvisionFt": 120,
+    "traits": [
+      { "name": "Hardy Constitution", "desc": "You have resistance to poison damage and advantage on saving throws to avoid or end the Poisoned condition." },
+      { "name": "Deep Toughness", "desc": "Your hit point maximum increases by 1, and it increases by 1 again whenever you gain a level." },
+      { "name": "Stone Sense", "desc": "As a bonus action, you sense hollows, seams, and worked stone within 60 feet for 10 minutes. You can use this a number of times equal to your proficiency bonus per long rest." }
+    ]
+  },
+  {
+    "id": "gnome",
+    "name": "Gnome",
+    "summary": "Small, curious tinkerers with quick hands and quicker minds. Gnomes treat the world as a puzzle box.",
+    "sizes": ["Small"],
+    "heightHints": { "Small": "about 3–4 feet tall" },
+    "speed": 30,
+    "darkvisionFt": 60,
+    "traits": [
+      { "name": "Clever Mind", "desc": "You have advantage on Intelligence, Wisdom, and Charisma saving throws against magic." },
+      { "name": "Tinker", "desc": "You can spend an hour to build a Tiny clockwork toy, fire starter, or music box. It works for 8 hours, then falls apart." }
+    ]
+  },
+  {
+    "id": "orc",
+    "name": "Orc",
+    "summary": "Tall, broad, and tireless. Orcs prize strength, loyalty, and a good fight, and they do not stay down.",
+    "sizes": ["Medium"],
+    "heightHints": { "Medium": "about 6–7 feet tall" },
+    "speed": 30,
+    "darkvisionFt": 120,
+    "traits": [
+      { "name": "Surge", "desc": "As a bonus action, you gain temporary hit points equal to your proficiency bonus and can take the Dash action. You can use this a number of times equal to your proficiency bonus per long rest." },
+      { "name": "Unyielding", "desc": "When you drop to 0 hit points but aren’t killed outright, you can drop to 1 hit point instead. Once you do, you can’t again until you finish a long rest." }
+    ]
+  },
+  {
+    "id": "goblin",
+    "name": "Goblin",
+    "summary": "Small, sharp-eared, and hard to pin down. Goblins survive by being quicker and sneakier than everything bigger than them.",
+    "sizes": ["Small"],
+    "heightHints": { "Small": "about 3–4 feet tall" },
+    "speed": 30,
+    "darkvisionFt": 60,
+    "traits": [
+      { "name": "Nimble Escape", "desc": "You can take the Disengage or Hide action as a bonus action on each of your turns." },
+      { "name": "Underfoot", "desc": "When you hit a creature larger than you, you deal extra damage equal to your proficiency bonus. Once you do, you can’t again until you finish a short or long rest." }
+    ]
+  },
+  {
+    "id": "tidefolk",
+    "name": "Tidefolk",
+    "summary": "Amphibious coastal people with webbed hands and sea-colored skin. Tidefolk are at home in harbors, reefs, and storms.",
+    "sizes": ["Medium"],
+    "heightHints": { "Medium": "about 5–6 feet tall" },
+    "speed": 30,
+    "darkvisionFt": 60,
+    "traits": [
+      { "name": "Amphibious", "desc": "You can breathe air and water, and you have a swimming speed equal to your walking speed." },
+      { "name": "Pressure Born", "desc": "You have resistance to cold damage, and you ignore the drawbacks of deep water." },
+      { "name": "Call of the Tide", "desc": "You can speak simply with fish and other water-breathing beasts." }
+    ]
+  },
+  {
+    "id": "emberkin",
+    "name": "Emberkin",
+    "summary": "Folk with a fire that never quite goes out. Emberkin have warm, ash-flecked skin and eyes that glow when they are angry.",
+    "sizes": ["Medium"],
+    "heightHints": { "Medium": "about 5–6 feet tall" },
+    "speed": 30,
+    "darkvisionFt": 60,
+    "traits": [
+      { "name": "Heat Proof", "desc": "You have resistance to fire damage." },
+      { "name": "Kindling", "desc": "You know the Ember Dart cantrip. Charisma is your spellcasting ability for it." },
+      { "name": "Flare", "desc": "As a reaction when a creature within 5 feet hits you, you can deal fire damage to it equal to your proficiency bonus. You can use this a number of times equal to your proficiency bonus per long rest." }
+    ]
+  },
+  {
+    "id": "mossling",
+    "name": "Mossling",
+    "summary": "Small plant folk who sprout from old forest floors. Mosslings are patient, kind, and very hard to spot among the leaves.",
+    "sizes": ["Small"],
+    "heightHints": { "Small": "about 2–3 feet tall" },
+    "speed": 25,
+    "darkvisionFt": null,
+    "traits": [
+      { "name": "Leaf Cover", "desc": "You can try to hide when you are only lightly obscured by foliage, mist, or rain." },
+      { "name": "Sunfed", "desc": "An hour in sunlight counts as a meal for you, and you need half as much water as others." },
+      { "name": "Root Down", "desc": "As a reaction when something tries to move you or knock you prone, you can take root and ignore it." }
+    ]
+  },
+  {
+    "id": "windkin",
+    "name": "Windkin",
+    "summary": "Light-boned, feathered folk from high cliffs. Windkin can’t truly fly, but they fall like leaves and glide like hawks.",
+    "sizes": ["Medium", "Small"],
+    "heightHints": { "Medium": "about 4–5 feet tall", "Small": "about 3–4 feet tall" },
+    "speed": 35,
+    "darkvisionFt": null,
+    "traits": [
+      { "name": "Glide", "desc": "When you fall at least 10 feet, you can spread your arms to move up to 5 feet sideways for every 1 foot you fall, and you take no falling damage." },
+      { "name": "Sharp Eyes", "desc": "You have advantage on Perception checks that rely on sight at long range." },
+      { "name": "Gust", "desc": "As a bonus action, you can beat your arms to push a Medium or smaller creature within 5 feet 10 feet away from you. You can use this a number of times equal to your proficiency bonus per long rest." }
+    ]
+  }
+]

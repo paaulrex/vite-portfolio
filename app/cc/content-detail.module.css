@@ -1,0 +1,85 @@
+.detail {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.detail > * + * {
+  margin-top: 1.25rem;
+}
+
+.summary {
+  color: var(--text);
+}
+
+.facts {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.75rem;
+}
+
+.fact dt {
+  color: var(--text-subtle);
+}
+
+.fact dd {
+  color: var(--text);
+}
+
+.heading {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.trait + .trait {
+  margin-top: 0.75rem;
+}
+
+.traitName {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.level {
+  font-weight: 400;
+  color: var(--text-subtle);
+}
+
+.options {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.options li {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.optionKey {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.375rem;
+  text-align: center;
+  color: var(--text);
+}
+
+@media (max-width: 30rem) {
+  .fact {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

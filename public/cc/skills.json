@@ -1,0 +1,20 @@
+[
+  { "id": "acrobatics", "name": "Acrobatics", "ability": "DEX", "desc": "Keep your footing on ice, a rope, or a rolling deck, and tumble, flip, or squeeze past danger." },
+  { "id": "animal-handling", "name": "Animal Handling", "ability": "WIS", "desc": "Calm a spooked horse, read a guard dog’s mood, or coax a mount through a hard ride." },
+  { "id": "arcana", "name": "Arcana", "ability": "INT", "desc": "Recall what you know of spells, enchanted objects, magical symbols, and the planes beyond." },
+  { "id": "athletics", "name": "Athletics", "ability": "STR", "desc": "Climb, jump, swim, and wrestle; anything that pits your body against the world." },
+  { "id": "deception", "name": "Deception", "ability": "CHA", "desc": "Tell a convincing lie, hold a disguise together, or talk your way past a suspicious guard." },
+  { "id": "history", "name": "History", "ability": "INT", "desc": "Recall old wars, fallen kingdoms, famous names, and the stories behind ruins." },
+  { "id": "insight", "name": "Insight", "ability": "WIS", "desc": "Read body language and tone to tell what someone really means or plans to do next." },
+  { "id": "intimidation", "name": "Intimidation", "ability": "CHA", "desc": "Sway someone with threats, a hard stare, or a show of force." },
+  { "id": "investigation", "name": "Investigation", "ability": "INT", "desc": "Search for clues, find the hidden latch, and work out how the pieces fit together." },
+  { "id": "medicine", "name": "Medicine", "ability": "WIS", "desc": "Stabilize the dying, diagnose an illness, and judge how fresh a wound is." },
+  { "id": "nature", "name": "Nature", "ability": "INT", "desc": "Recall what you know of plants, beasts, weather, and the turning of seasons." },
+  { "id": "perception", "name": "Perception", "ability": "WIS", "desc": "Spot, hear, or otherwise notice what is going on around you." },
+  { "id": "performance", "name": "Performance", "ability": "CHA", "desc": "Hold a crowd with music, dance, acting, or a well-told story." },
+  { "id": "persuasion", "name": "Persuasion", "ability": "CHA", "desc": "Win someone over with tact, good manners, and honest argument." },
+  { "id": "religion", "name": "Religion", "ability": "INT", "desc": "Recall rites, holy symbols, sacred orders, and the lore of the gods." },
+  { "id": "sleight-of-hand", "name": "Sleight of Hand", "ability": "DEX", "desc": "Pick a pocket, palm a coin, or plant something on someone without being seen." },
+  { "id": "stealth", "name": "Stealth", "ability": "DEX", "desc": "Move quietly, keep to the shadows, and slip by without being noticed." },
+  { "id": "survival", "name": "Survival", "ability": "WIS", "desc": "Follow tracks, hunt, find your way through the wild, and predict the weather." }
+]

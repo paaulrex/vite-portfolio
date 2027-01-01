@@ -6,4 +6,5 @@ export default [
   route("projects/sokoban", "routes/sokoban.tsx"),
   route("projects/steam-sentiment", "routes/steam.tsx"),
   route("projects/brain-mri", "routes/mri.tsx"),
+  route("projects/character-creator", "routes/character-creator.tsx"),
 ] satisfies RouteConfig;

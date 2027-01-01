@@ -1,0 +1,794 @@
+/* The character sheet is laid out as US Letter at 96px to the inch, so the
+ * screen and the printout match. On screen it takes the site's colors; in
+ * print it turns black on white. */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.empty {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* As wide as the page, with a button over each edge. */
+.pager {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 8.5in;
+  margin: 1rem auto 0;
+}
+
+.pageName {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* A Letter page is wider than a phone, so the sheet scrolls sideways. */
+.scroll {
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+/* A window one page wide. Its auto margins center it while it fits, and drop
+ * to 0 when it doesn't, so the sideways scroll can reach its left edge. */
+.viewport {
+  width: 8.5in;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.sheet {
+  --sh-paper: var(--surface);
+  --sh-panel: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --sh-ink: var(--text);
+  --sh-label: var(--text-muted);
+  --sh-line: color-mix(in srgb, var(--text) 38%, var(--surface));
+  --sh-rule: color-mix(in srgb, var(--text) 24%, var(--surface));
+  --sh-mark: var(--accent);
+
+  /* The pages sit in a row, and the row slides one page (and one gap) over
+   * for each page turned. */
+  display: flex;
+  gap: 1.5rem;
+  transform: translateX(calc(var(--page) * (-100% - 1.5rem)));
+  transition: transform 0.35s ease;
+  color: var(--sh-ink);
+  line-height: 1.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    transition: none;
+  }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 14px;
+  width: 8.5in;
+  height: 11in;
+  padding: 0.35in 0.32in;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--sh-paper);
+}
+
+.label,
+.caption {
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sh-label);
+}
+
+.muted {
+  color: var(--sh-label);
+}
+
+/* Header */
+
+.head {
+  display: grid;
+  grid-template-columns: 37fr 50fr;
+  gap: 10px;
+  align-items: center;
+  height: 92px;
+  flex-shrink: 0;
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 64px;
+  padding: 0 14px 7px;
+  border: 1.5px solid var(--sh-line);
+  border-radius: 8px;
+  background: var(--sh-panel);
+}
+
+.name {
+  overflow: hidden;
+  border-bottom: 1px solid var(--sh-rule);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 14px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--sh-line);
+  border-radius: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.value {
+  min-height: 18px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--sh-rule);
+  font-size: 12.5px;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Boxes */
+
+.box {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 7px 9px 5px;
+  border: 1.5px solid var(--sh-line);
+  border-radius: 10px;
+  background: var(--sh-paper);
+}
+
+.caption {
+  order: 2;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.boxBody {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.boxBody p + p {
+  margin-top: 3px;
+}
+
+.boxBody strong {
+  font-weight: 600;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 340px;
+  flex-shrink: 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--sh-panel);
+}
+
+.grow {
+  flex: 1;
+}
+
+/* Page 1 */
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.core {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 8px;
+  height: 616px;
+  flex-shrink: 0;
+}
+
+.abilities {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 9px 6px 18px;
+  border-radius: 12px;
+  background: var(--sh-panel);
+}
+
+.ability {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 80px;
+  padding-top: 7px;
+  border: 1.5px solid var(--sh-line);
+  border-radius: 8px;
+  background: var(--sh-paper);
+}
+
+.ability .label {
+  font-size: 7px;
+}
+
+.abilityMod {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.abilityScore {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 22px;
+  transform: translateX(-50%);
+  border: 1.5px solid var(--sh-line);
+  border-radius: 50%;
+  background: var(--sh-paper);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.coreRight {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  flex-shrink: 0;
+  margin-left: 2px;
+  padding-left: 36px;
+  border: 1.5px solid var(--sh-line);
+  border-radius: 8px;
+  background: var(--sh-paper);
+}
+
+.pillValue {
+  position: absolute;
+  top: 50%;
+  left: -2px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  transform: translateY(-50%);
+  border: 1.5px solid var(--sh-line);
+  border-radius: 50%;
+  background: var(--sh-paper);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.list ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 11px 22px 1fr;
+  align-items: center;
+  gap: 5px;
+  height: 18px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.list .muted {
+  font-size: 8.5px;
+}
+
+.listValue {
+  border-bottom: 1px solid var(--sh-rule);
+  font-weight: 600;
+  line-height: 14px;
+  text-align: center;
+}
+
+.key {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 4px;
+  font-size: 7px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sh-label);
+}
+
+.key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border: 1.2px solid var(--sh-line);
+  border-radius: 50%;
+}
+
+.list .dot {
+  justify-self: center;
+}
+
+.on,
+.expert {
+  border-color: var(--sh-mark);
+  background: var(--sh-mark);
+}
+
+/* Expertise is a diamond, so it reads apart from a plain proficiency. */
+.expert {
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.85);
+}
+
+/* Combat */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  height: 70px;
+  flex-shrink: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px 7px;
+  border: 1.5px solid var(--sh-line);
+  border-radius: 16px;
+  background: var(--sh-paper);
+  text-align: center;
+}
+
+.shield {
+  padding-bottom: 12px;
+  border-radius: 10px 10px 50% 50% / 10px 10px 40% 40%;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.hint {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 9px;
+  color: var(--sh-label);
+}
+
+.hintValue {
+  flex: 1;
+  border-bottom: 1px solid var(--sh-rule);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sh-ink);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  height: 70px;
+  flex-shrink: 0;
+}
+
+.death {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  padding-top: 2px;
+}
+
+.death p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.death .label {
+  font-size: 7px;
+}
+
+.marks {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.marks span {
+  width: 10px;
+  height: 10px;
+  border: 1.2px solid var(--sh-line);
+  border-radius: 50%;
+}
+
+/* Attacks and equipment */
+
+.attacks {
+  min-height: 200px;
+  flex-shrink: 0;
+}
+
+.attacks table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  table-layout: fixed;
+}
+
+.attacks th {
+  padding: 0 3px;
+  vertical-align: bottom;
+  font-size: 6.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--sh-label);
+}
+
+.attacks th:nth-child(1) {
+  width: 38%;
+}
+
+.attacks th:nth-child(2) {
+  width: 17%;
+}
+
+.attacks td {
+  height: 20px;
+  padding: 2px 4px;
+  border-left: 3px solid var(--sh-paper);
+  background: var(--sh-panel);
+  font-size: 9px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.attacks td:first-child {
+  border-left: 0;
+}
+
+.equipment .boxBody {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  align-content: start;
+  gap: 10px;
+}
+
+.coins {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.coins li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.coins .label {
+  width: 14px;
+  font-size: 7px;
+}
+
+.coin {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  height: 28px;
+  border: 1.5px solid var(--sh-line);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.items {
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Features: what each one does, in small print. */
+
+.features {
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.features > li + li {
+  margin-top: 6px;
+}
+
+.features > li > * + * {
+  margin-top: 2px;
+}
+
+.features ul,
+.spellText ul {
+  padding-left: 12px;
+}
+
+.features li li + li,
+.spellText li + li {
+  margin-top: 1px;
+}
+
+/* The Markdown component spaces its paragraphs for the page, not for a sheet. */
+.features > li > div > * + *,
+.spellText > div > * + * {
+  margin-top: 3px;
+}
+
+/* Page 2: looks and backstory, all left to write in. */
+
+.story {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 2.05fr;
+  grid-template-rows: 370fr 342fr 263fr;
+  grid-template-areas:
+    "appearance allies"
+    "backstory additional"
+    "backstory treasure";
+  gap: 12px;
+}
+
+.appearance {
+  grid-area: appearance;
+}
+
+.allies {
+  grid-area: allies;
+}
+
+.backstory {
+  grid-area: backstory;
+}
+
+.additional {
+  grid-area: additional;
+}
+
+.treasure {
+  grid-area: treasure;
+}
+
+.allies .boxBody {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px;
+}
+
+.symbol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 44%;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--sh-panel);
+}
+
+.symbolName {
+  height: 24px;
+  border-radius: 4px;
+  background: var(--sh-paper);
+}
+
+.symbolArt {
+  flex: 1;
+  border: 1.5px solid var(--sh-line);
+  border-radius: 6px;
+  background: var(--sh-paper);
+}
+
+.symbolCaption {
+  text-align: center;
+}
+
+/* Page 3: spells */
+
+.headStats {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--sh-line);
+  border-radius: 8px;
+  background: var(--sh-panel);
+}
+
+.headStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  text-align: center;
+}
+
+.statBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 42px;
+  border: 1.5px solid var(--sh-line);
+  border-radius: 10px;
+  background: var(--sh-paper);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.group {
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--sh-line);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.spells {
+  margin-top: 8px;
+  columns: 2;
+  column-gap: 16px;
+}
+
+.spell {
+  break-inside: avoid;
+  margin-bottom: 10px;
+  padding: 7px 9px;
+  border: 1.5px solid var(--sh-line);
+  border-radius: 10px;
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.spellName {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.spellMeta {
+  margin: 1px 0 4px;
+  font-size: 8px;
+  color: var(--sh-label);
+}
+
+/* Print: only the sheet, a page per page, black on white. */
+
+@page sheet {
+  size: letter;
+  margin: 0;
+}
+
+@media print {
+  .sheet {
+    --sh-paper: #fff;
+    --sh-panel: #e6e6e6;
+    --sh-ink: #000;
+    --sh-label: #333;
+    --sh-line: #000;
+    --sh-rule: #777;
+    --sh-mark: #000;
+    --text: #000;
+
+    display: block;
+    transform: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide everything that neither holds the sheet nor sits inside it, and flatten
+   * what holds it, so the pages start at the top of the paper. */
+  :global(body) *:not(:has(.sheet), .sheet, .sheet *) {
+    display: none !important;
+  }
+
+  :global(html),
+  :global(body),
+  :global(body) *:has(.sheet) {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    background: #fff !important;
+  }
+
+  .page {
+    page: sheet;
+    border: 0;
+    border-radius: 0;
+    break-after: page;
+  }
+
+  .page:last-child {
+    break-after: auto;
+  }
+}

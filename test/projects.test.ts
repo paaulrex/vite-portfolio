@@ -29,10 +29,10 @@ describe("project list", () => {
     ).toEqual(pages.sort());
   });
 
-  it("links code only to Paul's GitHub", () => {
+  it("links code only to Paul's GitHub, or to the Forge team's", () => {
     for (const p of PROJECTS.filter((p) => p.repo)) {
       expect(p.repo, p.name).toMatch(
-        /^https:\/\/github\.com\/paaulrex\/[\w.-]+$/,
+        /^https:\/\/github\.com\/(paaulrex\/[\w.-]+|Adventurer-s-Forge)$/,
       );
     }
   });
